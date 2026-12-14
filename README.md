@@ -24,9 +24,7 @@ Building a great product is hard enough—figuring out where to promote it and h
 
 Whether you are launching one product or promoting multiple diverse products in parallel, ReachBot gives you a repeatable, non-spammy distribution system. Packaged as a ready-to-open **MAH** project, it opens directly inside MAH with its full Features, Plans, and four-tab workbench—so you can explore right away and easily extend it with additional channels or custom workflows whenever your needs grow.
 
-### Watch ReachBot in 50 seconds
-
-https://github.com/user-attachments/assets/37583be5-b6a9-456f-ae1f-2c93cf79c6c8
+https://github.com/user-attachments/assets/87f4f094-73ca-4c72-a5c4-e9c9d71efb00
 
 ## Features
 
