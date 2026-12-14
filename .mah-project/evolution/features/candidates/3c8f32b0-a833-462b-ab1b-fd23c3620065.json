@@ -1,0 +1,108 @@
+{
+  "agent_candidate_order": 0,
+  "agent_final_acceptance": {
+    "acceptance_kind": "agent_final_feature",
+    "agent_final_required_fields": [
+      "section",
+      "agent_final_rationale"
+    ],
+    "payload_schema": "AgentFinalFeature",
+    "prefilled_payload": {
+      "delivery_standard_pack": "product-capability-delivery-v1",
+      "design_doc_refs": [
+        "docs/architecture/domore-editorial-submission.md"
+      ],
+      "discovered_from_candidate_id": "3c8f32b0-a833-462b-ab1b-fd23c3620065",
+      "feature_id": "3c8f32b0-a833-462b-ab1b-fd23c3620065",
+      "feature_loop_closure": {
+        "closed_loop_summary": "Start with confirmed configuration and official website facts. Discover and verify public editorial contact points, deduplicate by canonical editorial office and stable topic, and review every draft's local language and DoMore Team signature. The unified submitter saves a unique intent, reserves shared allowance and records acceptance receipts. Unknown send outcomes permit verification only. Poll related threads with pagination, keeping editor replies, automated receipts, bounces and user takeover distinct. Opt-outs and takeover prevent follow-up. Recovery checks missing results before resuming within the day's allowance. Daily reports use a consistent snapshot of the same SQLite database to show action items, replies, submissions, exceptions, markets and usage. Live outbound sending remains disabled.",
+        "long_running_improvement_rationale": "Continued improvement should review contact-point evidence, factual and linguistic accuracy, duplicate contact, verification of unknown deliveries, pagination coverage, takeover and opt-out handling, budgets across day boundaries, and report reconciliation as one user outcome. Changes in any part can affect later contact and reporting. Keeping one complete Feature supports review of the entire journey. Historical development-build 0.9.0 runtime verification does not transfer to a new current version. Real authorization and live activation always require independent review.",
+        "why_these_plans_are_one_feature": "The sole source plan, plan-1-1, delivered eleven stages as one outreach-and-reply outcome tied to one authoritative design. Media discovery and pitching begin the journey. Reply polling and one follow-up depend on the original message receipts, threads and editorial-office identity. Scheduled start/stop controls and daily reporting span both and consume the same transactional ledger. Controlled slices exist for all three directions, but the current plan association and unified nine-scenario acceptance support keeping them together. Splitting them would duplicate responsibility for unique submissions, contact preferences, recovery barriers and shared budgets, obscuring independent acceptance boundaries."
+      },
+      "feature_loop_outcome": "In one tool, verify overseas editorial contact points, prepare pitches using official website facts and local languages, track submission receipts and related replies, and decide whether one appropriate follow-up respects the recipient's contact preferences. Persistent start/stop controls, a shared budget and daily reports show results and action items. Existing delivery and development-runtime evidence covers isolated controlled environments only. Real mailbox authorization, real outreach and live activation remain unverified.",
+      "improvement_state": "unreviewed",
+      "primary_journeys": [
+        "journey:media-submission",
+        "journey:reply-followup",
+        "journey:schedule-daily-report"
+      ],
+      "produced_refs": [
+        "3c8f32b0-a833-462b-ab1b-fd23c3620065"
+      ],
+      "source_plans": [
+        "d038c0be-eadf-8910-b5fb-000100000001"
+      ],
+      "title": "Complete the outreach and editor-reply workflow"
+    },
+    "section_candidates": [
+      "section:5c4df15b-819e-8d33-94e3-7e8ac7a935ba"
+    ],
+    "section_options": [
+      {
+        "label": "Project foundation",
+        "section_ref": "section:5c4df15b-819e-8d33-94e3-7e8ac7a935ba"
+      }
+    ],
+    "target_cli": "feature.accept-candidate"
+  },
+  "agent_output_text_language": "zh-CN",
+  "candidate_decision_ref": "capability-candidate-decision:3c8f32b0-a833-462b-ab1b-fd23c3620065",
+  "candidate_execution_boundary": {
+    "algorithmic_candidate_input": "forbidden",
+    "algorithmic_extraction": "forbidden",
+    "algorithmic_extraction_result_input": "forbidden_even_when_candidate_shaped",
+    "algorithmic_result_candidate_policy": "never_candidate_even_if_candidate_shaped",
+    "candidate_input_source": "agent_task_complete_feature_output_only",
+    "candidate_kind": "complete_closed_loop_feature",
+    "candidate_semantic_source": "agent_output",
+    "candidate_source_policy": "agent_task_authored_only",
+    "execution_intent": "discover",
+    "input_boundary": "agent_authored_packet",
+    "output_contract": "mah.evolution.feature_candidate",
+    "renderer_projection": "forbidden",
+    "semantic_authority": "agent_final_judgment"
+  },
+  "candidate_id": "3c8f32b0-a833-462b-ab1b-fd23c3620065",
+  "candidate_write_provenance": {
+    "agent_id": "codex",
+    "algorithmic_extraction_result_source": "forbidden",
+    "candidate_decision_ref": "capability-candidate-decision:3c8f32b0-a833-462b-ab1b-fd23c3620065",
+    "execution_intent": "discover",
+    "identity_source": "mah_task",
+    "model_id": "gpt-6.1-sol",
+    "output_contract": "mah.evolution.feature_candidate",
+    "task_id": "e9730d89-1c81-4965-b92b-f2de559997ab"
+  },
+  "design_doc_refs": [
+    "design-doc:docs/architecture/domore-editorial-submission.md"
+  ],
+  "evidence_refs": [
+    "capability-candidate-decision:3c8f32b0-a833-462b-ab1b-fd23c3620065",
+    "plan:d038c0be-eadf-8910-b5fb-000100000001",
+    "plan-contract:d038c0be-eadf-8910-b5fb-000100000001",
+    "design-doc:docs/architecture/domore-editorial-submission.md"
+  ],
+  "feature_loop_anchor_ref": "capability-candidate-decision:3c8f32b0-a833-462b-ab1b-fd23c3620065",
+  "feature_loop_closure": {
+    "closed_loop_summary": "Start with confirmed configuration and official website facts. Discover and verify public editorial contact points, deduplicate by canonical editorial office and stable topic, and review every draft's local language and DoMore Team signature. The unified submitter saves a unique intent, reserves shared allowance and records acceptance receipts. Unknown send outcomes permit verification only. Poll related threads with pagination, keeping editor replies, automated receipts, bounces and user takeover distinct. Opt-outs and takeover prevent follow-up. Recovery checks missing results before resuming within the day's allowance. Daily reports use a consistent snapshot of the same SQLite database to show action items, replies, submissions, exceptions, markets and usage. Live outbound sending remains disabled.",
+    "long_running_improvement_rationale": "Continued improvement should review contact-point evidence, factual and linguistic accuracy, duplicate contact, verification of unknown deliveries, pagination coverage, takeover and opt-out handling, budgets across day boundaries, and report reconciliation as one user outcome. Changes in any part can affect later contact and reporting. Keeping one complete Feature supports review of the entire journey. Historical development-build 0.9.0 runtime verification does not transfer to a new current version. Real authorization and live activation always require independent review.",
+    "why_these_plans_are_one_feature": "The sole source plan, plan-1-1, delivered eleven stages as one outreach-and-reply outcome tied to one authoritative design. Media discovery and pitching begin the journey. Reply polling and one follow-up depend on the original message receipts, threads and editorial-office identity. Scheduled start/stop controls and daily reporting span both and consume the same transactional ledger. Controlled slices exist for all three directions, but the current plan association and unified nine-scenario acceptance support keeping them together. Splitting them would duplicate responsibility for unique submissions, contact preferences, recovery barriers and shared budgets, obscuring independent acceptance boundaries."
+  },
+  "feature_loop_outcome": "In one tool, verify overseas editorial contact points, prepare pitches using official website facts and local languages, track submission receipts and related replies, and decide whether one appropriate follow-up respects the recipient's contact preferences. Persistent start/stop controls, a shared budget and daily reports show results and action items. Existing delivery and development-runtime evidence covers isolated controlled environments only. Real mailbox authorization, real outreach and live activation remain unverified.",
+  "feature_loop_title": "Complete the outreach and editor-reply workflow",
+  "review_assurance_observations": [
+    "observation:controlled-delivery-reviewed",
+    "observation:versioned-runtime-reviewed",
+    "observation:real-authorization-unverified",
+    "observation:plan-readback-blocked"
+  ],
+  "schema_version": 4,
+  "single_plan_complete_feature_proof": "plan-1-1的统一验收覆盖基础、官网事实、媒体发现、编辑部账本、写作、提交、回信跟进、运行控制、日报、受控验收和发布运行十一阶段。统一设计记录九业务场景以及自然触发、重启、竞争、默认关闭、页面日报对账，构成从输入到提交、回信、恢复及结果查看的完整链路，而非单个技术切片。真实账号和正式运行不包含在已证明的受控交付范围内。",
+  "source_plans": [
+    "plan:d038c0be-eadf-8910-b5fb-000100000001"
+  ],
+  "source_sections": [
+    "section:5c4df15b-819e-8d33-94e3-7e8ac7a935ba"
+  ],
+  "status": "accepted"
+}

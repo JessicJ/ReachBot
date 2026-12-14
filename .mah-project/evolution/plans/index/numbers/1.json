@@ -1,0 +1,30 @@
+{
+  "plans": {
+    "1": {
+      "location": "2026-11",
+      "plan_id": "d038c0be-eadf-8910-b5fb-000100000001"
+    },
+    "2": {
+      "location": "2026-12",
+      "plan_id": "a2c49779-bdfe-8ff3-868e-e1c462f27fb7"
+    },
+    "3": {
+      "location": "active",
+      "plan_id": "dc8fd5d1-f07d-87ed-a04d-811708609a9d"
+    },
+    "4": {
+      "location": "2026-12",
+      "plan_id": "09509d53-b739-89f9-b031-015f69970f85"
+    },
+    "5": {
+      "location": "active",
+      "plan_id": "6dc47fdd-ef77-8970-b940-a2f8415277e6"
+    },
+    "6": {
+      "location": "active",
+      "plan_id": "241c29e2-6dff-8b11-9fd4-707fd96e3dc4"
+    }
+  },
+  "schema_version": 1,
+  "segment_start": 1
+}

@@ -1,0 +1,120 @@
+{
+  "acceptance": "Preserve the user's fourth requirement in full. Use a development build containing this release's componentized four-tab workbench and sidebar-entry changes. Open Channel Operations through the project sidebar in the real MAH main window. In an isolated environment, verify the desktop wide-screen layout of Inbox & Tasks, Schedules, Product & Assets and Settings, four-language switching and persistence across reloads, keyboard operation, settings change previews, saving, input preservation after failure, editing after stopping, and readback after service restart. Reconcile state, daily reports and history against the same database. Live sending remains disabled. Source inspection, APIs, controlled checks and successful entry registration cannot substitute for this acceptance. Narrow-screen development is paused, so this round excludes narrow-window layout acceptance. Verify it separately after narrow-screen work explicitly resumes and clipping defects are fixed. The overall requirement cannot be declared complete until this stage actually passes.",
+  "change_request_ids": [],
+  "created_at": "2026-12-01T09:24:32.558Z",
+  "design_doc_refs": [
+    "docs/architecture/domore-channel-operations.md",
+    "docs/architecture/domore-channel-operations-v2.md",
+    "docs/architecture/domore-channel-entry.md"
+  ],
+  "former_handles": [
+    "plan-1-5"
+  ],
+  "number": 5,
+  "plan_id": "6dc47fdd-ef77-8970-b940-a2f8415277e6",
+  "plan_migration_source": {
+    "handles": {},
+    "written": {
+      "acceptance": "Preserve the user's fourth requirement in full. Use a development build containing this release's componentized four-tab workbench and sidebar-entry changes. Open Channel Operations through the project sidebar in the real MAH main window. In an isolated environment, verify the desktop wide-screen layout of Inbox & Tasks, Schedules, Product & Assets and Settings, four-language switching and persistence across reloads, keyboard operation, settings change previews, saving, input preservation after failure, editing after stopping, and readback after service restart. Reconcile state, daily reports and history against the same database. Live sending remains disabled. Source inspection, APIs, controlled checks and successful entry registration cannot substitute for this acceptance. Narrow-screen development is paused, so this round excludes narrow-window layout acceptance. Verify it separately after narrow-screen work explicitly resumes and clipping defects are fixed. The overall requirement cannot be declared complete until this stage actually passes.",
+      "change_request_ids": [],
+      "created_at": "2026-12-01T09:24:32.558Z",
+      "design_doc_refs": [
+        "docs/architecture/domore-channel-operations.md",
+        "docs/architecture/domore-channel-operations-v2.md",
+        "docs/architecture/domore-channel-entry.md"
+      ],
+      "former_handles": [
+        "plan-1-5"
+      ],
+      "number": 5,
+      "plan_id": "6dc47fdd-ef77-8970-b940-a2f8415277e6",
+      "priority": 4,
+      "produced_refs": [
+        "requirement:f2a10537-b60e-43dd-a151-865799e3b199",
+        "plan:6dc47fdd-ef77-8970-b940-a2f8415277e6",
+        "design-doc:docs/architecture/domore-channel-operations.md",
+        "step:6dc47fdd-ef77-8970-b940-a2f8415277e6:channel-development-e2e",
+        "evidence:task:c5d37063-24e6-42de-9c67-6026cbde1221",
+        "evidence:direction-proposal:27ed30a7-de48-430d-b843-1baa6dbaddbd",
+        "evidence:plan:d038c0be-eadf-8910-b5fb-000100000001",
+        "evidence:design-doc:docs/architecture/domore-editorial-submission.md",
+        "evidence:commit:f8308b51167d997e7128ab54616a92c46b6eb69f",
+        "evidence:commit:b892d32d5926a5ed5081e35a4debbf4448d59197",
+        "evidence:components/app/public/index.html",
+        "evidence:components/app/public/app.js",
+        "evidence:components/app/src/server.mjs",
+        "evidence:components/app/src/config.mjs",
+        "evidence:components/app/docs/run-control.md",
+        "evidence:components/app/docs/daily-report.md",
+        "evidence:proposal:0c712b3a-335d-4280-9a0b-0738c31d5607",
+        "evidence:proposal:24fd833a-2757-41f9-9720-8fb2e8ae3bba",
+        "evidence:proposal:a74f1b50-2f12-4e99-a534-235f012b6b12",
+        "evidence:task-artifact:c5d37063-24e6-42de-9c67-6026cbde1221:channel-operations-research.zh-CN.json",
+        "requirement:5c04f405-51f0-4d13-a7b3-51b620fb85af",
+        "design-doc:docs/architecture/domore-channel-operations-v2.md",
+        "evidence:commit:dc15df0abc8de4869e52cbfff5a59753f99e2e31",
+        "evidence:design-doc:docs/architecture/domore-channel-operations.md",
+        "evidence:plan:dc8fd5d1-f07d-87ed-a04d-811708609a9d",
+        "evidence:plan:09509d53-b739-89f9-b031-015f69970f85",
+        "evidence:plan:6dc47fdd-ef77-8970-b940-a2f8415277e6",
+        "evidence:requirement:f2a10537-b60e-43dd-a151-865799e3b199",
+        "evidence:docs/architecture/assets/channel-operations-v2/HANDOFF.md",
+        "evidence:docs/architecture/assets/channel-operations-v2/app.js",
+        "evidence:docs/architecture/assets/channel-operations-v2/core/adapter.js"
+      ],
+      "proposal_ids": [],
+      "rationale": "The official requirement list and all requirement-page group counts were empty. Ten existing Evolution proposals covered delivered outreach stages and did not include the new Channel Operations interface or entry. Historical Direction 27ed30a7-de48-430d-b843-1baa6dbaddbd is input, not a new Requirement. This proposal adds a lasting name, records design-first work by Antigravity/Gemini and preserves the fourth requirement for actual development-build acceptance without archiving, closing or approving old records. Plan-1-1 (d038c0be-eadf-8910-b5fb-000100000001) was done, with 11/11 stages delivered and all eleven evidence records verified, without acceptance conflict. The new experience has independent completion criteria, so guidance-first-design-implementation.rule requires four dependent outcome plans instead of reopening the completed plan. Existing Areas and their state are reused. Feature readback showed no accepted features or sections and one unprocessed historical candidate, which must not be treated as a formal feature. The pending proposal alone defines three complete journeys. Capability health was available but empty and proves no pass. The fourth requirement remains in the design, feature acceptance and an independent plan. Its isolated instance, settings writes and restart checks do not fit task_runtime_gate, so they form independent development acceptance after prerequisite delivery and before delivery of this verification work. source_gate does not mean the objective is complete or post-release verification passed. This was a proposal for review only, with design, code, entry and acceptance awaiting later approval.",
+      "requirement_ids": [
+        "f2a10537-b60e-43dd-a151-865799e3b199",
+        "5c04f405-51f0-4d13-a7b3-51b620fb85af"
+      ],
+      "schema_version": 4,
+      "status": "ready",
+      "title": "Verify actual use of the Channel Operations development build",
+      "updated_at": "2026-12-07T08:48:18.699Z"
+    }
+  },
+  "produced_refs": [
+    "requirement:f2a10537-b60e-43dd-a151-865799e3b199",
+    "plan:6dc47fdd-ef77-8970-b940-a2f8415277e6",
+    "design-doc:docs/architecture/domore-channel-operations.md",
+    "step:6dc47fdd-ef77-8970-b940-a2f8415277e6:channel-development-e2e",
+    "evidence:task:c5d37063-24e6-42de-9c67-6026cbde1221",
+    "evidence:direction-proposal:27ed30a7-de48-430d-b843-1baa6dbaddbd",
+    "evidence:plan:d038c0be-eadf-8910-b5fb-000100000001",
+    "evidence:design-doc:docs/architecture/domore-editorial-submission.md",
+    "evidence:commit:f8308b51167d997e7128ab54616a92c46b6eb69f",
+    "evidence:commit:b892d32d5926a5ed5081e35a4debbf4448d59197",
+    "evidence:components/app/public/index.html",
+    "evidence:components/app/public/app.js",
+    "evidence:components/app/src/server.mjs",
+    "evidence:components/app/src/config.mjs",
+    "evidence:components/app/docs/run-control.md",
+    "evidence:components/app/docs/daily-report.md",
+    "evidence:proposal:0c712b3a-335d-4280-9a0b-0738c31d5607",
+    "evidence:proposal:24fd833a-2757-41f9-9720-8fb2e8ae3bba",
+    "evidence:proposal:a74f1b50-2f12-4e99-a534-235f012b6b12",
+    "evidence:task-artifact:c5d37063-24e6-42de-9c67-6026cbde1221:channel-operations-research.zh-CN.json",
+    "requirement:5c04f405-51f0-4d13-a7b3-51b620fb85af",
+    "design-doc:docs/architecture/domore-channel-operations-v2.md",
+    "evidence:commit:dc15df0abc8de4869e52cbfff5a59753f99e2e31",
+    "evidence:design-doc:docs/architecture/domore-channel-operations.md",
+    "evidence:plan:dc8fd5d1-f07d-87ed-a04d-811708609a9d",
+    "evidence:plan:09509d53-b739-89f9-b031-015f69970f85",
+    "evidence:plan:6dc47fdd-ef77-8970-b940-a2f8415277e6",
+    "evidence:requirement:f2a10537-b60e-43dd-a151-865799e3b199",
+    "evidence:docs/architecture/assets/channel-operations-v2/HANDOFF.md",
+    "evidence:docs/architecture/assets/channel-operations-v2/app.js",
+    "evidence:docs/architecture/assets/channel-operations-v2/core/adapter.js"
+  ],
+  "proposal_ids": [],
+  "rationale": "The official requirement list and all requirement-page group counts were empty. Ten existing Evolution proposals covered delivered outreach stages and did not include the new Channel Operations interface or entry. Historical Direction 27ed30a7-de48-430d-b843-1baa6dbaddbd is input, not a new Requirement. This proposal adds a lasting name, records design-first work by Antigravity/Gemini and preserves the fourth requirement for actual development-build acceptance without archiving, closing or approving old records. Plan-1-1 (d038c0be-eadf-8910-b5fb-000100000001) was done, with 11/11 stages delivered and all eleven evidence records verified, without acceptance conflict. The new experience has independent completion criteria, so guidance-first-design-implementation.rule requires four dependent outcome plans instead of reopening the completed plan. Existing Areas and their state are reused. Feature readback showed no accepted features or sections and one unprocessed historical candidate, which must not be treated as a formal feature. The pending proposal alone defines three complete journeys. Capability health was available but empty and proves no pass. The fourth requirement remains in the design, feature acceptance and an independent plan. Its isolated instance, settings writes and restart checks do not fit task_runtime_gate, so they form independent development acceptance after prerequisite delivery and before delivery of this verification work. source_gate does not mean the objective is complete or post-release verification passed. This was a proposal for review only, with design, code, entry and acceptance awaiting later approval.",
+  "requirement_ids": [
+    "f2a10537-b60e-43dd-a151-865799e3b199",
+    "5c04f405-51f0-4d13-a7b3-51b620fb85af"
+  ],
+  "schema_version": 5,
+  "status": "ready",
+  "title": "Verify actual use of the Channel Operations development build",
+  "updated_at": "2026-12-07T08:48:18.699Z"
+}

@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>渠道运营 · 记录（普通窗口 1280×900 · 设计示例）</title>
+<style>
+:root {
+  --bg: #F5F4EF;
+  --surface: #FFFFFF;
+  --subtle: #FAF9F6;
+  --tint: #EFECE6;
+  --border: rgba(24, 24, 27, 0.08);
+  --border-strong: #D4D3CE;
+  --text: #18181B;
+  --text-secondary: #52525B;
+  --text-muted: #666670;
+  --accent: #0066CC;
+  --accent-hover: #0052A3;
+  --accent-soft: #EFF6FF;
+  --accent-border: #BFDBFE;
+  --ok-text: #15803D;
+  --ok-bg: #ECFDF3;
+  --ok-border: #BBF7D0;
+  --warn-text: #A16207;
+  --warn-bg: #FEFCE8;
+  --warn-border: #F3D78C;
+  --neutral-text: #475467;
+  --neutral-bg: #F1F0EC;
+  --neutral-border: rgba(24, 24, 27, 0.10);
+  --shadow-xs: 0 1px 2px rgba(24, 24, 27, 0.04);
+  --shadow-card: 0 1px 2px rgba(24, 24, 27, 0.04), 0 6px 20px rgba(24, 24, 27, 0.035);
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-block: 84px 28px; scroll-padding-inline: 16px; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #EAE8E1;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 21px;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+.canvas-wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  background: linear-gradient(180deg, #F6F5F0 0%, #F1EFE8 100%);
+  position: relative;
+  min-height: 900px;
+  box-shadow: 0 0 0 1px rgba(24, 24, 27, 0.08);
+  overflow-x: clip;
+}
+.fold-line {
+  position: absolute;
+  top: 900px;
+  left: 0;
+  right: 0;
+  border-top: 1.5px dashed var(--accent);
+  pointer-events: none;
+  z-index: 40;
+}
+.canvas-wrap:has(:focus-visible) .fold-line,
+.canvas-wrap:focus-within .fold-line {
+  opacity: 0;
+  visibility: hidden;
+}
+.fold-tag {
+  position: absolute;
+  right: 16px;
+  top: -12px;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-size: 11px;
+  line-height: 18px;
+  padding: 1px 9px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.draft-strip {
+  background: #18181B;
+  color: #E4E4E7;
+  font-size: 12px;
+  line-height: 18px;
+  padding: 6px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.draft-strip strong { color: #FFFFFF; font-weight: 600; }
+
+/* 固定 60px 导航栏 */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(246, 245, 240, 0.86);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 1120px;
+  height: 60px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.brand-group { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: linear-gradient(145deg, #2B2B30 0%, #141417 100%);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(24, 24, 27, 0.18);
+}
+.brand-title { font-size: 15.5px; line-height: 22px; font-weight: 650; letter-spacing: -0.015em; margin: 0; white-space: nowrap; }
+.project-pill {
+  font-size: 11.5px;
+  line-height: 16px;
+  font-weight: 550;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.nav-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 12px;
+  background: rgba(24, 24, 27, 0.055);
+  box-shadow: inset 0 1px 2px rgba(24, 24, 27, 0.04);
+}
+.nav-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 9px;
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.nav-tab:hover { color: var(--text); }
+.nav-tab[aria-current="page"] {
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(24, 24, 27, 0.09), 0 1px 1px rgba(24, 24, 27, 0.04);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 550;
+  cursor: pointer;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  white-space: nowrap;
+  box-shadow: var(--shadow-xs);
+}
+.btn:hover { background: var(--subtle); }
+.btn-ghost {
+  height: 34px;
+  padding: 0 12px;
+  background: rgba(255, 255, 255, 0.82);
+  border-color: var(--border);
+  color: var(--text-secondary);
+}
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0, 102, 204, 0.20);
+}
+.btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn-compact { height: 36px; padding: 0 12px; font-size: 12.5px; }
+.input-date {
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13.5px;
+}
+
+a[href], button, input, select, textarea, summary, [tabindex], :focus-visible {
+  scroll-margin-block: 24px 28px;
+  scroll-margin-inline: 16px;
+}
+
+.tab-idx {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #18181B;
+  color: #FFFFFF;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.btn-primary .tab-idx { background: #FFFFFF; color: var(--accent); }
+
+.main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 22px 32px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+h1 { font-size: 24px; line-height: 32px; font-weight: 650; letter-spacing: -0.025em; margin: 0; }
+.page-sub { margin: 4px 0 0; font-size: 13px; line-height: 20px; color: var(--text-muted); }
+.meta-line { font-size: 12px; line-height: 18px; color: var(--text-muted); }
+
+/* 顶部胶囊锚点条 */
+.subnav { display: flex; flex-wrap: wrap; gap: 8px; }
+.subnav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: var(--shadow-xs);
+}
+.subnav a:hover { background: var(--tint); color: var(--text); }
+.subnav a.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent-border);
+  font-weight: 600;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px 22px;
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+}
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.card-title { font-size: 15px; line-height: 22px; font-weight: 600; margin: 0; color: var(--text); }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11.5px;
+  line-height: 16px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.badge-ok { background: var(--ok-bg); color: var(--ok-text); border-color: var(--ok-border); }
+.badge-warn { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-border); }
+.badge-neutral { background: var(--neutral-bg); color: var(--neutral-text); border-color: var(--neutral-border); }
+
+table { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 20px; }
+th {
+  text-align: left;
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 600;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  background: var(--subtle);
+}
+td { padding: 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+tr:last-child td { border-bottom: 0; }
+.two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.entry-box {
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: var(--subtle);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* 归档分隔线与折叠归档区 */
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+.section-divider::before,
+.section-divider::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: var(--border);
+}
+.archive-card {
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: none;
+}
+details { min-width: 0; }
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 21px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+  border-radius: 8px;
+  padding: 2px 4px;
+}
+summary::-webkit-details-marker { display: none; }
+details[open] > summary { margin-bottom: 10px; }
+.sim-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+
+.spec-panel {
+  max-width: 1280px;
+  margin: 20px auto 48px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  padding: 20px 24px;
+}
+.spec-panel h2 { font-size: 15px; line-height: 22px; margin: 0 0 12px; }
+.spec-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; font-size: 12px; line-height: 19px; color: var(--text-secondary); }
+.spec-grid h3 { font-size: 13px; color: var(--text); margin: 0 0 6px; }
+.spec-grid ul { margin: 0; padding-left: 16px; }
+:root :is(a[href], button, input, select, textarea, summary, [tabindex]):focus-visible,
+:root input[type="time"]:focus-within,
+:root input[type="date"]:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(0, 102, 204, 0.22);
+}
+</style>
+</head>
+<body>
+<div class="canvas-wrap">
+  <div class="fold-line" aria-hidden="true"><span class="fold-tag">首屏边界 · 1280×900</span></div>
+  <div class="draft-strip">
+    <span><strong>设计示例</strong> · 记录页完整呈现日报、投稿、回信、资料与只读市场进度、11 项历史与建设验证详情</span>
+    <span>视图：普通窗口 1280×900 · 选择历史记录仅只读查看，绝不自动执行</span>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg>
+        </span>
+        <span class="brand-title">渠道运营</span>
+        <span class="project-pill">当前项目：DoMore（示例）</span>
+      </div>
+      <nav class="nav-tabs" aria-label="渠道运营主导航">
+        <a class="nav-tab" href="#overview"><span class="tab-idx" aria-hidden="true">1</span>总览</a>
+        <a class="nav-tab" href="#settings"><span class="tab-idx" aria-hidden="true">2</span>设置</a>
+        <a class="nav-tab" href="#records" aria-current="page"><span class="tab-idx" aria-hidden="true">3</span>记录</a>
+      </nav>
+      <button type="button" class="btn btn-ghost" aria-label="刷新状态，仅只读读取当前项目状态">
+        <span class="tab-idx" aria-hidden="true">4</span>
+        <span>刷新状态</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="main">
+    <div>
+      <h1>记录</h1>
+      <p class="page-sub">只读追溯日报、投稿、回信、资料与市场进度；所有写入与模拟验证操作均须显式触发</p>
+    </div>
+
+    <nav class="subnav" aria-label="记录分类导航">
+      <a class="active" href="#sec-reports"><span class="tab-idx" aria-hidden="true">5</span>日报</a>
+      <a href="#sec-submissions"><span class="tab-idx" aria-hidden="true">6</span>投稿</a>
+      <a href="#sec-replies"><span class="tab-idx" aria-hidden="true">7</span>回信</a>
+      <a href="#sec-materials"><span class="tab-idx" aria-hidden="true">8</span>资料与市场</a>
+      <a href="#sec-history"><span class="tab-idx" aria-hidden="true">9</span>历史（11 项）</a>
+      <a href="#sec-build"><span class="tab-idx" aria-hidden="true">10</span>建设与验证（95 项）</a>
+    </nav>
+
+    <section id="sec-reports" class="card">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">日报 · 不可变历史快照</h2>
+          <div class="meta-line">先列待办，再列回信、投递、异常、市场和用量；新生成不覆写旧日报，不触发搜索或发送。</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <label for="rep-date" class="meta-line" style="display:inline-flex;align-items:center;gap:5px;"><span class="tab-idx" aria-hidden="true">11</span>业务日期</label>
+          <input id="rep-date" class="input-date" type="date" value="2026-12-01">
+          <button type="button" class="btn btn-primary"><span class="tab-idx" aria-hidden="true">12</span>显式生成该日日报</button>
+        </div>
+      </div>
+      <table>
+        <thead><tr><th>业务日期</th><th>生成时间（本机）</th><th>状态</th><th>摘要（待办 / 回信 / 投递 / 异常）</th><th>操作</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>2026-12-01</td>
+            <td>2026-12-01 20:30</td>
+            <td><span class="badge badge-ok">完整</span></td>
+            <td>待办 3 · 回信 3 · 投递 1 · 异常 0</td>
+            <td><button type="button" class="btn btn-compact"><span class="tab-idx" aria-hidden="true">13</span>查看快照</button></td>
+          </tr>
+          <tr>
+            <td>2026-11-30</td>
+            <td>2026-11-30 19:15</td>
+            <td><span class="badge badge-warn">未完整查收</span></td>
+            <td>待办 1 · 回信 未完整查收（不计零）· 投递 2 · 异常 1</td>
+            <td><span class="meta-line">历史只读快照</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="two-col">
+      <section id="sec-submissions" class="card">
+        <div class="card-head">
+          <h2 class="card-title">投稿记录 · 受控验证</h2>
+          <span class="badge badge-neutral">正式发送持续关闭</span>
+        </div>
+        <table>
+          <thead><tr><th>市场 / 编辑部</th><th>状态</th><th>显式操作</th></tr></thead>
+          <tbody>
+            <tr><td>DE · 编辑部示例 A</td><td><span class="badge badge-ok">模拟已投递</span></td><td><span class="meta-line">已完成</span></td></tr>
+            <tr><td>GB · 编辑部示例 B</td><td><span class="badge badge-warn">结果未知待核实</span></td><td><button type="button" class="btn btn-compact"><span class="tab-idx" aria-hidden="true">14</span>核实结果</button></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="sec-replies" class="card">
+        <div class="card-head">
+          <h2 class="card-title">编辑回信与一次跟进</h2>
+          <button type="button" class="btn btn-compact"><span class="tab-idx" aria-hidden="true">15</span>显式补查回信</button>
+        </div>
+        <table>
+          <thead><tr><th>分类</th><th>说明</th><th>跟进额度</th></tr></thead>
+          <tbody>
+            <tr><td><span class="badge badge-warn">编辑回复</span></td><td>DE 编辑部询问补充素材</td><td>可跟进 1 次</td></tr>
+            <tr><td><span class="badge badge-ok">系统回执</span></td><td>GB 表单自动回执</td><td>无需跟进</td></tr>
+            <tr><td><span class="badge badge-neutral">人工接手</span></td><td>已暂停自动跟进</td><td>等待人工确认</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <section id="sec-materials" class="card">
+      <div class="card-head">
+        <h2 class="card-title">资料与市场进度</h2>
+        <span class="badge badge-neutral">日常市场区严格只读 · 导入显式触发</span>
+      </div>
+      <div class="two-col">
+        <div class="entry-box">
+          <strong>官网资料（5 类 · 当前版本 v3）</strong>
+          <div class="meta-line">保留不可变版本历史与出处；不自动联网抓取。</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-compact"><span class="tab-idx" aria-hidden="true">16</span>查看资料与历史</button>
+            <button type="button" class="btn btn-compact"><span class="tab-idx" aria-hidden="true">17</span>显式导入已审查快照</button>
+          </div>
+        </div>
+        <div class="entry-box">
+          <strong>市场进度与编辑部账本（5 种状态 · 只读）</strong>
+          <div class="meta-line">仅呈现进度、归并依据与处理历史（DE 首轮推进中 · GB 两轮补查核对中）；媒体发现与编辑部创建/继续/处理等模拟操作全部归下方“建设与验证”详情。</div>
+          <div><button type="button" class="btn btn-compact"><span class="tab-idx" aria-hidden="true">18</span>查看市场进度明细</button></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"><span>归档与开发验证</span></div>
+
+    <section id="sec-history" class="card archive-card">
+      <details open>
+        <summary><span class="tab-idx" aria-hidden="true">19</span>历史交付（11 项）与原成功 / 失败 / 更正及旧日报记录（只读，选择不自动执行）</summary>
+        <p class="meta-line" style="margin:0 0 10px;">完整保留 11 项历史交付及原成功、失败、更正与旧日报事实；仅只读查阅，不授予业务运行权，不改写旧事实。</p>
+        <table>
+          <thead><tr><th>条目</th><th>只读历史范围</th><th>记录状态</th></tr></thead>
+          <tbody>
+            <!-- 原内部代号映射仅留档注释，不对外展示且不写入辅助名称：01=foundation, 02=official-facts, 03=media-discovery, 04=editorial-ledger, 05=local-writing, 06=submission, 07=reply-followup, 08=run-control, 09=daily-report, 10=controlled-acceptance, 11=released-runtime -->
+            <tr><td>01 基础工程</td><td>基础工程、配置校验、本机回环服务与安全边界</td><td><span class="badge badge-ok">历史已验收</span></td></tr>
+            <tr><td>02 官网资料</td><td>5 类官网资料快照导入与不可变版本历史</td><td><span class="badge badge-ok">历史已验收</span></td></tr>
+            <tr><td>03 媒体发现</td><td>当地关键词、预算限制、恢复位置、入口依据与跳过原因</td><td><span class="badge badge-ok">历史已验收</span></td></tr>
+            <tr><td>04 去重与市场进度</td><td>同编辑部归并、一次首次投稿、两轮补查与 5 种市场状态</td><td><span class="badge badge-ok">历史已验收</span></td></tr>
+            <tr><td>05 投稿写作</td><td>本地受控草稿、资料引用与格式检查记录</td><td><span class="badge badge-ok">含成功/失败/更正</span></td></tr>
+            <tr><td>06 发信与表单</td><td>受控回环验证、提交意图核实与正式发送关闭记录</td><td><span class="badge badge-ok">含成功/失败/更正</span></td></tr>
+            <tr><td>07 回信与一次跟进</td><td>回信分类、分页恢复与共享额度内一次跟进记录</td><td><span class="badge badge-ok">含成功/失败/更正</span></td></tr>
+            <tr><td>08 启停与预算</td><td>持久运行代次、撤销旧执行权、预算硬上限与重启不自启</td><td><span class="badge badge-ok">历史已验收</span></td></tr>
+            <tr><td>09 日报与进度</td><td>不可变旧日报快照、按日补生成与进度记录</td><td><span class="badge badge-ok">保留旧日报</span></td></tr>
+            <tr><td>10 统一受控验收</td><td>9 场景 12 项端到端受控验收证据与边界校验</td><td><span class="badge badge-ok">历史已验收</span></td></tr>
+            <tr><td>11 版本化运行证据</td><td>历史开发版 0.9.0 的既有独立运行验收记录；仅作历史留档，不能转授或替代当前新界面验收</td><td><span class="badge badge-neutral">历史证据 · 不转授</span></td></tr>
+          </tbody>
+        </table>
+      </details>
+    </section>
+
+    <section id="sec-build" class="card archive-card">
+      <details open>
+        <summary><span class="tab-idx" aria-hidden="true">20</span>建设与验证详情（95 项建设目录与全部既有模拟演示入口）</summary>
+        <p class="meta-line" style="margin:0 0 10px;">收纳 95 项建设清单、验收结果及媒体发现与编辑部创建/继续/恢复/处理、本地写作、受控定时等全部显式模拟操作；正式发送持续关闭。</p>
+        <div class="sim-actions">
+          <button type="button" class="btn"><span class="tab-idx" aria-hidden="true">21</span>模拟媒体发现与编辑部创建/继续/处理</button>
+          <button type="button" class="btn"><span class="tab-idx" aria-hidden="true">22</span>模拟本地写作与素材核对</button>
+          <button type="button" class="btn"><span class="tab-idx" aria-hidden="true">23</span>模拟受控定时与恢复演练</button>
+        </div>
+      </details>
+    </section>
+  </main>
+</div>
+
+<aside class="spec-panel" aria-label="设计标注说明">
+  <h2>记录（普通窗口 1280×900）视觉 / 排版 / 焦点说明</h2>
+  <div class="spec-grid">
+    <div>
+      <h3>胶囊锚点与折叠归档结构</h3>
+      <ul>
+        <li>画布底色 <code>#F5F4EF</code>，主体最大宽 <code>1120px</code>，顶部胶囊锚点条直达 6 大分区。</li>
+        <li>日常市场区严格只读，媒体发现与编辑部创建/继续/处理等模拟操作全部归入“建设与验证”详情。</li>
+        <li>11 项历史交付与 95 项建设目录收进底部半透明归档卡与语义 <code>&lt;details&gt;/&lt;summary&gt;</code>。</li>
+      </ul>
+    </div>
+    <div>
+      <h3>字号、间距与色板</h3>
+      <ul>
+        <li>标题 <code>24/32px</code>（650），区块标题 <code>15/22px</code>（600），正文 <code>13.5/21px</code>，辅助 <code>12/18px</code>。</li>
+        <li>卡片圆角 <code>16px</code>，子块 <code>12px</code>，按钮统一高 <code>36px</code>，统一 <code>#0066CC</code> 焦点轮廓。</li>
+      </ul>
+    </div>
+    <div>
+      <h3>连续键盘焦点（字段级分组 1–23）</h3>
+      <ul>
+        <li><code>1–4</code>：主导航与只读刷新 → <code>5–10</code>：6 项胶囊锚点。</li>
+        <li><code>11–15</code>：日报日期（原生 <code>date</code> 含子焦点，属分组 11）/生成/查看、投稿核实、回信补查。</li>
+        <li><code>16–23</code>：资料查看/导入、只读市场进度查看、11 项历史 <code>&lt;summary&gt;</code>、建设与验证 <code>&lt;summary&gt;</code> 及 3 组显式模拟演示按钮。</li>
+      </ul>
+    </div>
+  </div>
+</aside>
+</body>
+</html>

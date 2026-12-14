@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>渠道运营 · 总览（普通窗口 1280×900 · 设计示例）</title>
+<style>
+:root {
+  --bg: #F5F4EF;
+  --surface: #FFFFFF;
+  --subtle: #FAF9F6;
+  --tint: #EFECE6;
+  --border: rgba(24, 24, 27, 0.08);
+  --border-strong: #D4D3CE;
+  --text: #18181B;
+  --text-secondary: #52525B;
+  --text-muted: #666670;
+  --accent: #0066CC;
+  --accent-hover: #0052A3;
+  --accent-soft: #EFF6FF;
+  --accent-border: #BFDBFE;
+  --ink-btn: #18181B;
+  --ink-btn-hover: #27272A;
+  --ok-text: #15803D;
+  --ok-bg: #ECFDF3;
+  --ok-border: #BBF7D0;
+  --warn-text: #A16207;
+  --warn-bg: #FEFCE8;
+  --warn-border: #F3D78C;
+  --danger-text: #DC2626;
+  --danger-hover: #B91C1C;
+  --danger-bg: #FEF2F2;
+  --danger-border: #FECACA;
+  --neutral-text: #475467;
+  --neutral-bg: #F1F0EC;
+  --neutral-border: rgba(24, 24, 27, 0.10);
+  --shadow-xs: 0 1px 2px rgba(24, 24, 27, 0.04);
+  --shadow-card: 0 1px 2px rgba(24, 24, 27, 0.04), 0 6px 20px rgba(24, 24, 27, 0.035);
+  --shadow-hero: 0 2px 6px rgba(24, 24, 27, 0.04), 0 12px 32px rgba(24, 24, 27, 0.05);
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-block: 84px 28px; scroll-padding-inline: 16px; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #EAE8E1;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 21px;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+.canvas-wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  background: linear-gradient(180deg, #F6F5F0 0%, #F1EFE8 100%);
+  position: relative;
+  min-height: 900px;
+  box-shadow: 0 0 0 1px rgba(24, 24, 27, 0.08);
+  overflow-x: clip;
+}
+.fold-line {
+  position: absolute;
+  top: 900px;
+  left: 0;
+  right: 0;
+  border-top: 1.5px dashed var(--accent);
+  pointer-events: none;
+  z-index: 40;
+}
+.canvas-wrap:has(:focus-visible) .fold-line,
+.canvas-wrap:focus-within .fold-line {
+  opacity: 0;
+  visibility: hidden;
+}
+.fold-tag {
+  position: absolute;
+  right: 16px;
+  top: -12px;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-size: 11px;
+  line-height: 18px;
+  padding: 1px 9px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.draft-strip {
+  background: #18181B;
+  color: #E4E4E7;
+  font-size: 12px;
+  line-height: 18px;
+  padding: 6px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.draft-strip strong { color: #FFFFFF; font-weight: 600; }
+
+/* 固定 60px 半透明磨砂导航栏 */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(246, 245, 240, 0.86);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 1120px;
+  height: 60px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.brand-group { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: linear-gradient(145deg, #2B2B30 0%, #141417 100%);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(24, 24, 27, 0.18);
+}
+.brand-title { font-size: 15.5px; line-height: 22px; font-weight: 650; letter-spacing: -0.015em; margin: 0; color: var(--text); white-space: nowrap; }
+.project-pill {
+  font-size: 11.5px;
+  line-height: 16px;
+  font-weight: 550;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.nav-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 12px;
+  background: rgba(24, 24, 27, 0.055);
+  box-shadow: inset 0 1px 2px rgba(24, 24, 27, 0.04);
+}
+.nav-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 9px;
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.nav-tab:hover { color: var(--text); }
+.nav-tab[aria-current="page"] {
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(24, 24, 27, 0.09), 0 1px 1px rgba(24, 24, 27, 0.04);
+}
+.topbar-actions { display: flex; align-items: center; gap: 8px; }
+
+/* 按钮体系 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 550;
+  cursor: pointer;
+  text-decoration: none;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  white-space: nowrap;
+  box-shadow: var(--shadow-xs);
+}
+.btn:hover { background: var(--subtle); }
+.btn-ghost {
+  height: 34px;
+  padding: 0 12px;
+  background: rgba(255, 255, 255, 0.82);
+  border-color: var(--border);
+  color: var(--text-secondary);
+}
+.btn-ghost:hover { background: var(--surface); color: var(--text); }
+.btn-danger {
+  background: var(--danger-text);
+  border-color: var(--danger-text);
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.22);
+}
+.btn-danger:hover { background: var(--danger-hover); border-color: var(--danger-hover); }
+
+/* 焦点无障碍与滚动留白 */
+a[href], button, input, select, textarea, summary, [tabindex], :focus-visible {
+  scroll-margin-block: 24px 28px;
+  scroll-margin-inline: 16px;
+}
+
+.tab-idx {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #18181B;
+  color: #FFFFFF;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+.btn-danger .tab-idx { background: #FFFFFF; color: var(--danger-text); }
+
+/* 主内容区 1120px */
+.main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 22px 32px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.whisper-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 2px 0;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text-muted);
+}
+.whisper-left { display: inline-flex; align-items: center; gap: 8px; }
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #16A34A;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.16);
+  flex-shrink: 0;
+}
+
+/* 第 1 层：Hero 状态与首要行动横幅 */
+.hero-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 22px 26px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #FFFFFF 0%, #FCFBF8 62%, #F5F3EC 100%);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-hero);
+}
+.hero-info { min-width: 0; }
+.hero-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+h1 {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  margin: 0;
+  color: var(--text);
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  line-height: 17px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.pill-stone { background: #EDECE5; color: #3F3F46; }
+.pill-muted { background: var(--neutral-bg); color: var(--neutral-text); }
+.pill-ok { background: var(--ok-bg); color: var(--ok-text); border: 1px solid var(--ok-border); }
+.pill-warn { background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn-border); }
+.hero-status-line { display: flex; align-items: center; gap: 10px; }
+.state-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #16A34A;
+  box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.18);
+  flex-shrink: 0;
+}
+.hero-state {
+  font-size: 22px;
+  line-height: 30px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: var(--ok-text);
+}
+.hero-meta { margin: 6px 0 0; font-size: 12.5px; line-height: 18px; color: var(--text-secondary); }
+.hero-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+
+/* 第 2 层：四列 KPI 指标条 */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.kpi-card {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+}
+.kpi-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.01em;
+}
+.mini-tag {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--text-secondary);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.kpi-value {
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin: 0;
+  color: var(--text);
+}
+.kpi-time { font-size: 19px; line-height: 28px; }
+.kpi-status { font-size: 18px; line-height: 28px; font-weight: 650; color: var(--ok-text); }
+.kpi-sub { margin: 6px 0 0; font-size: 12px; line-height: 18px; color: var(--text-muted); }
+.cond-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.meter-track { height: 5px; border-radius: 999px; background: var(--tint); overflow: hidden; margin-top: 10px; }
+.meter-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #0066CC 0%, #3B82F6 100%); }
+.kpi-link {
+  margin-top: auto;
+  padding-top: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  line-height: 18px;
+  font-weight: 550;
+  color: var(--accent);
+  text-decoration: none;
+  border-radius: 6px;
+  width: fit-content;
+}
+.kpi-link:hover { color: var(--accent-hover); text-decoration: underline; }
+
+/* 第 3 层：1.45:1 主次双栏工作区 */
+.workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.workspace-main, .workspace-side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px 22px;
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+}
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.card-title-group { display: flex; align-items: center; gap: 9px; }
+.card-title { font-size: 15px; line-height: 22px; font-weight: 600; letter-spacing: -0.01em; margin: 0; color: var(--text); }
+.icon-chip {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.icon-amber { background: var(--warn-bg); color: var(--warn-text); }
+.icon-blue { background: var(--accent-soft); color: var(--accent); }
+
+.todo-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.todo-item {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--subtle);
+  border: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+.todo-left { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
+.todo-dot { width: 7px; height: 7px; border-radius: 999px; margin-top: 7px; flex-shrink: 0; }
+.dot-warn { background: var(--warn-text); }
+.dot-neutral { background: var(--neutral-text); }
+.dot-ok { background: var(--ok-text); }
+.todo-text { font-size: 13.5px; line-height: 20px; font-weight: 550; color: var(--text); }
+.todo-sub { font-size: 12px; line-height: 18px; color: var(--text-muted); margin-top: 2px; }
+.pill-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 550;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-xs);
+}
+.pill-action:hover { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
+.head-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 550;
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: 6px;
+}
+.head-link:hover { color: var(--accent-hover); text-decoration: underline; }
+
+.report-body {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--subtle);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.report-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.mini-stat { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+.mini-stat-label { font-size: 12px; line-height: 18px; color: var(--text-muted); }
+.mini-stat-num { font-size: 16px; line-height: 22px; font-weight: 650; color: var(--text); margin-top: 2px; }
+.report-hint { font-size: 12px; line-height: 18px; color: var(--text-secondary); margin: 0; }
+
+.stat-list { display: flex; flex-direction: column; }
+.stat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 2px;
+  border-bottom: 1px solid var(--border);
+}
+.stat-row:first-child { padding-top: 2px; }
+.stat-row:last-child { border-bottom: 0; padding-bottom: 2px; }
+.stat-name { font-size: 13px; color: var(--text-secondary); }
+.stat-pill {
+  font-size: 12.5px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--text);
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--tint);
+}
+.quota-block { display: flex; flex-direction: column; gap: 12px; }
+.quota-row-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 12.5px; }
+.quota-row-top strong { font-weight: 600; color: var(--text); }
+.quota-row-top span { color: var(--text-secondary); }
+.quota-note { margin-top: 12px; font-size: 12px; line-height: 18px; color: var(--text-muted); }
+
+/* 第 4 层：底部折叠边界说明 */
+.boundary-note {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.62);
+  padding: 12px 16px;
+}
+.boundary-note summary {
+  cursor: pointer;
+  font-size: 12.5px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+  border-radius: 6px;
+}
+.boundary-note summary::-webkit-details-marker { display: none; }
+.boundary-list {
+  margin: 10px 0 2px;
+  padding-left: 18px;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  line-height: 20px;
+}
+.boundary-list li { margin: 4px 0; }
+
+/* 设计标注面板 */
+.spec-panel {
+  max-width: 1280px;
+  margin: 20px auto 48px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  padding: 20px 24px;
+}
+.spec-panel h2 { font-size: 15px; line-height: 22px; margin: 0 0 12px; }
+.spec-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; font-size: 12px; line-height: 19px; color: var(--text-secondary); }
+.spec-grid h3 { font-size: 13px; color: var(--text); margin: 0 0 6px; }
+.spec-grid ul { margin: 0; padding-left: 16px; }
+:root :is(a[href], button, input, select, textarea, summary, [tabindex]):focus-visible,
+:root input[type="time"]:focus-within,
+:root input[type="date"]:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(0, 102, 204, 0.22);
+}
+</style>
+</head>
+<body>
+<div class="canvas-wrap">
+  <div class="fold-line" aria-hidden="true"><span class="fold-tag">首屏边界 · 1280×900</span></div>
+  <div class="draft-strip">
+    <span><strong>设计示例</strong> · 渠道运营视觉稿，展示模拟示例数据，不代表实际应用或真实外发结果</span>
+    <span>视图：普通窗口 1280×900 · 温润轻量浅色桌面风 · 严格只读刷新</span>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg>
+        </span>
+        <span class="brand-title">渠道运营</span>
+        <span class="project-pill">当前项目：DoMore（示例）</span>
+      </div>
+      <nav class="nav-tabs" aria-label="渠道运营主导航">
+        <a class="nav-tab" href="#overview" aria-current="page"><span class="tab-idx" aria-hidden="true">1</span>总览</a>
+        <a class="nav-tab" href="#settings"><span class="tab-idx" aria-hidden="true">2</span>设置</a>
+        <a class="nav-tab" href="#records"><span class="tab-idx" aria-hidden="true">3</span>记录</a>
+      </nav>
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-ghost" aria-label="刷新状态，仅只读读取当前项目状态">
+          <span class="tab-idx" aria-hidden="true">4</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+          <span>刷新状态</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="whisper-bar" role="status">
+      <span class="whisper-left"><span class="status-dot" aria-hidden="true"></span>已同步 · 只读视图</span>
+      <span>更新于 2026-12-01 20:38（本机时间）</span>
+    </div>
+
+    <!-- 第 1 层：首屏状态与首要行动横幅 -->
+    <section class="hero-panel" aria-label="当前模式与运行状态">
+      <div class="hero-info">
+        <div class="hero-top">
+          <h1>总览</h1>
+          <span class="pill pill-stone">受控模拟模式</span>
+          <span class="pill pill-muted">正式发送持续关闭</span>
+        </div>
+        <div class="hero-status-line">
+          <span class="state-dot" aria-hidden="true"></span>
+          <p class="hero-state">运行中（受控）</p>
+        </div>
+        <p class="hero-meta">市场 DE · GB · 柏林（中欧时间） · 每日 10:00 · 恢复补查已完成</p>
+      </div>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-danger"><span class="tab-idx" aria-hidden="true">5</span>停止运行</button>
+      </div>
+    </section>
+
+    <!-- 第 2 层：四列一眼扫完 KPI 指标条 -->
+    <section class="kpi-strip" aria-label="核心运行指标">
+      <article class="kpi-card">
+        <div class="kpi-head">
+          <span class="eyebrow">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            下次计划
+          </span>
+          <span class="mini-tag">预览</span>
+        </div>
+        <p class="kpi-value kpi-time">2026-12-02 17:00</p>
+        <p class="kpi-sub">柏林（中欧时间）10:00 · 未运行</p>
+        <div class="cond-list">
+          <span class="pill pill-ok">配置已确认</span>
+          <span class="pill pill-ok">已开启</span>
+        </div>
+        <a class="kpi-link" href="#settings-schedule"><span class="tab-idx" aria-hidden="true">6</span>调整日程与时区 →</a>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-head">
+          <span class="eyebrow">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg>
+            今日投递
+          </span>
+          <span class="mini-tag">柏林日界</span>
+        </div>
+        <p class="kpi-value">1 / 3</p>
+        <p class="kpi-sub">已就绪 1 份 · 未查收不计零</p>
+        <a class="kpi-link" href="#records-submissions"><span class="tab-idx" aria-hidden="true">7</span>投稿记录 →</a>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-head">
+          <span class="eyebrow">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            编辑回信
+          </span>
+        </div>
+        <p class="kpi-value kpi-status">已完整查收</p>
+        <p class="kpi-sub">未完整查收绝不显示 0</p>
+        <a class="kpi-link" href="#records-replies"><span class="tab-idx" aria-hidden="true">8</span>回信记录 →</a>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-head">
+          <span class="eyebrow">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            今日调用剩余
+          </span>
+          <span class="mini-tag">硬上限</span>
+        </div>
+        <p class="kpi-value">14 / 20</p>
+        <div class="meter-track" aria-hidden="true"><div class="meter-fill" style="width:70%;"></div></div>
+        <a class="kpi-link" href="#settings-quota"><span class="tab-idx" aria-hidden="true">9</span>额度设置 →</a>
+      </article>
+    </section>
+
+    <!-- 第 3 层：1.45:1 主次双栏工作区 -->
+    <div class="workspace-grid">
+      <div class="workspace-main">
+        <section class="card" aria-label="待办事项">
+          <div class="card-head">
+            <div class="card-title-group">
+              <span class="icon-chip icon-amber" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              </span>
+              <h2 class="card-title">待办事项</h2>
+            </div>
+            <span class="pill pill-warn">3 项待确认</span>
+          </div>
+          <ul class="todo-list">
+            <li class="todo-item">
+              <div class="todo-left">
+                <span class="todo-dot dot-warn" aria-hidden="true"></span>
+                <div>
+                  <div class="todo-text">2 封编辑回信待确认跟进与接手</div>
+                  <div class="todo-sub">DE 1 封要求补充素材 · GB 1 封待确认人工接手</div>
+                </div>
+              </div>
+              <a class="pill-action" href="#records-replies"><span class="tab-idx" aria-hidden="true">10</span>查看回信 →</a>
+            </li>
+            <li class="todo-item">
+              <div class="todo-left">
+                <span class="todo-dot dot-neutral" aria-hidden="true"></span>
+                <div>
+                  <div class="todo-text">1 份模拟稿件缺少媒体配图</div>
+                  <div class="todo-sub">GB 市场草稿已保留，未计入已投递</div>
+                </div>
+              </div>
+              <a class="pill-action" href="#records-submissions"><span class="tab-idx" aria-hidden="true">11</span>查看投稿 →</a>
+            </li>
+            <li class="todo-item">
+              <div class="todo-left">
+                <span class="todo-dot dot-ok" aria-hidden="true"></span>
+                <div>
+                  <div class="todo-text">2026-12-01 日报快照待查阅</div>
+                  <div class="todo-sub">快照完整 · 历史不可变</div>
+                </div>
+              </div>
+              <a class="pill-action" href="#records-reports"><span class="tab-idx" aria-hidden="true">12</span>查看日报 →</a>
+            </li>
+          </ul>
+        </section>
+
+        <article class="card" aria-label="最近日报">
+          <div class="card-head">
+            <div class="card-title-group">
+              <span class="icon-chip icon-blue" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              </span>
+              <h2 class="card-title">最近日报 · 2026-12-01</h2>
+            </div>
+            <a class="pill-action" href="#records-reports"><span class="tab-idx" aria-hidden="true">13</span>查看完整日报 →</a>
+          </div>
+          <div class="report-body">
+            <div class="report-summary">
+              <div class="mini-stat"><div class="mini-stat-label">待办 / 异常</div><div class="mini-stat-num">3 / 0</div></div>
+              <div class="mini-stat"><div class="mini-stat-label">回信 / 投递</div><div class="mini-stat-num">3 / 1</div></div>
+              <div class="mini-stat"><div class="mini-stat-label">当日调用</div><div class="mini-stat-num">6 次</div></div>
+            </div>
+            <p class="report-hint">生成于 2026-12-01 20:30（本机时间） · 当前偏好：总览和记录均显示（切换为“仅在记录中显示”时仅留日期与查看入口）。</p>
+          </div>
+        </article>
+      </div>
+
+      <aside class="workspace-side">
+        <section class="card" aria-label="编辑回信分类">
+          <div class="card-head">
+            <h2 class="card-title">回信分类</h2>
+            <a class="head-link" href="#records-replies"><span class="tab-idx" aria-hidden="true">14</span>详情 →</a>
+          </div>
+          <div class="stat-list">
+            <div class="stat-row"><span class="stat-name">编辑回复</span><span class="stat-pill">2</span></div>
+            <div class="stat-row"><span class="stat-name">系统回执</span><span class="stat-pill">1</span></div>
+            <div class="stat-row"><span class="stat-name">退信</span><span class="stat-pill">0</span></div>
+            <div class="stat-row"><span class="stat-name">用户回复／已接手</span><span class="stat-pill">1</span></div>
+            <div class="stat-row"><span class="stat-name">含义待核实</span><span class="stat-pill">0</span></div>
+          </div>
+        </section>
+
+        <section class="card" aria-label="剩余额度与搜索配额">
+          <div class="card-head">
+            <h2 class="card-title">剩余额度与搜索配额</h2>
+            <span class="mini-tag">Token 未知</span>
+          </div>
+          <div class="quota-block">
+            <div>
+              <div class="quota-row-top"><span>本次运行调用</span><strong>14 / 20 次</strong></div>
+              <div class="meter-track" aria-hidden="true"><div class="meter-fill" style="width:70%;"></div></div>
+            </div>
+            <div>
+              <div class="quota-row-top"><span>今日调用剩余</span><strong>14 / 20 次</strong></div>
+              <div class="meter-track" aria-hidden="true"><div class="meter-fill" style="width:70%;"></div></div>
+            </div>
+            <div>
+              <div class="quota-row-top"><span>单轮搜索请求</span><strong>8 / 12 次</strong></div>
+              <div class="meter-track" aria-hidden="true"><div class="meter-fill" style="width:67%;"></div></div>
+            </div>
+            <div>
+              <div class="quota-row-top"><span>单轮搜索时长</span><strong>620 / 900 秒</strong></div>
+              <div class="meter-track" aria-hidden="true"><div class="meter-fill" style="width:69%;"></div></div>
+            </div>
+          </div>
+          <p class="quota-note">实际 Token 用量未知、不显示虚构费用；修改配置或重启不清零既有消耗。</p>
+        </section>
+      </aside>
+    </div>
+
+    <!-- 第 4 层：底部折叠运行与安全边界说明 -->
+    <details class="boundary-note">
+      <summary><span class="tab-idx" aria-hidden="true">15</span>运行与安全边界说明</summary>
+      <ul class="boundary-list">
+        <li>当前为受控模拟模式，正式发送持续关闭，未连接真实邮箱；全部配置与记录按当前项目独立隔离。</li>
+        <li>打开、切页与刷新状态均为只读操作，不会触发搜索、查信、写信、发送或生成新日报。</li>
+        <li>停止运行立即撤销当前执行权并保留在途结果；修改设置前请先停止运行。</li>
+        <li>调用额度按实际次数设硬上限，实际 Token 用量未知、不显示费用；重启与修改配置均不清零消耗。</li>
+      </ul>
+    </details>
+  </main>
+</div>
+
+<aside class="spec-panel" aria-label="设计标注说明">
+  <h2>总览（普通窗口 1280×900）视觉 / 排版 / 焦点说明</h2>
+  <div class="spec-grid">
+    <div>
+      <h3>三层动线与首屏边界</h3>
+      <ul>
+        <li>画布底色 <code>#F5F4EF</code>，主体最大宽 <code>1120px</code>，顶部固定 <code>60px</code> 半透明磨砂分段胶囊导航。</li>
+        <li>首屏（0–900px）呈现：Workspace Hero（运行中 + 红色“停止运行”）、四列 KPI 指标条及 <code>1.45:1</code> 双栏顶部（待办事项与回信分类）。</li>
+        <li>详细边界说明收进底部 <code>&lt;details&gt;</code>，保持首屏清爽易扫。</li>
+      </ul>
+    </div>
+    <div>
+      <h3>字号、间距与色板</h3>
+      <ul>
+        <li>标题 <code>24/32px</code>（650），区块标题 <code>15/22px</code>（600），KPI 核心值 <code>28/34px</code>（700），正文 <code>13.5/21px</code>，辅助 <code>12/18px</code>。</li>
+        <li>主文本 <code>#18181B</code>、强调/焦点 <code>#0066CC</code>、危险 <code>#DC2626</code>；卡片圆角 <code>16px</code>，子块 <code>12px</code>，按钮高 <code>36px</code>。</li>
+      </ul>
+    </div>
+    <div>
+      <h3>连续键盘焦点顺序（1–15）</h3>
+      <ul>
+        <li><code>1–3</code> 主导航（总览/设置/记录）→ <code>4</code> 只读刷新状态 → <code>5</code> 停止运行。</li>
+        <li><code>6–9</code> 四列 KPI 指标入口（下次计划、今日投递、编辑回信、今日调用剩余），指标位于待办之前。</li>
+        <li><code>10–12</code> 待办直达链接 → <code>13</code> 查看完整日报 → <code>14</code> 回信分类详情 → <code>15</code> 底部折叠边界说明 <code>&lt;summary&gt;</code>。</li>
+      </ul>
+    </div>
+  </div>
+</aside>
+</body>
+</html>

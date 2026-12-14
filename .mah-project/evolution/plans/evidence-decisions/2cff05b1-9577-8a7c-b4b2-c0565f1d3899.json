@@ -1,0 +1,110 @@
+{
+  "schema_version": 4,
+  "kind": "step_delivery",
+  "delivery_id": "2cff05b1-9577-8a7c-b4b2-c0565f1d3899",
+  "plan_id": "6dc47fdd-ef77-8970-b940-a2f8415277e6",
+  "step_id": "channel-same-session-reload",
+  "contract_sha256": "2824b22d84d491f119865ab3446a43855c82972c299726172c9a3996eb9ba9a5",
+  "state_sha256": "993e5c6b924a34c54108d9b776a8810bbfd6867b367f71a2c2ec75e8eeb0015b",
+  "statement": {
+    "affected_features": {
+      "features": [
+        {
+          "feature": "渠道运营工作台的刷新和设置草稿",
+          "result": "通过本产品步骤所需验证，后续完整开发验收继续保留。",
+          "risk": "重载可能丢失草稿或误用项目上下文，弹窗背景保护可能影响原有操作。",
+          "verified_by": "完整417项组件回归、四语真实重载、跨页草稿取消与放弃实测、同库数据对账和组件构建。"
+        }
+      ],
+      "none_reason": ""
+    },
+    "changes": [
+      "commit:app:36a3d916d2e68a1da0da53fc6a49d8b6db917e7d",
+      "commit:project:ab0532e9ca79005ac4b5fc84e4e83765c5917adf",
+      "commit:project:2b5d0cdb1268031875481427ad3504f71d390bb3"
+    ],
+    "claims": [
+      {
+        "answers": "location.reload 与只读数据重读分别呈现，重载后保留界面语言、当前页签、项目及筛选。",
+        "claim": "当前业务文档的四语公开重载及同会话偏好保持",
+        "result": "通过",
+        "verified_by": "组件全量417项回归及构建通过。公开MAH主窗口隔离实测四种语言的非默认设置页重载，标题、语言、设置页签、项目和端口保持，各自显示真实导航重载完成状态。非默认收件事项分类重载后保持。代码与实测六个运行文件逐字相同。"
+      },
+      {
+        "answers": "未保存草稿要求明确取消或放弃，业务写入和写后回读期间禁止重载，执行前核对项目、文档URL项目、身份代次和当前视图。",
+        "claim": "跨页草稿保护和陈旧确认失效",
+        "result": "通过",
+        "verified_by": "实际应用DOM和控制器回归覆盖关闭、Escape、取消、放弃、跨页隐藏草稿、在途读写及项目和页签变化。真实窗口修改时区草稿后跨页，精确可见按钮聚焦并Space激活确认，取消后草稿仍在；再次明确放弃才重载并回到保存基线，未保存业务数据。"
+      },
+      {
+        "answers": "新模块由固定公开资源登记提供，重载仅执行导航和只读回读，设计与产品行为一致。",
+        "claim": "项目安全、资源和指导一致性",
+        "result": "通过",
+        "verified_by": "入口和资源清单回归、完整组件417项零跳过、构建及skills validate/audit均通过。实机前后33张表逻辑摘要相同，正式发送与各模块正式开关关闭。组件和项目提交均发布到各自原配置origin main并经远端回读。"
+      }
+    ],
+    "decision": {
+      "accept": true,
+      "rationale": "源码、设计、发布提交与独立实机结果一致。重载产品路径和必要草稿保护已在公开MAH主窗口验证，完整组件回归、资源构建及治理检查通过。仅接受本产品步骤，保留工具步骤、完整开发验收、历史记录处置和间歇性宿主问题各自未完成义务。"
+    },
+    "declaration_sha256": "e4549e9a9e9afd2754bb340958442ef8411d1dcee3e419c9a3143f01f33ae0e2",
+    "not_done": [
+      {
+        "item": "完整开发版实际使用验收及验收工具步骤",
+        "reason": "属于各自独立步骤，须绑定当前正式交付版本继续执行。"
+      },
+      {
+        "item": "历史工具输出记录的正式处置",
+        "reason": "反馈仅有接收回执，记录处置尚无回执，本产品步骤不对其作结论。"
+      },
+      {
+        "item": "宿主间歇性空白根因消除",
+        "reason": "本轮受控加载失败后单次重试恢复成功，尚不能确定历史间歇性空白触发原因。"
+      }
+    ],
+    "plan_id": "6dc47fdd-ef77-8970-b940-a2f8415277e6",
+    "schema_version": 1,
+    "step_id": "channel-same-session-reload",
+    "summary": "已交付四语言安全页面重载操作，真实 MAH 主窗口验证同会话偏好保持及跨页未保存草稿的取消和放弃保护。"
+  },
+  "statement_sha256": "f3da90d6f30c4adafa1b3e8464918bdf9c36e35689876019a97f1c8dd63cbf03",
+  "decision": {
+    "decided_by_agent_id": "codex-external",
+    "decided_with_model_id": "gpt-6.1-sol",
+    "decided_identity_source": "self_declared",
+    "decided_at": "2026-12-12T08:26:07.278Z"
+  },
+  "absence_proof": {
+    "schema_version": 1,
+    "project_git_head": "2b5d0cdb1268031875481427ad3504f71d390bb3",
+    "target_ref": "step:6dc47fdd-ef77-8970-b940-a2f8415277e6:channel-same-session-reload",
+    "work_count": 94,
+    "claim_count": 5,
+    "change_request_binding_count": 36,
+    "target_carrier_works": [],
+    "target_change_request_bindings": [],
+    "ceg_change_request_refs": [
+      "change-request:85240b2e-e3d5-433f-af2b-e72a00c077fa",
+      "change-request:c777add2-767e-4ea7-a082-c68bb7c8516d"
+    ],
+    "change_request_skipped": [],
+    "coverage_row": {
+      "dependency_state": "satisfied",
+      "orphan_undelivered_step_ids": [],
+      "plan_id": "6dc47fdd-ef77-8970-b940-a2f8415277e6",
+      "plan_work_facts": [],
+      "project_git_head": "2b5d0cdb1268031875481427ad3504f71d390bb3",
+      "step_facts": [
+        {
+          "change_request_evidence_readable": true,
+          "change_request_evidence_readbacks": [],
+          "dependency_state": "satisfied",
+          "step_id": "channel-same-session-reload",
+          "work_coverage_exists": false,
+          "work_facts": []
+        }
+      ],
+      "unresolved_change_request_ids": []
+    }
+  }
+}

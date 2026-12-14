@@ -1,0 +1,82 @@
+{
+  "acceptance": "Preserve the frontend views and components while extending SQLite storage, server.mjs APIs and core/adapter.js to persist multiple channel schedules, archive manual web-form submissions, securely upload and manage local image/video assets, and store multiple products and their domain metadata. Pass isolated development verification and the complete regression suite. Live sending remains disabled by default.",
+  "change_request_ids": [],
+  "created_at": "2026-12-02T17:18:09.364Z",
+  "design_doc_refs": [
+    "docs/architecture/domore-channel-operations-v2.md"
+  ],
+  "former_handles": [
+    "plan-1-6"
+  ],
+  "number": 6,
+  "plan_id": "241c29e2-6dff-8b11-9fd4-707fd96e3dc4",
+  "plan_migration_source": {
+    "handles": {},
+    "written": {
+      "acceptance": "Preserve the frontend views and components while extending SQLite storage, server.mjs APIs and core/adapter.js to persist multiple channel schedules, archive manual web-form submissions, securely upload and manage local image/video assets, and store multiple products and their domain metadata. Pass isolated development verification and the complete regression suite. Live sending remains disabled by default.",
+      "change_request_ids": [],
+      "created_at": "2026-12-02T17:18:09.364Z",
+      "design_doc_refs": [
+        "docs/architecture/domore-channel-operations-v2.md"
+      ],
+      "former_handles": [
+        "plan-1-6"
+      ],
+      "number": 6,
+      "plan_id": "241c29e2-6dff-8b11-9fd4-707fd96e3dc4",
+      "priority": 5,
+      "produced_refs": [
+        "requirement:5c04f405-51f0-4d13-a7b3-51b620fb85af",
+        "plan:241c29e2-6dff-8b11-9fd4-707fd96e3dc4",
+        "design-doc:docs/architecture/domore-channel-operations-v2.md",
+        "step:241c29e2-6dff-8b11-9fd4-707fd96e3dc4:channel-v2-backend-implement",
+        "step:241c29e2-6dff-8b11-9fd4-707fd96e3dc4:channel-v2-backend-verify",
+        "evidence:commit:dc15df0abc8de4869e52cbfff5a59753f99e2e31",
+        "evidence:design-doc:docs/architecture/domore-channel-operations.md",
+        "evidence:design-doc:docs/architecture/domore-editorial-submission.md",
+        "evidence:plan:dc8fd5d1-f07d-87ed-a04d-811708609a9d",
+        "evidence:plan:09509d53-b739-89f9-b031-015f69970f85",
+        "evidence:plan:6dc47fdd-ef77-8970-b940-a2f8415277e6",
+        "evidence:requirement:f2a10537-b60e-43dd-a151-865799e3b199",
+        "evidence:docs/architecture/assets/channel-operations-v2/HANDOFF.md",
+        "evidence:docs/architecture/assets/channel-operations-v2/app.js",
+        "evidence:docs/architecture/assets/channel-operations-v2/core/adapter.js"
+      ],
+      "proposal_ids": [],
+      "rationale": "The user and Antigravity's Gemini finalized and componentized the new four-tab Channel Operations workbench. Its prototype and integration guide were committed to Project Git main at commit:dc15df0abc8de4869e52cbfff5a59753f99e2e31 under docs/architecture/assets/channel-operations-v2/. Unfinished plan-1-3 (dc8fd5d1-f07d-87ed-a04d-811708609a9d) remained at verification of the old three-page interface, so further work on its focus and read-only record details would be sunk cost. Without reopening completed plans plan-1-1 or plan-1-2, this requirement replaces the old layout specification in docs/architecture/domore-channel-operations.md, adds four-tab restoration and verification to plan-1-3 using the prototype and core/adapter.js boundary, preserves the order of plan-1-4 (sidebar entry and local service) and plan-1-5 (actual development-build acceptance) while updating their four-tab scope, and adds a separate phase-two backend plan for persistent channel schedules, manual-form archives, local assets and multiple-product metadata.",
+      "requirement_ids": [
+        "5c04f405-51f0-4d13-a7b3-51b620fb85af"
+      ],
+      "schema_version": 4,
+      "status": "ready",
+      "title": "Extend the backend for channel schedules, form archives and assets",
+      "updated_at": "2026-12-02T17:18:09.364Z"
+    }
+  },
+  "produced_refs": [
+    "requirement:5c04f405-51f0-4d13-a7b3-51b620fb85af",
+    "plan:241c29e2-6dff-8b11-9fd4-707fd96e3dc4",
+    "design-doc:docs/architecture/domore-channel-operations-v2.md",
+    "step:241c29e2-6dff-8b11-9fd4-707fd96e3dc4:channel-v2-backend-implement",
+    "step:241c29e2-6dff-8b11-9fd4-707fd96e3dc4:channel-v2-backend-verify",
+    "evidence:commit:dc15df0abc8de4869e52cbfff5a59753f99e2e31",
+    "evidence:design-doc:docs/architecture/domore-channel-operations.md",
+    "evidence:design-doc:docs/architecture/domore-editorial-submission.md",
+    "evidence:plan:dc8fd5d1-f07d-87ed-a04d-811708609a9d",
+    "evidence:plan:09509d53-b739-89f9-b031-015f69970f85",
+    "evidence:plan:6dc47fdd-ef77-8970-b940-a2f8415277e6",
+    "evidence:requirement:f2a10537-b60e-43dd-a151-865799e3b199",
+    "evidence:docs/architecture/assets/channel-operations-v2/HANDOFF.md",
+    "evidence:docs/architecture/assets/channel-operations-v2/app.js",
+    "evidence:docs/architecture/assets/channel-operations-v2/core/adapter.js"
+  ],
+  "proposal_ids": [],
+  "rationale": "The user and Antigravity's Gemini finalized and componentized the new four-tab Channel Operations workbench. Its prototype and integration guide were committed to Project Git main at commit:dc15df0abc8de4869e52cbfff5a59753f99e2e31 under docs/architecture/assets/channel-operations-v2/. Unfinished plan-1-3 (dc8fd5d1-f07d-87ed-a04d-811708609a9d) remained at verification of the old three-page interface, so further work on its focus and read-only record details would be sunk cost. Without reopening completed plans plan-1-1 or plan-1-2, this requirement replaces the old layout specification in docs/architecture/domore-channel-operations.md, adds four-tab restoration and verification to plan-1-3 using the prototype and core/adapter.js boundary, preserves the order of plan-1-4 (sidebar entry and local service) and plan-1-5 (actual development-build acceptance) while updating their four-tab scope, and adds a separate phase-two backend plan for persistent channel schedules, manual-form archives, local assets and multiple-product metadata.",
+  "requirement_ids": [
+    "5c04f405-51f0-4d13-a7b3-51b620fb85af"
+  ],
+  "schema_version": 5,
+  "status": "ready",
+  "title": "Extend the backend for channel schedules, form archives and assets",
+  "updated_at": "2026-12-02T17:18:09.364Z"
+}

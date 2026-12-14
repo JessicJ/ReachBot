@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "entries": [
+    {
+      "id": "channel-operations",
+      "label": "ReachBot",
+      "kind": "cli",
+      "target": "npm",
+      "args": [
+        "--prefix",
+        "components/app",
+        "run",
+        "project-entry",
+        "--",
+        "--project-root",
+        "../..",
+        "--port",
+        "4317"
+      ],
+      "launch_mode": "foreground",
+      "open_mode": "internal",
+      "content_url": "http://127.0.0.1:4317/?projectId=6376d0b1-dbf0-433c-9613-7b03efdf2e52",
+      "component_id": "app",
+      "description": "Open the ReachBot distribution workbench inside the main window.",
+      "icon": "layout-dashboard",
+      "priority": 0,
+      "enabled": true,
+      "registered_by": {
+        "actor_kind": "agent",
+        "actor_id": "mah-project-entry-cli",
+        "at": "2026-12-04T06:22:28.969Z"
+      }
+    }
+  ]
+}

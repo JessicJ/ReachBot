@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "section_id": "f10a0b76-5c56-839e-a22c-ad8f4ad5cd30",
+      "label": "Channel Operations",
+      "order": 1
+    },
+    {
+      "section_id": "be4c7c08-7376-81b9-b7b8-38c5f01b2b29",
+      "label": "Project foundation",
+      "order": 2
+    }
+  ]
+}

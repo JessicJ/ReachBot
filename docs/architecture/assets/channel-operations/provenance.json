@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "summary": "Public inventory of the archived three-page prototype. Antigravity Gemini produced the historical visual designs. The supporting specification is an English adaptation. Source conversations, machine paths and internal review records are excluded.",
+  "status_owner_ref": "../../domore-channel-operations.md",
+  "current_files": [
+    {
+      "path": "README.md",
+      "sha256": "1dc42df7b334956fd4487536e0e1a00a12514db16caeed06461178d1bab60a1c"
+    },
+    {
+      "path": "overview-narrow.html",
+      "sha256": "69871cea2b7718f61a40a5db5b75cee96077270bfa9e463072b015c2e665511c"
+    },
+    {
+      "path": "overview-wide.html",
+      "sha256": "caeaeb98c5285a65be9ccaa297cdd389f596554b7f7bc0650ed6d2664d5bfe9f"
+    },
+    {
+      "path": "records-narrow.html",
+      "sha256": "dda28f5d61ccb4a8df836b4bedf8916aa2da2a15c92f2d151b94727b9480902b"
+    },
+    {
+      "path": "records-wide.html",
+      "sha256": "61739226778e592c7663be4e6dce85019e4b27bd9499ef19649efa0dfcb15ba5"
+    },
+    {
+      "path": "settings-narrow.html",
+      "sha256": "2d5f3f68ebb880e0a152fc9b71a71965ed34a3021c82318d4b1073d64901244b"
+    },
+    {
+      "path": "settings-wide.html",
+      "sha256": "76ef75c3816cf9ba1921b61f297129345a999c3a36c807bc29ca48a13f3f21cf"
+    },
+    {
+      "path": "specification.md",
+      "sha256": "7a86cfabe3acb766c2ced0acf24729465c92c96ea4b16b99d268d83ecb952d75"
+    },
+    {
+      "path": "states.html",
+      "sha256": "64e9fdad3aae0dbf86277e5cef28cbbd8b25913055090f886b26cf985401b47d"
+    }
+  ]
+}

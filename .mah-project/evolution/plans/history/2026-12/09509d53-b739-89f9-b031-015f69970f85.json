@@ -1,0 +1,121 @@
+{
+  "acceptance": "通过公开项目入口接口接入名为渠道运营的主窗口内嵌入口，本机服务按项目准备并复用；交付前完成冷启动、重复打开、失败重试、错误服务识别和项目数据隔离的受控检查。注册与页面实际加载分开留证，不以启动命令成功代替打开成功。 前提为 plan-1-3 的 channel-v2-restore 已交付且证据验证；本次入口接入独立于该计划尚未完成的页面独立验证，不宣告窄屏或整体验收通过。",
+  "depends_on": [
+    "a2c49779-bdfe-8ff3-868e-e1c462f27fb7"
+  ],
+  "design_doc_refs": [
+    "docs/architecture/domore-channel-entry.md"
+  ],
+  "features": [
+    {
+      "feature_id": "7db2d17b-2e68-803b-ab0f-a50fbba74f40",
+      "role": "build"
+    },
+    {
+      "feature_id": "8969c119-1993-88d2-80ee-b147533cc685",
+      "role": "build"
+    },
+    {
+      "feature_id": "fbe28bfc-adf1-802e-9775-4962292cc28d",
+      "role": "build"
+    }
+  ],
+  "former_handles": [
+    "plan-1-4"
+  ],
+  "number": 4,
+  "plan_id": "09509d53-b739-89f9-b031-015f69970f85",
+  "requirement_ids": [
+    "5c04f405-51f0-4d13-a7b3-51b620fb85af",
+    "f2a10537-b60e-43dd-a151-865799e3b199"
+  ],
+  "schema_version": 1,
+  "sealed_at": "2026-12-07T07:18:39.059Z",
+  "steps": [
+    {
+      "decided_at": "2026-12-04T09:06:01.320Z",
+      "decided_by": {
+        "agent_id": "codex",
+        "identity_source": "self_declared",
+        "model_id": "gpt-6"
+      },
+      "delivered_commits": [
+        "commit:a02e214bf429d360358c372441213fb871d0238c",
+        "commit:07a097589a838ac366fa252e75db614611c3d7be"
+      ],
+      "delivery_summary": "当前合同允许 carrier_free 交付。原实现已在主线；当前版真实窗口、同一实例的两侧读数和全量隔离测试共同满足本实施步骤。",
+      "implemented_by": {
+        "agent_id": "codex",
+        "identity_source": "mah_task",
+        "model_id": "gpt-6.1-sol",
+        "task_id": "0d4add18-4dc5-453e-a453-b93b3015ef2b"
+      },
+      "kind": "implementation",
+      "number": 1,
+      "status": "delivered",
+      "step_id": "channel-entry-implement",
+      "summary": "通过 MAH 受支持的项目入口机制，在主窗口内打开当前项目的渠道运营页面。"
+    },
+    {
+      "decided_at": "2026-12-04T13:35:36.371Z",
+      "decided_by": {
+        "agent_id": "codex",
+        "model_id": "gpt-6-astra"
+      },
+      "delivered_commits": [
+        "commit:c7a15ef43a332405f8718c132f3f67e2eec1f843"
+      ],
+      "delivery_summary": "在原冻结范围内保留既有入口测试并补齐公开参数数组协议、生命周期、真实依赖失败修复、三种资源就绪失败、两真实项目身份与资源及不同配置日报回读、同一适配器可信缓存和写入目标隔离、非空业务历史只读与重启保持，以及无关服务和数据保护。组件说明保留已正确的独占设计引用并补范围说明。最终提交 c7a15ef43a332405f8718c132f3f67e2eec1f843 经专项18项、全量及提交后精确回归397项全部通过，零失败零跳过，无隔离后台残留，Architect终审无阻断。组件已提交并包含本工作区最后FETCH_HEAD，两仓干净，规范求助决定no_case。正式发送持续关闭，仅提交本步骤交付候选，不宣告真实MAH窗口、后续验证或整体验收通过，不自行修改领域或协调状态；原Work事务独立验收、发布和结算。",
+      "kind": "implementation",
+      "number": 4,
+      "status": "delivered",
+      "step_id": "channel-entry-suite",
+      "summary": "在 app 组件中补齐并持久化渠道运营入口生命周期与双项目数据隔离的受控验证测试套件。"
+    },
+    {
+      "decided_at": "2026-12-07T05:48:57.590Z",
+      "decided_by": {
+        "agent_id": "codex",
+        "model_id": "gpt-6-astra"
+      },
+      "delivered_commits": [
+        "commit:0aa8972ef184efc544e939bf72d323880e750a4a",
+        "commit:ff9d7afae9ad5968428f04b9f1c82a9704b08786"
+      ],
+      "delivery_summary": "同一Task与Attempt内完成原拒绝要求的纠正。已核验已有修复提交及当前主线继承，登记与实际服务及当前项目身份完整核对，成功返回仅含已核实字段；三字段独立篡改与恢复复用持久化回归通过。当前HEAD专项21项、全量401项零失败零跳过，登记、业务与他项目数据保持，隔离服务全部退出，Architect终审无阻断。两仓干净并包含最后FETCH_HEAD，复用已有提交不造空提交；规范no_case成功。旧失败与错误停止依据保留，当前能力已真实核实；设计保持draft，不转授真实GUI或整体验收。仅提供原Work交付候选，由标准事务独立验收、发布和结算。",
+      "kind": "implementation",
+      "number": 5,
+      "status": "delivered",
+      "step_id": "channel-entry-identity-fix",
+      "summary": "修复渠道运营准备器的服务复用门禁：登记文件、实际服务身份与当前项目的五项身份必须完全一致才允许复用，并补齐登记字段篡改的持久化回归。"
+    },
+    {
+      "decided_at": "2026-12-07T06:55:01.943Z",
+      "decided_by": {
+        "agent_id": "codex",
+        "model_id": "gpt-6-astra"
+      },
+      "delivered_commits": [
+        "commit:0aa8972ef184efc544e939bf72d323880e750a4a",
+        "commit:5968e4b2ccfea38d95f4fae0f1f1245e7b5f71f0"
+      ],
+      "delivery_summary": "精确已发布组件提交0aa8972ef184efc544e939bf72d323880e750a4a完成无组件修改的独立只读验证。专项21项与最终全量401项全部通过，零失败零跳过；先前两次环境失败原样保留并经Architect诊断，以只读对象目录补历史后保持所有反例语义。独立公开npm入口及两项目五字段身份、两实例、28项HTTP资源、不同配置和日报、非空历史只读及重启保持均留证；三字段分别篡改以SERVICE_MISMATCH拒绝且登记和服务保持，恢复复用成立，真实adapter缓存和写目标隔离通过，RESOURCE_NOT_READY反例覆盖。正式发送关闭、无关服务和数据保持，隔离PID全部清理。Architect终审无阻断；独占文档收敛元数据完整且已提交，最后FETCH_HEAD已合并并祖先确认，Project Git和组件干净，规范no_case成功。只作为原Work交付候选，由公共事务独立验收、发布和结算；真实MAH主窗口、窄屏及整套开发版验收仍独立未完成，未修改协调或领域状态。",
+      "kind": "verification",
+      "number": 2,
+      "status": "delivered",
+      "step_id": "channel-entry-verify",
+      "summary": "只读复核已发布主线组件提交，在交付前的隔离开发项目验证服务与入口生命周期并收敛本计划独占设计文档。"
+    }
+  ],
+  "title": "渠道运营侧边栏入口与本机服务",
+  "verdict": {
+    "decided_at": "2026-12-07T07:18:26.796Z",
+    "decided_by": {
+      "agent_id": "antigravity",
+      "model_id": "gemini-4-neon-medium"
+    },
+    "delegated_step_to": [],
+    "observability_ref": "tick_phase:plan-complete:96a46fa0-56b5-8fe3-8b3c-3bc2448dd996:plan-complete.write",
+    "rationale": "计划 plan-1-4（渠道运营侧边栏入口与本机服务）声明的全部 4 个步骤均已交付且无在途或待处理 Work：channel-entry-implement 已以 carrier_free 完成原始实现与主窗口观测交付（step-delivery:d5d6b675-a245-8737-84db-9a36d90ce92b），channel-entry-suite、channel-entry-identity-fix 与 channel-entry-verify 均通过变更请求完成交付且证据状态为 verified；独占设计文档 docs/architecture/domore-channel-entry.md 已在最终验证步骤收敛为 status: converged 并记录 canonical_code；前置依赖 plan-1-2 已满足且无验收冲突。本裁决确认计划完成，不转授 plan-1-3 页面独立验证或 plan-1-5 开发版整体验收。"
+  }
+}

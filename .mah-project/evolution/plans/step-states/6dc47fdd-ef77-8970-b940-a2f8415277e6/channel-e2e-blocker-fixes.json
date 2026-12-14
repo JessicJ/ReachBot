@@ -1,0 +1,123 @@
+{
+  "plan_id": "6dc47fdd-ef77-8970-b940-a2f8415277e6",
+  "plan_migration_source": {
+    "handles": {},
+    "written": {
+      "plan_id": "6dc47fdd-ef77-8970-b940-a2f8415277e6",
+      "produced_refs": [
+        "change-request:360bad71-9eda-452a-af8d-52c37a29e4ac",
+        "project-work:a74a737c-827f-8ba9-a70f-e9cbf58c3409",
+        "project-work-attempt:34623070-71b1-459a-98e6-b997be9f8518",
+        "work-terminal-proof:sha256:ef3548de3ae9d246b299e06849046afb0e5f5193c6f2baea51f6fbc16a699087",
+        "step:6dc47fdd-ef77-8970-b940-a2f8415277e6:channel-e2e-blocker-fixes"
+      ],
+      "schema_version": 4,
+      "state": {
+        "decided_at": "2026-12-08T02:43:05.453Z",
+        "decided_by_agent_id": "codex",
+        "decided_identity_source": "mah_task",
+        "decided_with_model_id": "gpt-6-astra",
+        "decision_observability_ref": "task:303a2dc8-2628-4820-9dec-a53567842584:governance-verifier:a308fa4d-594c-4490-99fe-3331852bfffe",
+        "declaration_sha256": "31f3437a78a01e95fcb8409268b0eb42f9bb222bf36e030c88ca7ed94048890a",
+        "delivered_by_change_request_ids": [
+          "360bad71-9eda-452a-af8d-52c37a29e4ac"
+        ],
+        "delivered_change_request_facts": [],
+        "delivery_variant": "carrier_backed",
+        "evidence_refs": [
+          "change-request:360bad71-9eda-452a-af8d-52c37a29e4ac",
+          "commit:app:65d1f2ddab127cf07221d40cf9761d49fe9c2b04",
+          "commit:app:789491512243afe5f1853cd054f75e3c7ca363ff",
+          "commit:app:c8499c6f38fec7e4e2c9b39df41ecee5e75c0337",
+          "commit:project:1ee3ddc1e0557d699c2ea49f0485f1d64d818066",
+          "commit:project:afdaf4c77e48c5bac3ae6f8da32c157ea1d9e26c",
+          "plan:6dc47fdd-ef77-8970-b940-a2f8415277e6",
+          "project-work-attempt:34623070-71b1-459a-98e6-b997be9f8518",
+          "project-work:a74a737c-827f-8ba9-a70f-e9cbf58c3409",
+          "step:6dc47fdd-ef77-8970-b940-a2f8415277e6:channel-e2e-blocker-fixes",
+          "task-artifact:75adbb1c-701e-4e9e-a322-58712207a607:architecture-final.zh-CN.md",
+          "task-artifact:75adbb1c-701e-4e9e-a322-58712207a607:browser-review.zh-CN.md",
+          "task-artifact:75adbb1c-701e-4e9e-a322-58712207a607:build-byte-verification.zh-CN.json",
+          "task-artifact:75adbb1c-701e-4e9e-a322-58712207a607:change-request-delivery.json",
+          "task-artifact:75adbb1c-701e-4e9e-a322-58712207a607:final-commit-channel-special.log",
+          "task-artifact:75adbb1c-701e-4e9e-a322-58712207a607:final-commit-full-regression.log",
+          "task-artifact:75adbb1c-701e-4e9e-a322-58712207a607:final-evidence.zh-CN.md",
+          "task-artifact:75adbb1c-701e-4e9e-a322-58712207a607:final-sqlite-reconciliation.zh-CN.json",
+          "task-artifact:75adbb1c-701e-4e9e-a322-58712207a607:git-delivery-verification.zh-CN.json",
+          "task-artifact:75adbb1c-701e-4e9e-a322-58712207a607:help-case-receipt.json",
+          "task-artifact:75adbb1c-701e-4e9e-a322-58712207a607:screenshot-byte-manifest.json",
+          "task-artifact:75adbb1c-701e-4e9e-a322-58712207a607:served-byte-verification.zh-CN.json",
+          "work-terminal-proof:sha256:ef3548de3ae9d246b299e06849046afb0e5f5193c6f2baea51f6fbc16a699087"
+        ],
+        "implemented_by": {
+          "agent_id": "codex",
+          "identity_source": "mah_task",
+          "model_id": "gpt-6.1-sol",
+          "task_id": "75adbb1c-701e-4e9e-a322-58712207a607",
+          "work_id": "a74a737c-827f-8ba9-a70f-e9cbf58c3409"
+        },
+        "rationale": "已按现行四页设计完成本步骤：保存日报逐ID关联不可变正文，统一映射并呈现投递、回复、待处理、市场进度及实际额度；补齐四语并保持外部来信摘要、原信入口与投稿原语言边界；修复收件及共享重绘、刷新、动态跨页和弹窗返回焦点，保留身份代次及视图守卫。最终提交全量410项和渠道专项85项通过，隔离Chrome实际界面、四页连续正反键盘路径及四语刷新核验通过，同库业务摘要前后及服务关闭后完全相同，正式发送关闭、零真实邮件外发。完成前Architect审查通过，两仓已提交且包含各自最后FETCH_HEAD，交由原始Task标准验收与Git事务结算。无人工阻塞；本结论仅交付前置修复，不宣告后续channel-development-e2e、窄屏、侧边栏整体验收或整体需求完成。",
+        "status": "delivered"
+      },
+      "step_id": "channel-e2e-blocker-fixes",
+      "updated_at": "2026-12-08T02:49:43.099Z"
+    }
+  },
+  "produced_refs": [
+    "change-request:360bad71-9eda-452a-af8d-52c37a29e4ac",
+    "project-work:a74a737c-827f-8ba9-a70f-e9cbf58c3409",
+    "project-work-attempt:34623070-71b1-459a-98e6-b997be9f8518",
+    "work-terminal-proof:sha256:ef3548de3ae9d246b299e06849046afb0e5f5193c6f2baea51f6fbc16a699087",
+    "step:6dc47fdd-ef77-8970-b940-a2f8415277e6:channel-e2e-blocker-fixes"
+  ],
+  "schema_version": 5,
+  "state": {
+    "decided_at": "2026-12-08T02:43:05.453Z",
+    "decided_by_agent_id": "codex",
+    "decided_identity_source": "mah_task",
+    "decided_with_model_id": "gpt-6-astra",
+    "decision_observability_ref": "task:303a2dc8-2628-4820-9dec-a53567842584:governance-verifier:a308fa4d-594c-4490-99fe-3331852bfffe",
+    "declaration_sha256": "31f3437a78a01e95fcb8409268b0eb42f9bb222bf36e030c88ca7ed94048890a",
+    "delivered_by_change_request_ids": [
+      "360bad71-9eda-452a-af8d-52c37a29e4ac"
+    ],
+    "delivered_change_request_facts": [],
+    "delivery_variant": "carrier_backed",
+    "evidence_refs": [
+      "change-request:360bad71-9eda-452a-af8d-52c37a29e4ac",
+      "commit:app:65d1f2ddab127cf07221d40cf9761d49fe9c2b04",
+      "commit:app:789491512243afe5f1853cd054f75e3c7ca363ff",
+      "commit:app:c8499c6f38fec7e4e2c9b39df41ecee5e75c0337",
+      "commit:project:1ee3ddc1e0557d699c2ea49f0485f1d64d818066",
+      "commit:project:afdaf4c77e48c5bac3ae6f8da32c157ea1d9e26c",
+      "plan:6dc47fdd-ef77-8970-b940-a2f8415277e6",
+      "project-work-attempt:34623070-71b1-459a-98e6-b997be9f8518",
+      "project-work:a74a737c-827f-8ba9-a70f-e9cbf58c3409",
+      "step:6dc47fdd-ef77-8970-b940-a2f8415277e6:channel-e2e-blocker-fixes",
+      "task-artifact:75adbb1c-701e-4e9e-a322-58712207a607:architecture-final.zh-CN.md",
+      "task-artifact:75adbb1c-701e-4e9e-a322-58712207a607:browser-review.zh-CN.md",
+      "task-artifact:75adbb1c-701e-4e9e-a322-58712207a607:build-byte-verification.zh-CN.json",
+      "task-artifact:75adbb1c-701e-4e9e-a322-58712207a607:change-request-delivery.json",
+      "task-artifact:75adbb1c-701e-4e9e-a322-58712207a607:final-commit-channel-special.log",
+      "task-artifact:75adbb1c-701e-4e9e-a322-58712207a607:final-commit-full-regression.log",
+      "task-artifact:75adbb1c-701e-4e9e-a322-58712207a607:final-evidence.zh-CN.md",
+      "task-artifact:75adbb1c-701e-4e9e-a322-58712207a607:final-sqlite-reconciliation.zh-CN.json",
+      "task-artifact:75adbb1c-701e-4e9e-a322-58712207a607:git-delivery-verification.zh-CN.json",
+      "task-artifact:75adbb1c-701e-4e9e-a322-58712207a607:help-case-receipt.json",
+      "task-artifact:75adbb1c-701e-4e9e-a322-58712207a607:screenshot-byte-manifest.json",
+      "task-artifact:75adbb1c-701e-4e9e-a322-58712207a607:served-byte-verification.zh-CN.json",
+      "work-terminal-proof:sha256:ef3548de3ae9d246b299e06849046afb0e5f5193c6f2baea51f6fbc16a699087"
+    ],
+    "implemented_by": {
+      "agent_id": "codex",
+      "identity_source": "mah_task",
+      "model_id": "gpt-6.1-sol",
+      "task_id": "75adbb1c-701e-4e9e-a322-58712207a607",
+      "work_id": "a74a737c-827f-8ba9-a70f-e9cbf58c3409"
+    },
+    "rationale": "已按现行四页设计完成本步骤：保存日报逐ID关联不可变正文，统一映射并呈现投递、回复、待处理、市场进度及实际额度；补齐四语并保持外部来信摘要、原信入口与投稿原语言边界；修复收件及共享重绘、刷新、动态跨页和弹窗返回焦点，保留身份代次及视图守卫。最终提交全量410项和渠道专项85项通过，隔离Chrome实际界面、四页连续正反键盘路径及四语刷新核验通过，同库业务摘要前后及服务关闭后完全相同，正式发送关闭、零真实邮件外发。完成前Architect审查通过，两仓已提交且包含各自最后FETCH_HEAD，交由原始Task标准验收与Git事务结算。无人工阻塞；本结论仅交付前置修复，不宣告后续channel-development-e2e、窄屏、侧边栏整体验收或整体需求完成。",
+    "status": "delivered"
+  },
+  "step_id": "channel-e2e-blocker-fixes",
+  "updated_at": "2026-12-08T02:49:43.099Z"
+}

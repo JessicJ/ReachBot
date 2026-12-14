@@ -1,0 +1,61 @@
+{
+  "plan_id": "6dc47fdd-ef77-8970-b940-a2f8415277e6",
+  "plan_migration_source": {
+    "handles": {},
+    "written": {
+      "plan_id": "6dc47fdd-ef77-8970-b940-a2f8415277e6",
+      "produced_refs": [
+        "plan:6dc47fdd-ef77-8970-b940-a2f8415277e6",
+        "step:6dc47fdd-ef77-8970-b940-a2f8415277e6:channel-e2e-guard-capabilities"
+      ],
+      "schema_version": 4,
+      "state": {
+        "decided_at": "2026-12-12T08:28:49.765Z",
+        "decided_by_agent_id": "codex-external",
+        "decided_identity_source": "self_declared",
+        "decided_with_model_id": "gpt-6.1-sol",
+        "decision_observability_ref": "step-claim:6dc47fdd-ef77-8970-b940-a2f8415277e6:channel-e2e-guard-capabilities",
+        "delivered_by_change_request_ids": [],
+        "delivered_change_request_facts": [],
+        "evidence_refs": [
+          "step:6dc47fdd-ef77-8970-b940-a2f8415277e6:channel-e2e-guard-capabilities"
+        ],
+        "implemented_by": {
+          "agent_id": "codex-external",
+          "identity_source": "self_declared",
+          "model_id": "gpt-6.1-sol"
+        },
+        "rationale": "已交付页面重载产品能力，开始按新组件版本完成隔离工具复验",
+        "status": "in_progress"
+      },
+      "step_id": "channel-e2e-guard-capabilities",
+      "updated_at": "2026-12-12T08:28:49.770Z"
+    }
+  },
+  "produced_refs": [
+    "plan:6dc47fdd-ef77-8970-b940-a2f8415277e6",
+    "step:6dc47fdd-ef77-8970-b940-a2f8415277e6:channel-e2e-guard-capabilities"
+  ],
+  "schema_version": 5,
+  "state": {
+    "decided_at": "2026-12-12T08:28:49.765Z",
+    "decided_by_agent_id": "codex-external",
+    "decided_identity_source": "self_declared",
+    "decided_with_model_id": "gpt-6.1-sol",
+    "decision_observability_ref": "step-claim:6dc47fdd-ef77-8970-b940-a2f8415277e6:channel-e2e-guard-capabilities",
+    "delivered_by_change_request_ids": [],
+    "delivered_change_request_facts": [],
+    "evidence_refs": [
+      "step:6dc47fdd-ef77-8970-b940-a2f8415277e6:channel-e2e-guard-capabilities"
+    ],
+    "implemented_by": {
+      "agent_id": "codex-external",
+      "identity_source": "self_declared",
+      "model_id": "gpt-6.1-sol"
+    },
+    "rationale": "已交付页面重载产品能力，开始按新组件版本完成隔离工具复验",
+    "status": "in_progress"
+  },
+  "step_id": "channel-e2e-guard-capabilities",
+  "updated_at": "2026-12-12T08:28:49.770Z"
+}

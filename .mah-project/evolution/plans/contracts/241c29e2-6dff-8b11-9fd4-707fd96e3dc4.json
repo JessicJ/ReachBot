@@ -1,0 +1,158 @@
+{
+  "contract": {
+    "acceptance_criteria_prompt": "在保持前端视图与组件零破坏的前提下，通过扩展 SQLite 存储、server.mjs 接口与 core/adapter.js，实现多渠道定时任务持久化、手动网页表单提交归档、本地图片/视频素材库安全上传管理以及多项目与所属领域元数据，并通过隔离开发验证与全量回归，正式发送继续默认关闭。",
+    "auto_implement_policy": {
+      "merge": "gated_agent",
+      "rollback": "human_only"
+    },
+    "depends_on": [
+      "dc8fd5d1-f07d-87ed-a04d-811708609a9d"
+    ],
+    "design_doc_refs": [
+      "docs/architecture/domore-channel-operations-v2.md"
+    ],
+    "stage_gates": {
+      "design": {
+        "agent_final_rationale": "",
+        "step_ids": []
+      },
+      "implementation": {
+        "agent_final_rationale": "将需要新增 SQLite 表结构与本地文件存储的二期能力与一期前端还原解耦，既确保一期尽快交付可用工作台并衔接侧边栏入口，也确保后续后端演进只通过 core/adapter.js 对接而不破坏前端设计。",
+        "step_ids": [
+          "channel-v2-backend-implement"
+        ]
+      },
+      "verification": {
+        "agent_final_rationale": "将需要新增 SQLite 表结构与本地文件存储的二期能力与一期前端还原解耦，既确保一期尽快交付可用工作台并衔接侧边栏入口，也确保后续后端演进只通过 core/adapter.js 对接而不破坏前端设计。",
+        "step_ids": [
+          "channel-v2-backend-verify"
+        ]
+      }
+    },
+    "step_counter": 2,
+    "steps": [
+      {
+        "acceptance_signals_prompt": "SQLite 账本在向后兼容既有投稿与历史表的前提下新增：1）按渠道独立存储的定时任务记录（创建、编辑、启停、删除与模拟试跑回读）；2）手动网页表单提交归档接口（记录提交状态与可选回执链接）；3）仓外私有数据目录下的本地图片/视频素材安全存储与元数据管理（大小、类型校验与路径穿越防护，支持缺图待办直接选用或上传）；4）推广项目名称、官网、所属领域与签名元数据字段。所有写接口沿用回环 Host、同源、CSRF、请求体限制与乐观版本保护。仅通过 core/adapter.js 对接前端，不破坏 views/ 与 components/ 的既定交互和视觉设计。",
+        "binds_design_doc_refs": [
+          "docs/architecture/domore-channel-operations-v2.md"
+        ],
+        "capability_outcome_prompt": "四页工作台的多渠道任务创建、手动表单归档、本地素材库上传与多项目领域设置全部具备真实持久化和重启回读能力。",
+        "delivery_gate": "source_gate",
+        "depends_on_steps": [],
+        "expected_implementation_kinds_prompt": "在 components/app/src/store.mjs、config.mjs、server.mjs 增加增量表结构与受保护 API，并在 components/app/public/core/adapter.js 替换二期占位调用，保持前端组件层契约稳定。",
+        "kind": "implementation",
+        "number": 1,
+        "step_id": "channel-v2-backend-implement",
+        "summary": "在 components/app/src/ 新增多渠道定时任务、手动表单归档、本地素材库与多项目元数据持久化，并在 core/adapter.js 完成真实对接。",
+        "verification_scenarios": []
+      },
+      {
+        "acceptance_signals_prompt": "在隔离开发实例与真实浏览器中完成：1）创建、编辑、启停和删除不同渠道的定时任务并在服务重启后完整回读；2）在待我处理中完成缺图直接上传、从素材库选用以及手动网页表单标记已提交归档并验证状态落库；3）上传、编辑、删除本地图片/视频素材并验证非法文件与越权路径被拒绝；4）更新推广项目所属领域与多语言设置后重启回读一致，且原有 11 项历史交付和全部既有回归继续通过，正式外发保持关闭。",
+        "binds_design_doc_refs": [
+          "docs/architecture/domore-channel-operations-v2.md"
+        ],
+        "capability_outcome_prompt": "二期多渠道与素材库扩展具备完整的持久化、安全边界和重启回读证据。",
+        "delivery_gate": "source_gate",
+        "depends_on_steps": [
+          "channel-v2-backend-implement"
+        ],
+        "expected_implementation_kinds_prompt": "扩展隔离验证脚本与自动化测试，留存真实浏览器与重启回读证据，不连接真实邮箱或外部生产服务。",
+        "kind": "verification",
+        "number": 2,
+        "step_id": "channel-v2-backend-verify",
+        "summary": "在隔离开发实例验证多渠道任务 CRUD、手动表单归档、素材上传与缺图联动及服务重启回读。",
+        "verification_scenarios": []
+      }
+    ],
+    "steps_authored_at": "2026-12-02T17:18:09.350Z",
+    "steps_authored_by_agent_id": "antigravity",
+    "steps_rationale": "将需要新增 SQLite 表结构与本地文件存储的二期能力与一期前端还原解耦，既确保一期尽快交付可用工作台并衔接侧边栏入口，也确保后续后端演进只通过 core/adapter.js 对接而不破坏前端设计。",
+    "trust_boundary": "auto_with_agent_review"
+  },
+  "plan_id": "241c29e2-6dff-8b11-9fd4-707fd96e3dc4",
+  "plan_migration_source": {
+    "handles": {},
+    "written": {
+      "contract": {
+        "acceptance_criteria_prompt": "在保持前端视图与组件零破坏的前提下，通过扩展 SQLite 存储、server.mjs 接口与 core/adapter.js，实现多渠道定时任务持久化、手动网页表单提交归档、本地图片/视频素材库安全上传管理以及多项目与所属领域元数据，并通过隔离开发验证与全量回归，正式发送继续默认关闭。",
+        "auto_implement_policy": {
+          "merge": "gated_agent",
+          "rollback": "human_only"
+        },
+        "component_steps": [],
+        "depends_on": [
+          "dc8fd5d1-f07d-87ed-a04d-811708609a9d"
+        ],
+        "design_doc_refs": [
+          "docs/architecture/domore-channel-operations-v2.md"
+        ],
+        "stage_gates": {
+          "design": {
+            "agent_final_rationale": "",
+            "step_ids": []
+          },
+          "implementation": {
+            "agent_final_rationale": "将需要新增 SQLite 表结构与本地文件存储的二期能力与一期前端还原解耦，既确保一期尽快交付可用工作台并衔接侧边栏入口，也确保后续后端演进只通过 core/adapter.js 对接而不破坏前端设计。",
+            "step_ids": [
+              "channel-v2-backend-implement"
+            ]
+          },
+          "verification": {
+            "agent_final_rationale": "将需要新增 SQLite 表结构与本地文件存储的二期能力与一期前端还原解耦，既确保一期尽快交付可用工作台并衔接侧边栏入口，也确保后续后端演进只通过 core/adapter.js 对接而不破坏前端设计。",
+            "step_ids": [
+              "channel-v2-backend-verify"
+            ]
+          }
+        },
+        "step_counter": 2,
+        "steps": [
+          {
+            "acceptance_signals_prompt": "SQLite 账本在向后兼容既有投稿与历史表的前提下新增：1）按渠道独立存储的定时任务记录（创建、编辑、启停、删除与模拟试跑回读）；2）手动网页表单提交归档接口（记录提交状态与可选回执链接）；3）仓外私有数据目录下的本地图片/视频素材安全存储与元数据管理（大小、类型校验与路径穿越防护，支持缺图待办直接选用或上传）；4）推广项目名称、官网、所属领域与签名元数据字段。所有写接口沿用回环 Host、同源、CSRF、请求体限制与乐观版本保护。仅通过 core/adapter.js 对接前端，不破坏 views/ 与 components/ 的既定交互和视觉设计。",
+            "binds_design_doc_refs": [
+              "docs/architecture/domore-channel-operations-v2.md"
+            ],
+            "capability_outcome_prompt": "四页工作台的多渠道任务创建、手动表单归档、本地素材库上传与多项目领域设置全部具备真实持久化和重启回读能力。",
+            "delivery_gate": "source_gate",
+            "depends_on_steps": [],
+            "expected_implementation_kinds_prompt": "在 components/app/src/store.mjs、config.mjs、server.mjs 增加增量表结构与受保护 API，并在 components/app/public/core/adapter.js 替换二期占位调用，保持前端组件层契约稳定。",
+            "kind": "implementation",
+            "number": 1,
+            "step_id": "channel-v2-backend-implement",
+            "summary": "在 components/app/src/ 新增多渠道定时任务、手动表单归档、本地素材库与多项目元数据持久化，并在 core/adapter.js 完成真实对接。",
+            "verification_scenarios": []
+          },
+          {
+            "acceptance_signals_prompt": "在隔离开发实例与真实浏览器中完成：1）创建、编辑、启停和删除不同渠道的定时任务并在服务重启后完整回读；2）在待我处理中完成缺图直接上传、从素材库选用以及手动网页表单标记已提交归档并验证状态落库；3）上传、编辑、删除本地图片/视频素材并验证非法文件与越权路径被拒绝；4）更新推广项目所属领域与多语言设置后重启回读一致，且原有 11 项历史交付和全部既有回归继续通过，正式外发保持关闭。",
+            "binds_design_doc_refs": [
+              "docs/architecture/domore-channel-operations-v2.md"
+            ],
+            "capability_outcome_prompt": "二期多渠道与素材库扩展具备完整的持久化、安全边界和重启回读证据。",
+            "delivery_gate": "source_gate",
+            "depends_on_steps": [
+              "channel-v2-backend-implement"
+            ],
+            "expected_implementation_kinds_prompt": "扩展隔离验证脚本与自动化测试，留存真实浏览器与重启回读证据，不连接真实邮箱或外部生产服务。",
+            "kind": "verification",
+            "number": 2,
+            "step_id": "channel-v2-backend-verify",
+            "summary": "在隔离开发实例验证多渠道任务 CRUD、手动表单归档、素材上传与缺图联动及服务重启回读。",
+            "verification_scenarios": []
+          }
+        ],
+        "steps_authored_at": "2026-12-02T17:18:09.350Z",
+        "steps_authored_by_agent_id": "antigravity",
+        "steps_rationale": "将需要新增 SQLite 表结构与本地文件存储的二期能力与一期前端还原解耦，既确保一期尽快交付可用工作台并衔接侧边栏入口，也确保后续后端演进只通过 core/adapter.js 对接而不破坏前端设计。",
+        "trust_boundary": "auto_with_agent_review"
+      },
+      "plan_id": "241c29e2-6dff-8b11-9fd4-707fd96e3dc4",
+      "reason": "已逐字段核实仅新版设计文档路径变化，依用户明确授权批准修正版。",
+      "schema_version": 3,
+      "updated_at": "2026-12-02T17:18:09.427Z",
+      "updated_by": "cli"
+    }
+  },
+  "reason": "已逐字段核实仅新版设计文档路径变化，依用户明确授权批准修正版。",
+  "schema_version": 4,
+  "updated_at": "2026-12-02T17:18:09.427Z",
+  "updated_by": "cli"
+}

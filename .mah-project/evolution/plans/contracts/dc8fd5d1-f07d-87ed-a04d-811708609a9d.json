@@ -1,0 +1,240 @@
+{
+  "contract": {
+    "acceptance_criteria_prompt": "依据已批准的四页组件化设计，将收件与待办、分发任务、产品与素材、设置落地至既有 app，通过唯一适配层接入现有接口。在各自交付前的隔离开发环境验证真实模块加载、配置版本保护与重启回读、失败草稿、只读刷新、可信缓存与项目隔离、同库状态及日报和不可变历史对账、宽窄窗口与键盘、四语言和页签刷新保持。保留既有账本、隐藏配置及预算消耗，正式发送持续关闭；二期尚无后端的动作清晰受限且不得伪造持久化。本页面验收不替代独立侧边栏入口和第四项开发版实际使用验收。",
+    "auto_implement_policy": {
+      "merge": "gated_agent",
+      "rollback": "human_only"
+    },
+    "depends_on": [
+      "a2c49779-bdfe-8ff3-868e-e1c462f27fb7"
+    ],
+    "design_doc_refs": [
+      "docs/architecture/domore-channel-operations.md",
+      "docs/architecture/domore-channel-operations-v2.md"
+    ],
+    "stage_gates": {
+      "design": {
+        "agent_final_rationale": "",
+        "step_ids": []
+      },
+      "implementation": {
+        "agent_final_rationale": "两项旧实现与修复已有独立交付证明，四页还原在该基线上继续，禁止重做已覆盖义务。",
+        "step_ids": [
+          "channel-pages-implement",
+          "channel-pages-fix-verify-blockers",
+          "channel-v2-restore"
+        ]
+      },
+      "verification": {
+        "agent_final_rationale": "四页还原实际发布后，绑定其精确组件提交开展独立开发验证，完整承接有效业务安全验收；不再验证已被替代的三页布局。",
+        "step_ids": [
+          "channel-v2-verify"
+        ]
+      }
+    },
+    "step_counter": 5,
+    "steps": [
+      {
+        "acceptance_signals_prompt": "总览顺序、待办链接、计划就绪状态、今日投递、编辑回信、额度和日报与同库事实一致；未查收、读取失败及未知不能计零。按原日报显示配置决定正文或查看入口。所有现有设置可编辑并核对变更；服务端在事务中拒绝运行中变更，保存失败保留输入，成功后仍关闭；多窗口版本冲突不能丢失输入。保存和重启不刷新预算或投递资格。记录保留日报不可变历史、投稿、回信、资料与市场进度；建设与验证详情保留全部原有能力。打开、切页和刷新不启动业务动作或生成报告。",
+        "binds_design_doc_refs": [
+          "docs/architecture/domore-channel-operations.md"
+        ],
+        "capability_outcome_prompt": "用户在三页内可靠查看事实、核对并保存现有设置、追溯原有记录，保存不会自动启动任务。",
+        "delivery_gate": "source_gate",
+        "depends_on_steps": [],
+        "expected_implementation_kinds_prompt": "演进 public/index.html、app.js、style.css、server.mjs、config.mjs、store.mjs 及既有只读投影，必要的配置版本核对归同一Store，不另建配置库。检视 RunControl/Submission/ReplyFollowup 的 view 是否带授权或状态副作用，页面读取使用纯状态投影；保留现有显式动作和全部保护。组件说明与验证配置同步。测试和构建使用隔离目录，不连接真实邮箱。",
+        "kind": "implementation",
+        "number": 1,
+        "step_id": "channel-pages-implement",
+        "summary": "沿既有配置、运行控制、日报和业务账本实现三页，按设计建立只读展示和明确保存流程。",
+        "verification_scenarios": []
+      },
+      {
+        "acceptance_signals_prompt": "在设置页触发字段校验失败后修正并保存成功、或切页/重读基线/取消恢复时，所有字段错误文案与 aria-invalid 统一清理，不再保留旧错误样式或将焦点移回已修正字段；覆盖全部十项字段及专用时区编辑路径，同时保留失败草稿、首错定位、冲突草稿与配置版本保护。将媒体发现与编辑部账本的模拟写操作（创建模拟市场、继续搜索、恢复与处理按钮）按已收敛设计统一收进记录页的建设与验证详情内，日常资料与市场区仅保留只读查阅与历史入口；在宽窄真实界面复核布局、键盘焦点与只读查阅无业务副作用，并通过受影响专项、既有全量回归与隔离构建。",
+        "binds_design_doc_refs": [
+          "docs/architecture/domore-channel-operations.md"
+        ],
+        "capability_outcome_prompt": "渠道运营三页消除独立验证阻断缺陷，配置纠错闭环与日常查阅/建设演示分层均与已收敛设计一致，为后续基于新主线提交重跑独立验证建立可信前提。",
+        "delivery_gate": "source_gate",
+        "depends_on_steps": [
+          "channel-pages-implement"
+        ],
+        "expected_implementation_kinds_prompt": "仅演进 components/app/public/app.js、components/app/public/index.html、components/app/public/style.css 及对应前端与渠道专项测试，同步必要说明；统一配置校验错误状态清理生命周期，并将模拟写控件移入建设与验证详情且保持全部既有显式能力与保护不变。使用隔离目录测试和构建，正式发送持续关闭且不连接真实邮箱。",
+        "kind": "implementation",
+        "number": 3,
+        "step_id": "channel-pages-fix-verify-blockers",
+        "summary": "修复独立验证发现的配置保存后错误状态残留与模拟写操作位置偏差两项阻断缺陷。",
+        "verification_scenarios": []
+      },
+      {
+        "acceptance_signals_prompt": "components/app/public/ 完整落地 index.html、styles.css、app.js 及 core/、components/、views/ 原生 ES Modules 结构；所有页面与组件只通过 core/adapter.js 访问数据与执行动作，不直接散落 fetch 或耦合 SQLite 字段。server.mjs 在不放宽 CSP（default-src 'self'; script-src 'self'; style-src 'self'）与同源/CSRF 保护的前提下白名单放行 /styles.css、/core/*.js、/components/*.js、/views/*.js，scripts/build.mjs 收录全部模块文件。core/adapter.js 一期真实对接 GET /api/channel-state、POST /api/materials/import、POST /api/config（带 expectedVersion 与 csrf）、POST /api/run-control/enable|stop、POST /api/schedule/bind|tick、POST /api/local-writing/restore-materials 与 POST /api/editorial-ledger/disposition；尚未由二期后端承接的动作给出清晰受控边界提示而不伪造持久化。全部下拉控件使用 components/custom-select.js，国家/地区蓝色标签仅标国家，缺图行严格按候选是否存在条件显示按钮，设置页不暴露工程诊断参数，支持 zh-CN/en/ja/de 原生界面语言切换且刷新保留当前语言与页签，外部来信与目标语种投稿正文保持原语言。更新受影响测试（不再依赖旧单文件行切片），通过全量单测与隔离构建。 所有异步动作等待服务端结果并重读后才显示成功，失败保留输入及准确状态；配置通过 x-csrf-token 头与完整 {config, expectedVersion} 封套保存，合并保留隐藏字段原值，不新增项目元数据字段或重置预算。资料导入准确反映现有快照导入能力；缺图恢复与处置使用真实业务标识，恢复不冒充已提交。删除生产原型 mock 与旧页面入口，保留业务历史及受控测试能力。",
+        "binds_design_doc_refs": [
+          "docs/architecture/domore-channel-operations-v2.md"
+        ],
+        "capability_outcome_prompt": "用户获得与定稿预览一致的简洁浅色四页渠道运营工作台，且未来纯 UI 调整只需改动 public/ 下的视图、组件与样式而不波及后端 src/。",
+        "delivery_gate": "source_gate",
+        "depends_on_steps": [
+          "channel-pages-implement",
+          "channel-pages-fix-verify-blockers"
+        ],
+        "expected_implementation_kinds_prompt": "以 docs/architecture/assets/channel-operations-v2/ 和 HANDOFF.md 为权威蓝图，在 components/app/public/ 按层还原零依赖原生 ES Modules，仅修改 server.mjs 静态白名单与 build.mjs 构建清单，不破坏既有后端业务模块与账本数据；同步更新组件文档与测试断言。",
+        "kind": "implementation",
+        "number": 4,
+        "step_id": "channel-v2-restore",
+        "summary": "将 docs/architecture/assets/channel-operations-v2/ 中的模块化前端还原至 components/app/public/，并通过 core/adapter.js 对接现有后端接口。",
+        "verification_scenarios": []
+      },
+      {
+        "acceptance_signals_prompt": "在隔离开发实例实际打开浏览器并核对：1）全部 ES 模块脚本与样式均返回 200 OK，零控制台报错、零失败请求、宽窄视口零横向溢出；2）收件与待办、分发任务、产品与素材、设置四个页签完整可用，与同库真实业务数据对账一致，打开/切页/刷新不触发外部搜索、查信、写信或发送；3）自定义悬浮圆角下拉菜单在筛选与弹窗中正常工作，缺图条目条件按钮与手动表单复制套件符合规范；4）切换界面语言至 English/日本語/Deutsch 后刷新页面仍停留在当前页签并保持所选语言，外部编辑回复与投稿正文维持原语种；5）配置保存带版本核对、运行中修改先停止、服务重启回读配置不丢失且正式发送持续关闭。执行 channel-operations-source 与既有回归并保留真实截图与操作证据。 将原独立验证中仍有效的义务在四页上逐项验证：所有一期支持的配置改动预览、非法值首错定位、失败与并发冲突草稿保留、纠错成功后错误清理、运行中守卫及停止后编辑；合法时区原值与隐藏配置、预算消耗和投递资格在保存及独立服务重启后保真。覆盖正常、未配置、空记录、读取失败和可信旧数据过期，未知与未完整查收不计零，缓存按项目隔离并标明可信时间。日报、投稿、回信分类、额度及不可变历史对账；打开、切页、刷新前后全部业务账本与出站计数不变且不生成报告。宽窄视口正反键盘焦点连续可见且无遮挡。二期未实现动作验证受控提示，不要求真实上传、多项目创建、手动提交归档或多渠道任务持久化。正常加载零失败请求，受控故障场景单独记录预期失败及恢复，不将故障注入期计入正常加载结论。",
+        "binds_design_doc_refs": [
+          "docs/architecture/domore-channel-operations-v2.md"
+        ],
+        "capability_outcome_prompt": "四页组件化工作台的界面体验、前后端适配层隔离与数据一致性获得真实浏览器开发证据，为侧边栏一键入口接入建立可信基础。",
+        "delivery_gate": "source_gate",
+        "depends_on_steps": [
+          "channel-v2-restore"
+        ],
+        "expected_implementation_kinds_prompt": "更新 channel-operations-source 验证脚本以覆盖四页组件化界面、ES 模块加载、只读安全、配置持久化与多语言刷新状态，取代旧三页页面断言，保留既有 submission 系列全部验证合同。",
+        "kind": "verification",
+        "number": 5,
+        "step_id": "channel-v2-verify",
+        "summary": "启动隔离开发实例，通过真实浏览器验证四页交互、自定义下拉、多语言刷新持久化、只读刷新与后端数据对账。",
+        "verification_component_ids": [
+          "app"
+        ],
+        "verification_scenarios": []
+      }
+    ],
+    "steps_authored_at": "2026-12-02T17:29:19.717Z",
+    "steps_authored_by_agent_id": "codex",
+    "steps_rationale": "已批准需求 requirement:5c04f405-51f0-4d13-a7b3-51b620fb85af 明确将后续实现与验收切换为四页。保留两项原交付步骤、原验收与证明；撤下未交付且无有效载体的旧三页验证，不冒充通过，仍有效的数据安全和配置义务迁入四页独立验证。先还原后验证，均为交付前隔离开发验收；入口、第四项整体验收及二期后端由既有其他计划承载。",
+    "trust_boundary": "auto_with_agent_review"
+  },
+  "plan_id": "dc8fd5d1-f07d-87ed-a04d-811708609a9d",
+  "plan_migration_source": {
+    "handles": {},
+    "written": {
+      "contract": {
+        "acceptance_criteria_prompt": "依据已批准的四页组件化设计，将收件与待办、分发任务、产品与素材、设置落地至既有 app，通过唯一适配层接入现有接口。在各自交付前的隔离开发环境验证真实模块加载、配置版本保护与重启回读、失败草稿、只读刷新、可信缓存与项目隔离、同库状态及日报和不可变历史对账、宽窄窗口与键盘、四语言和页签刷新保持。保留既有账本、隐藏配置及预算消耗，正式发送持续关闭；二期尚无后端的动作清晰受限且不得伪造持久化。本页面验收不替代独立侧边栏入口和第四项开发版实际使用验收。",
+        "auto_implement_policy": {
+          "merge": "gated_agent",
+          "rollback": "human_only"
+        },
+        "component_steps": [],
+        "depends_on": [
+          "a2c49779-bdfe-8ff3-868e-e1c462f27fb7"
+        ],
+        "design_doc_refs": [
+          "docs/architecture/domore-channel-operations.md",
+          "docs/architecture/domore-channel-operations-v2.md"
+        ],
+        "stage_gates": {
+          "design": {
+            "agent_final_rationale": "",
+            "step_ids": []
+          },
+          "implementation": {
+            "agent_final_rationale": "两项旧实现与修复已有独立交付证明，四页还原在该基线上继续，禁止重做已覆盖义务。",
+            "step_ids": [
+              "channel-pages-implement",
+              "channel-pages-fix-verify-blockers",
+              "channel-v2-restore"
+            ]
+          },
+          "verification": {
+            "agent_final_rationale": "四页还原实际发布后，绑定其精确组件提交开展独立开发验证，完整承接有效业务安全验收；不再验证已被替代的三页布局。",
+            "step_ids": [
+              "channel-v2-verify"
+            ]
+          }
+        },
+        "step_counter": 5,
+        "steps": [
+          {
+            "acceptance_signals_prompt": "总览顺序、待办链接、计划就绪状态、今日投递、编辑回信、额度和日报与同库事实一致；未查收、读取失败及未知不能计零。按原日报显示配置决定正文或查看入口。所有现有设置可编辑并核对变更；服务端在事务中拒绝运行中变更，保存失败保留输入，成功后仍关闭；多窗口版本冲突不能丢失输入。保存和重启不刷新预算或投递资格。记录保留日报不可变历史、投稿、回信、资料与市场进度；建设与验证详情保留全部原有能力。打开、切页和刷新不启动业务动作或生成报告。",
+            "binds_design_doc_refs": [
+              "docs/architecture/domore-channel-operations.md"
+            ],
+            "capability_outcome_prompt": "用户在三页内可靠查看事实、核对并保存现有设置、追溯原有记录，保存不会自动启动任务。",
+            "delivery_gate": "source_gate",
+            "depends_on_steps": [],
+            "expected_implementation_kinds_prompt": "演进 public/index.html、app.js、style.css、server.mjs、config.mjs、store.mjs 及既有只读投影，必要的配置版本核对归同一Store，不另建配置库。检视 RunControl/Submission/ReplyFollowup 的 view 是否带授权或状态副作用，页面读取使用纯状态投影；保留现有显式动作和全部保护。组件说明与验证配置同步。测试和构建使用隔离目录，不连接真实邮箱。",
+            "kind": "implementation",
+            "number": 1,
+            "step_id": "channel-pages-implement",
+            "summary": "沿既有配置、运行控制、日报和业务账本实现三页，按设计建立只读展示和明确保存流程。",
+            "verification_scenarios": []
+          },
+          {
+            "acceptance_signals_prompt": "在设置页触发字段校验失败后修正并保存成功、或切页/重读基线/取消恢复时，所有字段错误文案与 aria-invalid 统一清理，不再保留旧错误样式或将焦点移回已修正字段；覆盖全部十项字段及专用时区编辑路径，同时保留失败草稿、首错定位、冲突草稿与配置版本保护。将媒体发现与编辑部账本的模拟写操作（创建模拟市场、继续搜索、恢复与处理按钮）按已收敛设计统一收进记录页的建设与验证详情内，日常资料与市场区仅保留只读查阅与历史入口；在宽窄真实界面复核布局、键盘焦点与只读查阅无业务副作用，并通过受影响专项、既有全量回归与隔离构建。",
+            "binds_design_doc_refs": [
+              "docs/architecture/domore-channel-operations.md"
+            ],
+            "capability_outcome_prompt": "渠道运营三页消除独立验证阻断缺陷，配置纠错闭环与日常查阅/建设演示分层均与已收敛设计一致，为后续基于新主线提交重跑独立验证建立可信前提。",
+            "delivery_gate": "source_gate",
+            "depends_on_steps": [
+              "channel-pages-implement"
+            ],
+            "expected_implementation_kinds_prompt": "仅演进 components/app/public/app.js、components/app/public/index.html、components/app/public/style.css 及对应前端与渠道专项测试，同步必要说明；统一配置校验错误状态清理生命周期，并将模拟写控件移入建设与验证详情且保持全部既有显式能力与保护不变。使用隔离目录测试和构建，正式发送持续关闭且不连接真实邮箱。",
+            "kind": "implementation",
+            "number": 3,
+            "step_id": "channel-pages-fix-verify-blockers",
+            "summary": "修复独立验证发现的配置保存后错误状态残留与模拟写操作位置偏差两项阻断缺陷。",
+            "verification_scenarios": []
+          },
+          {
+            "acceptance_signals_prompt": "components/app/public/ 完整落地 index.html、styles.css、app.js 及 core/、components/、views/ 原生 ES Modules 结构；所有页面与组件只通过 core/adapter.js 访问数据与执行动作，不直接散落 fetch 或耦合 SQLite 字段。server.mjs 在不放宽 CSP（default-src 'self'; script-src 'self'; style-src 'self'）与同源/CSRF 保护的前提下白名单放行 /styles.css、/core/*.js、/components/*.js、/views/*.js，scripts/build.mjs 收录全部模块文件。core/adapter.js 一期真实对接 GET /api/channel-state、POST /api/materials/import、POST /api/config（带 expectedVersion 与 csrf）、POST /api/run-control/enable|stop、POST /api/schedule/bind|tick、POST /api/local-writing/restore-materials 与 POST /api/editorial-ledger/disposition；尚未由二期后端承接的动作给出清晰受控边界提示而不伪造持久化。全部下拉控件使用 components/custom-select.js，国家/地区蓝色标签仅标国家，缺图行严格按候选是否存在条件显示按钮，设置页不暴露工程诊断参数，支持 zh-CN/en/ja/de 原生界面语言切换且刷新保留当前语言与页签，外部来信与目标语种投稿正文保持原语言。更新受影响测试（不再依赖旧单文件行切片），通过全量单测与隔离构建。 所有异步动作等待服务端结果并重读后才显示成功，失败保留输入及准确状态；配置通过 x-csrf-token 头与完整 {config, expectedVersion} 封套保存，合并保留隐藏字段原值，不新增项目元数据字段或重置预算。资料导入准确反映现有快照导入能力；缺图恢复与处置使用真实业务标识，恢复不冒充已提交。删除生产原型 mock 与旧页面入口，保留业务历史及受控测试能力。",
+            "binds_design_doc_refs": [
+              "docs/architecture/domore-channel-operations-v2.md"
+            ],
+            "capability_outcome_prompt": "用户获得与定稿预览一致的简洁浅色四页渠道运营工作台，且未来纯 UI 调整只需改动 public/ 下的视图、组件与样式而不波及后端 src/。",
+            "delivery_gate": "source_gate",
+            "depends_on_steps": [
+              "channel-pages-implement",
+              "channel-pages-fix-verify-blockers"
+            ],
+            "expected_implementation_kinds_prompt": "以 docs/architecture/assets/channel-operations-v2/ 和 HANDOFF.md 为权威蓝图，在 components/app/public/ 按层还原零依赖原生 ES Modules，仅修改 server.mjs 静态白名单与 build.mjs 构建清单，不破坏既有后端业务模块与账本数据；同步更新组件文档与测试断言。",
+            "kind": "implementation",
+            "number": 4,
+            "step_id": "channel-v2-restore",
+            "summary": "将 docs/architecture/assets/channel-operations-v2/ 中的模块化前端还原至 components/app/public/，并通过 core/adapter.js 对接现有后端接口。",
+            "verification_scenarios": []
+          },
+          {
+            "acceptance_signals_prompt": "在隔离开发实例实际打开浏览器并核对：1）全部 ES 模块脚本与样式均返回 200 OK，零控制台报错、零失败请求、宽窄视口零横向溢出；2）收件与待办、分发任务、产品与素材、设置四个页签完整可用，与同库真实业务数据对账一致，打开/切页/刷新不触发外部搜索、查信、写信或发送；3）自定义悬浮圆角下拉菜单在筛选与弹窗中正常工作，缺图条目条件按钮与手动表单复制套件符合规范；4）切换界面语言至 English/日本語/Deutsch 后刷新页面仍停留在当前页签并保持所选语言，外部编辑回复与投稿正文维持原语种；5）配置保存带版本核对、运行中修改先停止、服务重启回读配置不丢失且正式发送持续关闭。执行 channel-operations-source 与既有回归并保留真实截图与操作证据。 将原独立验证中仍有效的义务在四页上逐项验证：所有一期支持的配置改动预览、非法值首错定位、失败与并发冲突草稿保留、纠错成功后错误清理、运行中守卫及停止后编辑；合法时区原值与隐藏配置、预算消耗和投递资格在保存及独立服务重启后保真。覆盖正常、未配置、空记录、读取失败和可信旧数据过期，未知与未完整查收不计零，缓存按项目隔离并标明可信时间。日报、投稿、回信分类、额度及不可变历史对账；打开、切页、刷新前后全部业务账本与出站计数不变且不生成报告。宽窄视口正反键盘焦点连续可见且无遮挡。二期未实现动作验证受控提示，不要求真实上传、多项目创建、手动提交归档或多渠道任务持久化。正常加载零失败请求，受控故障场景单独记录预期失败及恢复，不将故障注入期计入正常加载结论。",
+            "binds_design_doc_refs": [
+              "docs/architecture/domore-channel-operations-v2.md"
+            ],
+            "capability_outcome_prompt": "四页组件化工作台的界面体验、前后端适配层隔离与数据一致性获得真实浏览器开发证据，为侧边栏一键入口接入建立可信基础。",
+            "delivery_gate": "source_gate",
+            "depends_on_steps": [
+              "channel-v2-restore"
+            ],
+            "expected_implementation_kinds_prompt": "更新 channel-operations-source 验证脚本以覆盖四页组件化界面、ES 模块加载、只读安全、配置持久化与多语言刷新状态，取代旧三页页面断言，保留既有 submission 系列全部验证合同。",
+            "kind": "verification",
+            "number": 5,
+            "step_id": "channel-v2-verify",
+            "summary": "启动隔离开发实例，通过真实浏览器验证四页交互、自定义下拉、多语言刷新持久化、只读刷新与后端数据对账。",
+            "verification_component_ids": [
+              "app"
+            ],
+            "verification_scenarios": []
+          }
+        ],
+        "steps_authored_at": "2026-12-02T17:29:19.717Z",
+        "steps_authored_by_agent_id": "codex",
+        "steps_rationale": "已批准需求 requirement:5c04f405-51f0-4d13-a7b3-51b620fb85af 明确将后续实现与验收切换为四页。保留两项原交付步骤、原验收与证明；撤下未交付且无有效载体的旧三页验证，不冒充通过，仍有效的数据安全和配置义务迁入四页独立验证。先还原后验证，均为交付前隔离开发验收；入口、第四项整体验收及二期后端由既有其他计划承载。",
+        "trust_boundary": "auto_with_agent_review"
+      },
+      "plan_id": "dc8fd5d1-f07d-87ed-a04d-811708609a9d",
+      "reason": "落实已批准四页替代决策，撤下未交付旧页面验证并完整迁移有效业务安全验收，保留原始交付证明。",
+      "schema_version": 3,
+      "updated_at": "2026-12-02T17:29:19.717Z",
+      "updated_by": "cli"
+    }
+  },
+  "reason": "落实已批准四页替代决策，撤下未交付旧页面验证并完整迁移有效业务安全验收，保留原始交付证明。",
+  "schema_version": 4,
+  "updated_at": "2026-12-02T17:29:19.717Z",
+  "updated_by": "cli"
+}

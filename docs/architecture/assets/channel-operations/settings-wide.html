@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>渠道运营 · 设置（普通窗口 1280×900 · 设计示例）</title>
+<style>
+:root {
+  --bg: #F5F4EF;
+  --surface: #FFFFFF;
+  --subtle: #FAF9F6;
+  --tint: #EFECE6;
+  --border: rgba(24, 24, 27, 0.08);
+  --border-strong: #D4D3CE;
+  --text: #18181B;
+  --text-secondary: #52525B;
+  --text-muted: #666670;
+  --accent: #0066CC;
+  --accent-hover: #0052A3;
+  --accent-soft: #EFF6FF;
+  --accent-border: #BFDBFE;
+  --ok-text: #15803D;
+  --ok-bg: #ECFDF3;
+  --ok-border: #BBF7D0;
+  --warn-text: #A16207;
+  --warn-bg: #FEFCE8;
+  --warn-border: #F3D78C;
+  --neutral-text: #475467;
+  --neutral-bg: #F1F0EC;
+  --shadow-xs: 0 1px 2px rgba(24, 24, 27, 0.04);
+  --shadow-card: 0 1px 2px rgba(24, 24, 27, 0.04), 0 6px 20px rgba(24, 24, 27, 0.035);
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-block: 84px 28px; scroll-padding-inline: 16px; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #EAE8E1;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 21px;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+.canvas-wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  background: linear-gradient(180deg, #F6F5F0 0%, #F1EFE8 100%);
+  position: relative;
+  min-height: 900px;
+  box-shadow: 0 0 0 1px rgba(24, 24, 27, 0.08);
+  overflow-x: clip;
+}
+.fold-line {
+  position: absolute;
+  top: 900px;
+  left: 0;
+  right: 0;
+  border-top: 1.5px dashed var(--accent);
+  pointer-events: none;
+  z-index: 40;
+}
+.canvas-wrap:has(:focus-visible) .fold-line,
+.canvas-wrap:focus-within .fold-line {
+  opacity: 0;
+  visibility: hidden;
+}
+.fold-tag {
+  position: absolute;
+  right: 16px;
+  top: -12px;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-size: 11px;
+  line-height: 18px;
+  padding: 1px 9px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.draft-strip {
+  background: #18181B;
+  color: #E4E4E7;
+  font-size: 12px;
+  line-height: 18px;
+  padding: 6px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.draft-strip strong { color: #FFFFFF; font-weight: 600; }
+
+/* 固定 60px 导航栏 */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(246, 245, 240, 0.86);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 1120px;
+  height: 60px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.brand-group { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: linear-gradient(145deg, #2B2B30 0%, #141417 100%);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(24, 24, 27, 0.18);
+}
+.brand-title { font-size: 15.5px; line-height: 22px; font-weight: 650; letter-spacing: -0.015em; margin: 0; white-space: nowrap; }
+.project-pill {
+  font-size: 11.5px;
+  line-height: 16px;
+  font-weight: 550;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.nav-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 12px;
+  background: rgba(24, 24, 27, 0.055);
+  box-shadow: inset 0 1px 2px rgba(24, 24, 27, 0.04);
+}
+.nav-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 9px;
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.nav-tab:hover { color: var(--text); }
+.nav-tab[aria-current="page"] {
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(24, 24, 27, 0.09), 0 1px 1px rgba(24, 24, 27, 0.04);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 550;
+  cursor: pointer;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  white-space: nowrap;
+  box-shadow: var(--shadow-xs);
+}
+.btn:hover { background: var(--subtle); }
+.btn-ghost {
+  height: 34px;
+  padding: 0 12px;
+  background: rgba(255, 255, 255, 0.82);
+  border-color: var(--border);
+  color: var(--text-secondary);
+}
+.btn-primary {
+  height: 36px;
+  width: 100%;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0, 102, 204, 0.20);
+}
+.btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+
+a[href], button, input, select, textarea, summary, [tabindex], :focus-visible {
+  scroll-margin-block: 24px 28px;
+  scroll-margin-inline: 16px;
+}
+
+.tab-idx {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #18181B;
+  color: #FFFFFF;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+.btn-primary .tab-idx { background: #FFFFFF; color: var(--accent); }
+
+.main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 22px 32px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+h1 { font-size: 24px; line-height: 32px; font-weight: 650; letter-spacing: -0.025em; margin: 0; }
+.page-sub { margin: 4px 0 0; font-size: 13px; line-height: 20px; color: var(--text-muted); }
+
+.guard-banner {
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--ok-border);
+  background: var(--ok-bg);
+  color: var(--ok-text);
+  font-size: 13px;
+  line-height: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.guard-pill {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--ok-border);
+  font-size: 12px;
+  font-weight: 550;
+}
+
+/* 1.5 : 1 左侧表单 + 右侧吸顶核对 */
+.settings-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.form-col { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px 24px;
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+}
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+.section-title { font-size: 15px; line-height: 22px; font-weight: 600; margin: 0; color: var(--text); }
+.mini-tag {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--text-secondary);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 550;
+}
+.section-desc { font-size: 12.5px; line-height: 19px; color: var(--text-secondary); margin: 0 0 14px; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field-full { grid-column: 1 / -1; }
+.field label {
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.input, .select {
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+  width: 100%;
+  min-width: 0;
+}
+.select-wrap { position: relative; display: block; width: 100%; }
+.select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 36px;
+  cursor: pointer;
+}
+.select-chevron {
+  position: absolute;
+  right: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--text-muted);
+}
+.help { font-size: 12px; line-height: 18px; color: var(--text-muted); }
+.check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--subtle);
+  border: 1px solid var(--border);
+}
+.check-row input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent); flex-shrink: 0; }
+.check-row label { font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+/* 右侧吸顶核对栏 */
+.review-card {
+  position: sticky;
+  top: 76px;
+  background: var(--subtle);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px 22px;
+  box-shadow: var(--shadow-card);
+}
+.diff-list { display: flex; flex-direction: column; gap: 8px; margin: 12px 0 16px; }
+.diff-item {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.diff-field { font-size: 12.5px; font-weight: 600; color: var(--text); }
+.diff-vals { font-size: 12px; line-height: 18px; color: var(--text-secondary); }
+.val-old { color: var(--text-muted); text-decoration: line-through; font-family: var(--font-mono); }
+.val-new { color: var(--accent); font-weight: 600; font-family: var(--font-mono); }
+.review-actions { display: flex; flex-direction: column; gap: 10px; }
+.review-sub-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.review-sub-actions .btn { width: 100%; }
+.rule-box {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text-secondary);
+}
+.rule-box ul { margin: 6px 0 0; padding-left: 16px; }
+
+.spec-panel {
+  max-width: 1280px;
+  margin: 20px auto 48px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  padding: 20px 24px;
+}
+.spec-panel h2 { font-size: 15px; line-height: 22px; margin: 0 0 12px; }
+.spec-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; font-size: 12px; line-height: 19px; color: var(--text-secondary); }
+.spec-grid h3 { font-size: 13px; color: var(--text); margin: 0 0 6px; }
+.spec-grid ul { margin: 0; padding-left: 16px; }
+:root :is(a[href], button, input, select, textarea, summary, [tabindex]):focus-visible,
+:root input[type="time"]:focus-within,
+:root input[type="date"]:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(0, 102, 204, 0.22);
+}
+</style>
+</head>
+<body>
+<div class="canvas-wrap">
+  <div class="fold-line" aria-hidden="true"><span class="fold-tag">首屏边界 · 1280×900</span></div>
+  <div class="draft-strip">
+    <span><strong>设计示例</strong> · 设置页长页视觉稿，完整覆盖全部 10 项用户配置字段与右侧吸顶变更核对</span>
+    <span>视图：普通窗口 1280×900 · 配置基线版本 v1 · 仅显式保存写入</span>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg>
+        </span>
+        <span class="brand-title">渠道运营</span>
+        <span class="project-pill">当前项目：DoMore（示例）</span>
+      </div>
+      <nav class="nav-tabs" aria-label="渠道运营主导航">
+        <a class="nav-tab" href="#overview"><span class="tab-idx" aria-hidden="true">1</span>总览</a>
+        <a class="nav-tab" href="#settings" aria-current="page"><span class="tab-idx" aria-hidden="true">2</span>设置</a>
+        <a class="nav-tab" href="#records"><span class="tab-idx" aria-hidden="true">3</span>记录</a>
+      </nav>
+      <button type="button" class="btn btn-ghost" aria-label="刷新状态，仅只读读取当前项目状态">
+        <span class="tab-idx" aria-hidden="true">4</span>
+        <span>刷新状态</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="page-head">
+      <div>
+        <h1>设置</h1>
+        <p class="page-sub">仅作用于当前项目 · 保存与重启均不会自动启动</p>
+      </div>
+    </div>
+
+    <div class="guard-banner" role="status">
+      <span><strong>已停止运行，可安全编辑。</strong>运行中将锁定表单并优先展示“停止运行”按钮。</span>
+      <span class="guard-pill">正式发送：持续关闭</span>
+    </div>
+
+    <form class="settings-layout" action="#save-preview">
+      <div class="form-col">
+        <section class="card" aria-label="市场、日程与时区">
+          <div class="card-head">
+            <h2 class="section-title">市场、日程与时区</h2>
+            <span class="mini-tag">字段 1–3</span>
+          </div>
+          <p class="section-desc">页面时间按本机习惯显示；运行时区用于计划时刻与每日额度日界归属计算。</p>
+          <div class="form-grid">
+            <div class="field field-full">
+              <label for="f-markets"><span class="tab-idx" aria-hidden="true">5</span>目标市场</label>
+              <input id="f-markets" class="input" type="text" value="DE, GB, NL">
+              <div class="help">1–20 个不重复两位大写国家/地区代码，英文逗号分隔。默认：DE, GB。</div>
+            </div>
+            <div class="field">
+              <label for="f-time"><span class="tab-idx" aria-hidden="true">6</span>每日计划时间</label>
+              <input id="f-time" class="input" type="time" value="10:00">
+              <div class="help">24 小时制（00:00–23:59），默认 10:00。</div>
+            </div>
+            <div class="field">
+              <label for="f-timezone"><span class="tab-idx" aria-hidden="true">7</span>运行时区</label>
+              <!-- 离线静态设计示例（无脚本，仅演示配置值编辑态，非真实保存实现）：以单输入表达非封闭时区配置值编辑态；下方 datalist 仅为离线示意，实际与窄窗口共用同一动态并集来源（Intl.supportedValuesOf('timeZone') ∪ {UTC、本机默认时区、已保存原始值/别名}）并支持合法自定义配置值回退输入，保留原始保存值不静默正规化，重启回读与宽窄切换不丢失值。中文常态展示、中文检索、进入/退出编辑态、取消恢复基线、保存前变更表联动与真实保存重启均在规范中定义，本静态页未实现。系统协议字段 schemaVersion=1 不进入界面展示。 -->
+              <input id="f-timezone" class="input" type="text" list="f-timezone-list" maxlength="80" value="Europe/Berlin" autocomplete="off" aria-describedby="f-timezone-help">
+              <datalist id="f-timezone-list">
+                <option value="Europe/Berlin">柏林（中欧时间）</option>
+                <option value="Europe/London">伦敦（英国时间）</option>
+                <option value="Asia/Shanghai">上海（中国标准时间，本机当前时区默认）</option>
+                <option value="UTC">协调世界时（世界标准时间）</option>
+              </datalist>
+              <div id="f-timezone-help" class="help">正在编辑时区配置值。原已保存：上海（中国标准时间）。可直接输入任意合法时区配置值（含协调世界时与已保存别名）；默认使用本机当前时区，每日额度按所选时区的日期归属。</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-label="投递额度、调用预算与搜索限制">
+          <div class="card-head">
+            <h2 class="section-title">投递额度、调用预算与搜索限制</h2>
+            <span class="mini-tag">按次硬上限 · Token 未知</span>
+          </div>
+          <p class="section-desc">调用次数为硬上限，不显示虚构费用；修改配置不清零当日既有消耗或恢复投递资格。</p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="f-daily-del"><span class="tab-idx" aria-hidden="true">8</span>每日投递上限</label>
+              <input id="f-daily-del" class="input" type="number" min="1" max="100" step="1" value="5">
+              <div class="help">正整数 1–100，默认 3。</div>
+            </div>
+            <div class="field">
+              <label for="f-run-calls"><span class="tab-idx" aria-hidden="true">9</span>单次运行调用上限</label>
+              <input id="f-run-calls" class="input" type="number" min="1" max="1000" step="1" value="20">
+              <div class="help">正整数 1–1000，默认 20。</div>
+            </div>
+            <div class="field">
+              <label for="f-daily-calls"><span class="tab-idx" aria-hidden="true">10</span>每日调用总上限</label>
+              <input id="f-daily-calls" class="input" type="number" min="1" max="1000" step="1" value="20">
+              <div class="help">正整数 1–1000，默认 20。</div>
+            </div>
+            <div class="field">
+              <label for="f-search-req"><span class="tab-idx" aria-hidden="true">11</span>单轮搜索请求上限</label>
+              <input id="f-search-req" class="input" type="number" min="1" max="1000" step="1" value="12">
+              <div class="help">正整数 1–1000，默认 12。</div>
+            </div>
+            <div class="field field-full">
+              <label for="f-search-sec"><span class="tab-idx" aria-hidden="true">12</span>单轮搜索时长上限（秒）</label>
+              <input id="f-search-sec" class="input" type="number" min="1" max="86400" step="1" value="900">
+              <div class="help">正整数 1–86400（最多 24 小时），默认 900 秒。</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-label="日报显示与配置确认">
+          <div class="card-head">
+            <h2 class="section-title">日报显示与配置确认</h2>
+            <span class="mini-tag">字段 9–10</span>
+          </div>
+          <div class="form-grid">
+            <div class="field field-full">
+              <label for="f-report-loc"><span class="tab-idx" aria-hidden="true">13</span>日报显示位置</label>
+              <span class="select-wrap">
+                <select id="f-report-loc" class="select">
+                  <option value="home">总览和记录均显示（默认）</option>
+                  <option value="history" selected>仅在记录中显示（总览仅保留最近日报日期与查看入口）</option>
+                </select>
+                <svg class="select-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </span>
+              <div class="help">可选“总览和记录均显示”（默认）或“仅在记录中显示”。</div>
+            </div>
+            <div class="field field-full">
+              <div class="check-row">
+                <input id="f-confirmed" type="checkbox" checked>
+                <label for="f-confirmed"><span class="tab-idx" aria-hidden="true">14</span>我已核对全部市场、时区、限额与日报设置（确认后才满足运行条件）</label>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="review-card" aria-label="保存前变更核对">
+        <div class="card-head">
+          <h2 class="section-title">保存前变更核对</h2>
+          <span class="mini-tag">5 项待保存</span>
+        </div>
+        <p class="section-desc" style="margin-bottom:8px;">逐项确认原值 → 新值；保存失败将保留全部输入并定位首个错误字段。</p>
+        <div class="diff-list">
+          <div class="diff-item">
+            <span class="diff-field">目标市场</span>
+            <span class="diff-vals"><span class="val-old">DE, GB</span> → <span class="val-new">DE, GB, NL</span></span>
+          </div>
+          <div class="diff-item">
+            <span class="diff-field">运行时区</span>
+            <span class="diff-vals"><span class="val-old">上海（中国标准时间）</span> → <span class="val-new">柏林（中欧时间）</span></span>
+          </div>
+          <div class="diff-item">
+            <span class="diff-field">每日投递上限</span>
+            <span class="diff-vals"><span class="val-old">3</span> → <span class="val-new">5</span></span>
+          </div>
+          <div class="diff-item">
+            <span class="diff-field">日报显示位置</span>
+            <span class="diff-vals"><span class="val-old">总览和记录</span> → <span class="val-new">仅记录</span></span>
+          </div>
+          <div class="diff-item">
+            <span class="diff-field">配置确认</span>
+            <span class="diff-vals"><span class="val-old">尚未确认</span> → <span class="val-new">已确认</span></span>
+          </div>
+        </div>
+
+        <div class="review-actions">
+          <div class="review-sub-actions">
+            <button type="button" class="btn"><span class="tab-idx" aria-hidden="true">15</span>重读基线</button>
+            <button type="button" class="btn"><span class="tab-idx" aria-hidden="true">16</span>放弃修改</button>
+          </div>
+          <button type="submit" class="btn btn-primary"><span class="tab-idx" aria-hidden="true">17</span>确认并保存配置</button>
+        </div>
+
+        <div class="rule-box">
+          <strong>安全与并发约束</strong>
+          <ul>
+            <li>保存与服务重启均保持关闭，不自动启动任务。</li>
+            <li>多窗口并发冲突时保留本地输入，提示重读基线并重新核对，不自动覆盖。</li>
+            <li>服务端写事务再次核验运行状态，运行中一律拒绝修改。</li>
+          </ul>
+        </div>
+      </aside>
+    </form>
+  </main>
+</div>
+
+<aside class="spec-panel" aria-label="设计标注说明">
+  <h2>设置（普通窗口 1280×900）视觉 / 排版 / 焦点说明</h2>
+  <div class="spec-grid">
+    <div>
+      <h3>1.5:1 双栏与右吸顶核对</h3>
+      <ul>
+        <li>画布底色 <code>#F5F4EF</code>，主体最大宽 <code>1120px</code>，左侧三张分组卡片 + 右侧 <code>sticky</code> 变更核对栏（<code>top: 76px</code>）。</li>
+        <li>覆盖全部 10 项配置字段；系统协议字段 <code>schemaVersion=1</code> 不进入界面正文，仅留设计注释与规范。</li>
+        <li><strong>运行时区非封闭合同（宽窄同源）</strong>：离线静态页仅演示“正在编辑时区配置值”专用编辑态（焦点分组 <code>7</code>，高 <code>38px</code>），实际来源与窄窗口共用动态并集并支持合法自定义输入回退与原值保真。</li>
+      </ul>
+    </div>
+    <div>
+      <h3>精确尺寸与间距</h3>
+      <ul>
+        <li>标题 <code>24/32px</code>（650），区块标题 <code>15/22px</code>（600），正文 <code>13.5/21px</code>，辅助 <code>12/18px</code>。</li>
+        <li>卡片圆角 <code>16px</code>，内边距 <code>20–24px</code>；输入框与下拉框高 <code>38px</code>、圆角 <code>10px</code>、边框 <code>#D4D3CE</code>；主/次按钮统一高 <code>36px</code>。</li>
+      </ul>
+    </div>
+    <div>
+      <h3>连续键盘焦点顺序（字段级分组 1–17）</h3>
+      <ul>
+        <li><code>1–4</code>：主导航与顶部只读刷新。</li>
+        <li><code>5–14</code>：按真实 DOM 顺序依次遍历全部 10 个字段（markets → time → timezone → dailyDeliveries → runCalls → dailyCalls → searchRequests → searchSeconds → reportLocation → confirmed）。</li>
+        <li><code>15–17</code>：重读基线 → 放弃修改 → 确认并保存配置；原生时间输入 <code>6</code> 含多个浏览器子焦点，属同一字段分组。</li>
+      </ul>
+    </div>
+  </div>
+</aside>
+</body>
+</html>

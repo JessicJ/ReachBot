@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>渠道运营 · 总览（窄窗口 390×844 · 设计示例）</title>
+<style>
+:root {
+  --bg: #F5F4EF;
+  --surface: #FFFFFF;
+  --subtle: #FAF9F6;
+  --tint: #EFECE6;
+  --border: rgba(24, 24, 27, 0.08);
+  --border-strong: #D4D3CE;
+  --text: #18181B;
+  --text-secondary: #52525B;
+  --text-muted: #666670;
+  --accent: #0066CC;
+  --accent-hover: #0052A3;
+  --accent-soft: #EFF6FF;
+  --accent-border: #BFDBFE;
+  --ok-text: #15803D;
+  --ok-bg: #ECFDF3;
+  --ok-border: #BBF7D0;
+  --warn-text: #A16207;
+  --warn-bg: #FEFCE8;
+  --warn-border: #F3D78C;
+  --danger-text: #DC2626;
+  --danger-hover: #B91C1C;
+  --neutral-text: #475467;
+  --neutral-bg: #F1F0EC;
+  --shadow-xs: 0 1px 2px rgba(24, 24, 27, 0.04);
+  --shadow-card: 0 1px 2px rgba(24, 24, 27, 0.04), 0 6px 18px rgba(24, 24, 27, 0.035);
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-block: 124px 28px; scroll-padding-inline: 16px; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #EAE8E1;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 21px;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+.canvas-wrap {
+  width: 100%;
+  max-width: 390px;
+  margin: 0 auto;
+  background: linear-gradient(180deg, #F6F5F0 0%, #F1EFE8 100%);
+  position: relative;
+  min-height: 844px;
+  box-shadow: 0 0 0 1px rgba(24, 24, 27, 0.08);
+  overflow-x: clip;
+}
+.fold-line {
+  position: absolute;
+  top: 844px;
+  left: 0;
+  right: 0;
+  border-top: 1.5px dashed var(--accent);
+  pointer-events: none;
+  z-index: 40;
+}
+.canvas-wrap:has(:focus-visible) .fold-line,
+.canvas-wrap:focus-within .fold-line {
+  opacity: 0;
+  visibility: hidden;
+}
+.fold-tag {
+  position: absolute;
+  right: 10px;
+  top: -11px;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-size: 11px;
+  line-height: 16px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.draft-strip {
+  background: #18181B;
+  color: #E4E4E7;
+  font-size: 11px;
+  line-height: 16px;
+  padding: 6px 16px;
+}
+.draft-strip strong { color: #FFFFFF; }
+
+/* 窄屏吸顶导航 */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(246, 245, 240, 0.90);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.topbar-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.brand-group { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.brand-mark {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: linear-gradient(145deg, #2B2B30 0%, #141417 100%);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.brand-title { font-size: 15px; line-height: 20px; font-weight: 650; margin: 0; white-space: nowrap; }
+.project-pill {
+  font-size: 11px;
+  line-height: 16px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.topbar-controls { display: flex; align-items: center; gap: 8px; }
+.nav-tabs {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+  padding: 3px;
+  border-radius: 11px;
+  background: rgba(24, 24, 27, 0.055);
+  min-width: 0;
+}
+.nav-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 34px;
+  padding: 0 4px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.nav-tab[aria-current="page"] {
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(24, 24, 27, 0.09);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 550;
+  cursor: pointer;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  width: 100%;
+  box-shadow: var(--shadow-xs);
+}
+.btn-refresh {
+  width: auto;
+  height: 40px;
+  padding: 0 10px;
+  font-size: 12.5px;
+  background: rgba(255, 255, 255, 0.85);
+  border-color: var(--border);
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+.btn-danger {
+  background: var(--danger-text);
+  border-color: var(--danger-text);
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.22);
+}
+
+a[href], button, input, select, textarea, summary, [tabindex], :focus-visible {
+  scroll-margin-block: 24px 28px;
+  scroll-margin-inline: 16px;
+}
+
+.tab-idx {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #18181B;
+  color: #FFFFFF;
+  font-size: 10px;
+  line-height: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+.btn-danger .tab-idx { background: #FFFFFF; color: var(--danger-text); }
+
+.main { padding: 16px 16px 32px; display: flex; flex-direction: column; gap: 14px; }
+.whisper-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text-muted);
+  flex-wrap: wrap;
+}
+.whisper-left { display: inline-flex; align-items: center; gap: 6px; }
+.status-dot { width: 7px; height: 7px; border-radius: 999px; background: #16A34A; box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.16); }
+
+/* Hero */
+.hero-panel {
+  padding: 16px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #FFFFFF 0%, #FCFBF8 65%, #F5F3EC 100%);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.hero-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+h1 { font-size: 20px; line-height: 28px; font-weight: 650; letter-spacing: -0.02em; margin: 0; color: var(--text); }
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.pill-stone { background: #EDECE5; color: #3F3F46; }
+.pill-muted { background: var(--neutral-bg); color: var(--neutral-text); }
+.pill-ok { background: var(--ok-bg); color: var(--ok-text); border: 1px solid var(--ok-border); }
+.pill-warn { background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn-border); }
+.hero-status-line { display: flex; align-items: center; gap: 9px; }
+.state-dot { width: 9px; height: 9px; border-radius: 999px; background: #16A34A; box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.18); flex-shrink: 0; }
+.hero-state { font-size: 20px; line-height: 26px; font-weight: 700; margin: 0; color: var(--ok-text); }
+.hero-meta { margin: 0; font-size: 12px; line-height: 18px; color: var(--text-secondary); }
+
+/* KPI 单列/紧凑卡片 */
+.kpi-strip { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.kpi-card {
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.kpi-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.eyebrow { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; line-height: 18px; font-weight: 600; color: var(--text-muted); }
+.mini-tag { padding: 2px 8px; border-radius: 999px; background: var(--tint); color: var(--text-secondary); font-size: 11px; line-height: 16px; font-weight: 550; }
+.kpi-value { font-size: 22px; line-height: 28px; font-weight: 700; margin: 0; color: var(--text); }
+.kpi-status { font-size: 18px; line-height: 24px; font-weight: 650; color: var(--ok-text); }
+.kpi-sub { margin: 0; font-size: 12px; line-height: 18px; color: var(--text-muted); }
+.cond-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.meter-track { height: 5px; border-radius: 999px; background: var(--tint); overflow: hidden; margin: 4px 0; }
+.meter-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #0066CC 0%, #3B82F6 100%); }
+.kpi-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0 0;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 550;
+  color: var(--accent);
+  text-decoration: none;
+  width: fit-content;
+  border-radius: 6px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.card-title { font-size: 15px; line-height: 22px; font-weight: 600; margin: 0; }
+.todo-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.todo-item {
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--subtle);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.todo-text { font-size: 14px; line-height: 20px; font-weight: 550; color: var(--text); }
+.todo-sub { font-size: 12px; line-height: 18px; color: var(--text-muted); }
+.pill-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 550;
+  text-decoration: none;
+  width: fit-content;
+  box-shadow: var(--shadow-xs);
+}
+.head-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 550;
+  color: var(--accent);
+  text-decoration: none;
+  border-radius: 6px;
+}
+.report-body {
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--subtle);
+  border: 1px solid var(--border);
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--text-secondary);
+}
+.stat-list { display: flex; flex-direction: column; }
+.stat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 2px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.stat-row:last-child { border-bottom: 0; }
+.stat-pill { font-size: 12.5px; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: var(--tint); }
+.quota-block { display: flex; flex-direction: column; gap: 10px; }
+.quota-row-top { display: flex; justify-content: space-between; font-size: 12.5px; }
+.quota-note { margin: 2px 0 0; font-size: 12px; line-height: 18px; color: var(--text-muted); }
+
+.boundary-note {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.65);
+  padding: 12px 14px;
+}
+.boundary-note summary {
+  cursor: pointer;
+  font-size: 12.5px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+  border-radius: 6px;
+}
+.boundary-note summary::-webkit-details-marker { display: none; }
+.boundary-list { margin: 8px 0 2px; padding-left: 18px; font-size: 12px; line-height: 19px; color: var(--text-secondary); }
+
+.spec-panel {
+  width: 100%;
+  max-width: 390px;
+  margin: 16px auto 32px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  padding: 16px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text-secondary);
+}
+.spec-panel h2 { font-size: 14px; color: var(--text); margin: 0 0 8px; }
+.spec-panel ul { margin: 0; padding-left: 16px; }
+:root :is(a[href], button, input, select, textarea, summary, [tabindex]):focus-visible,
+:root input[type="time"]:focus-within,
+:root input[type="date"]:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(0, 102, 204, 0.22);
+}
+</style>
+</head>
+<body>
+<div class="canvas-wrap">
+  <div class="fold-line" aria-hidden="true"><span class="fold-tag">首屏边界 · 390×844</span></div>
+  <div class="draft-strip"><strong>设计示例</strong> · 窄窗口 390×844 · 温润轻量浅色桌面风</div>
+
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="brand-group">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg>
+        </span>
+        <span class="brand-title">渠道运营</span>
+      </div>
+      <span class="project-pill">DoMore（示例）</span>
+    </div>
+    <div class="topbar-controls">
+      <nav class="nav-tabs" aria-label="渠道运营主导航">
+        <a class="nav-tab" href="#overview" aria-current="page"><span class="tab-idx" aria-hidden="true">1</span>总览</a>
+        <a class="nav-tab" href="#settings"><span class="tab-idx" aria-hidden="true">2</span>设置</a>
+        <a class="nav-tab" href="#records"><span class="tab-idx" aria-hidden="true">3</span>记录</a>
+      </nav>
+      <button type="button" class="btn btn-refresh" aria-label="刷新状态，仅只读读取"><span class="tab-idx" aria-hidden="true">4</span>刷新</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="whisper-bar" role="status">
+      <span class="whisper-left"><span class="status-dot" aria-hidden="true"></span>已同步 · 只读视图</span>
+      <span>2026-12-01 20:38</span>
+    </div>
+
+    <!-- 第 1 层：首屏状态与首要行动 -->
+    <section class="hero-panel" aria-label="当前模式与运行状态">
+      <div class="hero-top">
+        <h1>总览</h1>
+        <span class="pill pill-stone">受控模拟模式</span>
+        <span class="pill pill-muted">正式发送关闭</span>
+      </div>
+      <div class="hero-status-line">
+        <span class="state-dot" aria-hidden="true"></span>
+        <p class="hero-state">运行中（受控）</p>
+      </div>
+      <p class="hero-meta">市场 DE · GB · 柏林（中欧时间） · 每日 10:00</p>
+      <button type="button" class="btn btn-danger"><span class="tab-idx" aria-hidden="true">5</span>停止运行</button>
+    </section>
+
+    <!-- 第 2 层：核心指标条（位于待办前，与宽稿顺序一致） -->
+    <section class="kpi-strip" aria-label="核心运行指标">
+      <article class="kpi-card">
+        <div class="kpi-head">
+          <span class="eyebrow">下次计划</span>
+          <span class="mini-tag">预览 · 未运行</span>
+        </div>
+        <p class="kpi-value">2026-12-02 17:00</p>
+        <p class="kpi-sub">对应柏林（中欧时间）10:00</p>
+        <div class="cond-list">
+          <span class="pill pill-ok">配置已确认</span>
+          <span class="pill pill-ok">已开启</span>
+        </div>
+        <a class="kpi-link" href="#settings-schedule"><span class="tab-idx" aria-hidden="true">6</span>调整日程与时区 →</a>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-head">
+          <span class="eyebrow">今日投递</span>
+          <span class="mini-tag">柏林日界</span>
+        </div>
+        <p class="kpi-value">1 / 3</p>
+        <p class="kpi-sub">未查收、未知或读取失败不计零</p>
+        <a class="kpi-link" href="#records-submissions"><span class="tab-idx" aria-hidden="true">7</span>投稿记录 →</a>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-head">
+          <span class="eyebrow">编辑回信</span>
+        </div>
+        <p class="kpi-value kpi-status">已完整查收</p>
+        <p class="kpi-sub">未完整查收绝不显示 0</p>
+        <a class="kpi-link" href="#records-replies"><span class="tab-idx" aria-hidden="true">8</span>回信记录 →</a>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-head">
+          <span class="eyebrow">今日调用剩余</span>
+          <span class="mini-tag">硬上限</span>
+        </div>
+        <p class="kpi-value">14 / 20</p>
+        <div class="meter-track" aria-hidden="true"><div class="meter-fill" style="width:70%;"></div></div>
+        <a class="kpi-link" href="#settings-quota"><span class="tab-idx" aria-hidden="true">9</span>额度设置 →</a>
+      </article>
+    </section>
+
+    <!-- 第 3 层：工作区（主栏待办/日报 → 副栏回信分类/额度） -->
+    <section class="card" aria-label="待办事项">
+      <div class="card-head">
+        <h2 class="card-title">待办事项</h2>
+        <span class="pill pill-warn">3 项待确认</span>
+      </div>
+      <ul class="todo-list">
+        <li class="todo-item">
+          <div class="todo-text">2 封编辑回信待确认跟进与接手</div>
+          <div class="todo-sub">DE 1 封补素材 · GB 1 封待接手</div>
+          <a class="pill-action" href="#records-replies"><span class="tab-idx" aria-hidden="true">10</span>查看回信 →</a>
+        </li>
+        <li class="todo-item">
+          <div class="todo-text">1 份模拟稿件缺少媒体配图</div>
+          <div class="todo-sub">GB 市场草稿已保留，未计入已投递</div>
+          <a class="pill-action" href="#records-submissions"><span class="tab-idx" aria-hidden="true">11</span>查看投稿 →</a>
+        </li>
+        <li class="todo-item">
+          <div class="todo-text">2026-12-01 日报快照待查阅</div>
+          <div class="todo-sub">快照完整 · 历史不可变</div>
+          <a class="pill-action" href="#records-reports"><span class="tab-idx" aria-hidden="true">12</span>查看日报 →</a>
+        </li>
+      </ul>
+    </section>
+
+    <article class="card" aria-label="最近日报">
+      <div class="card-head">
+        <h2 class="card-title">最近日报 · 2026-12-01</h2>
+        <a class="pill-action" href="#records-reports"><span class="tab-idx" aria-hidden="true">13</span>查看完整日报 →</a>
+      </div>
+      <div class="report-body">
+        待办 3 · 回信 3 · 投递 1 · 异常 0 · 调用 6 次。设置为“仅在记录中显示”时仅留最近日报日期与查看入口。
+      </div>
+    </article>
+
+    <section class="card" aria-label="编辑回信分类">
+      <div class="card-head">
+        <h2 class="card-title">回信分类</h2>
+        <a class="head-link" href="#records-replies"><span class="tab-idx" aria-hidden="true">14</span>详情 →</a>
+      </div>
+      <div class="stat-list">
+        <div class="stat-row"><span>编辑回复</span><span class="stat-pill">2</span></div>
+        <div class="stat-row"><span>系统回执</span><span class="stat-pill">1</span></div>
+        <div class="stat-row"><span>退信</span><span class="stat-pill">0</span></div>
+        <div class="stat-row"><span>用户回复／已接手</span><span class="stat-pill">1</span></div>
+        <div class="stat-row"><span>含义待核实</span><span class="stat-pill">0</span></div>
+      </div>
+    </section>
+
+    <section class="card" aria-label="剩余额度与搜索配额">
+      <div class="card-head">
+        <h2 class="card-title">剩余额度与搜索配额</h2>
+        <span class="mini-tag">Token 未知</span>
+      </div>
+      <div class="quota-block">
+        <div>
+          <div class="quota-row-top"><span>本次运行调用</span><strong>14 / 20 次</strong></div>
+          <div class="meter-track" aria-hidden="true"><div class="meter-fill" style="width:70%;"></div></div>
+        </div>
+        <div>
+          <div class="quota-row-top"><span>今日调用剩余</span><strong>14 / 20 次</strong></div>
+          <div class="meter-track" aria-hidden="true"><div class="meter-fill" style="width:70%;"></div></div>
+        </div>
+        <div>
+          <div class="quota-row-top"><span>单轮搜索请求</span><strong>8 / 12 次</strong></div>
+          <div class="meter-track" aria-hidden="true"><div class="meter-fill" style="width:67%;"></div></div>
+        </div>
+        <div>
+          <div class="quota-row-top"><span>单轮搜索时长</span><strong>620 / 900 秒</strong></div>
+          <div class="meter-track" aria-hidden="true"><div class="meter-fill" style="width:69%;"></div></div>
+        </div>
+      </div>
+      <p class="quota-note">实际 Token 未知、不显示费用；重启或改配置不清零已消耗额度。</p>
+    </section>
+
+    <!-- 第 4 层：底部折叠运行与安全边界说明 -->
+    <details class="boundary-note">
+      <summary><span class="tab-idx" aria-hidden="true">15</span>运行与安全边界说明</summary>
+      <ul class="boundary-list">
+        <li>受控模拟模式，正式发送持续关闭，未连接真实邮箱。</li>
+        <li>打开、切页与刷新均为只读，不触发搜索、查信、写信、发送或生成日报。</li>
+        <li>停止保留在途结果；重启与修改配置均不清零消耗。</li>
+      </ul>
+    </details>
+  </main>
+</div>
+
+<aside class="spec-panel" aria-label="窄窗口设计说明">
+  <h2>总览（窄窗口 390×844）布局与焦点说明</h2>
+  <ul>
+    <li><strong>单列零溢出</strong>：最大宽 <code>390px</code>，画布内边距 <code>16px</code>，卡片圆角 <code>14px</code>，零横向溢出。</li>
+    <li><strong>首屏 844px</strong>：吸顶导航 + 只读刷新 + 状态横幅（全宽 <code>42px</code> 红色“停止运行”主按钮）+ 首张指标卡完整可见，无遮挡。</li>
+    <li><strong>连续焦点 1–15（与宽稿一致）</strong>：导航 <code>1–3</code> → 刷新 <code>4</code> → 停止运行 <code>5</code> → 指标入口 <code>6–9</code> → 待办 <code>10–12</code> → 最近日报 <code>13</code> → 回信分类详情 <code>14</code> → 底部折叠说明 <code>15</code>。</li>
+  </ul>
+</aside>
+</body>
+</html>

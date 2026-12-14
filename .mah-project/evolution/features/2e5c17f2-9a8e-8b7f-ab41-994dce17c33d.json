@@ -1,0 +1,34 @@
+{
+  "schema_version": 5,
+  "feature_id": "2e5c17f2-9a8e-8b7f-ab41-994dce17c33d",
+  "number": 6,
+  "title": "Maintain official product facts and shared assets",
+  "journey": "Open Product & Assets to synchronize current facts from the official website and centrally manage product screenshots and videos reused across channels. Missing-image action items can directly select a matching asset or upload a new one.",
+  "acceptance": "Phase one reuses existing official-material synchronization and read-only version display, and presents the asset-library interface. Phase two supports secure storage, editing and deletion of local images and videos, with readback linked to missing-image action items.",
+  "section_id": "f10a0b76-5c56-839e-a22c-ad8f4ad5cd30",
+  "plans": [
+    {
+      "plan_id": "dc8fd5d1-f07d-87ed-a04d-811708609a9d",
+      "role": "build"
+    },
+    {
+      "plan_id": "241c29e2-6dff-8b11-9fd4-707fd96e3dc4",
+      "role": "build"
+    }
+  ],
+  "verification_step": {
+    "plan_id": "241c29e2-6dff-8b11-9fd4-707fd96e3dc4",
+    "step_id": "channel-v2-backend-verify"
+  },
+  "requirement_ids": [
+    "5c04f405-51f0-4d13-a7b3-51b620fb85af"
+  ],
+  "created_at": "2026-12-02T17:18:09.350Z",
+  "design_doc_refs": [
+    "docs/architecture/domore-channel-operations-v2.md"
+  ],
+  "primary_journeys": [],
+  "produced_refs": [],
+  "delivery_standard_pack": "product-capability-delivery-v1",
+  "improvement_state": "unreviewed"
+}

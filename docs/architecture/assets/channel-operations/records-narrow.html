@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>渠道运营 · 记录（窄窗口 390×844 · 设计示例）</title>
+<style>
+:root {
+  --bg: #F5F4EF;
+  --surface: #FFFFFF;
+  --subtle: #FAF9F6;
+  --tint: #EFECE6;
+  --border: rgba(24, 24, 27, 0.08);
+  --border-strong: #D4D3CE;
+  --text: #18181B;
+  --text-secondary: #52525B;
+  --text-muted: #666670;
+  --accent: #0066CC;
+  --accent-hover: #0052A3;
+  --accent-soft: #EFF6FF;
+  --accent-border: #BFDBFE;
+  --ok-text: #15803D;
+  --ok-bg: #ECFDF3;
+  --ok-border: #BBF7D0;
+  --warn-text: #A16207;
+  --warn-bg: #FEFCE8;
+  --warn-border: #F3D78C;
+  --neutral-text: #475467;
+  --neutral-bg: #F1F0EC;
+  --neutral-border: rgba(24, 24, 27, 0.10);
+  --shadow-xs: 0 1px 2px rgba(24, 24, 27, 0.04);
+  --shadow-card: 0 1px 2px rgba(24, 24, 27, 0.04), 0 6px 18px rgba(24, 24, 27, 0.035);
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-block: 124px 28px; scroll-padding-inline: 16px; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #EAE8E1;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 21px;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+.canvas-wrap {
+  width: 100%;
+  max-width: 390px;
+  margin: 0 auto;
+  background: linear-gradient(180deg, #F6F5F0 0%, #F1EFE8 100%);
+  position: relative;
+  min-height: 844px;
+  box-shadow: 0 0 0 1px rgba(24, 24, 27, 0.08);
+  overflow-x: clip;
+}
+.fold-line {
+  position: absolute;
+  top: 844px;
+  left: 0;
+  right: 0;
+  border-top: 1.5px dashed var(--accent);
+  pointer-events: none;
+  z-index: 40;
+}
+.canvas-wrap:has(:focus-visible) .fold-line,
+.canvas-wrap:focus-within .fold-line {
+  opacity: 0;
+  visibility: hidden;
+}
+.fold-tag {
+  position: absolute;
+  right: 10px;
+  top: -11px;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-size: 11px;
+  line-height: 16px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.draft-strip {
+  background: #18181B;
+  color: #E4E4E7;
+  font-size: 11px;
+  line-height: 16px;
+  padding: 6px 16px;
+}
+.draft-strip strong { color: #FFFFFF; }
+
+/* 窄屏吸顶导航 */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(246, 245, 240, 0.90);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.topbar-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.brand-group { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.brand-mark {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: linear-gradient(145deg, #2B2B30 0%, #141417 100%);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.brand-title { font-size: 15px; line-height: 20px; font-weight: 650; margin: 0; white-space: nowrap; }
+.project-pill {
+  font-size: 11px;
+  line-height: 16px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.topbar-controls { display: flex; align-items: center; gap: 8px; }
+.nav-tabs {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+  padding: 3px;
+  border-radius: 11px;
+  background: rgba(24, 24, 27, 0.055);
+  min-width: 0;
+}
+.nav-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 34px;
+  padding: 0 4px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.nav-tab[aria-current="page"] {
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(24, 24, 27, 0.09);
+}
+
+.subnav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.subnav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 500;
+  box-shadow: var(--shadow-xs);
+}
+.subnav a.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent-border);
+  font-weight: 600;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 550;
+  cursor: pointer;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  width: 100%;
+  box-shadow: var(--shadow-xs);
+}
+.btn-refresh {
+  width: auto;
+  min-height: 40px;
+  height: 40px;
+  padding: 0 10px;
+  font-size: 12.5px;
+  background: rgba(255, 255, 255, 0.85);
+  border-color: var(--border);
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0, 102, 204, 0.20);
+}
+.input-date {
+  height: 42px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  width: 100%;
+}
+
+a[href], button, input, select, textarea, summary, [tabindex], :focus-visible {
+  scroll-margin-block: 24px 28px;
+  scroll-margin-inline: 16px;
+}
+
+.tab-idx {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #18181B;
+  color: #FFFFFF;
+  font-size: 10px;
+  line-height: 15px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.btn-primary .tab-idx { background: #FFFFFF; color: var(--accent); }
+
+.main { padding: 16px 16px 32px; display: flex; flex-direction: column; gap: 14px; }
+h1 { font-size: 20px; line-height: 28px; font-weight: 650; letter-spacing: -0.02em; margin: 0 0 2px; }
+.meta-line { font-size: 12px; line-height: 18px; color: var(--text-muted); }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.card-title { font-size: 15px; line-height: 22px; font-weight: 600; margin: 0; }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  line-height: 16px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.badge-ok { background: var(--ok-bg); color: var(--ok-text); border-color: var(--ok-border); }
+.badge-warn { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-border); }
+.badge-neutral { background: var(--neutral-bg); color: var(--neutral-text); border-color: var(--neutral-border); }
+.row-card {
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--subtle);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+.section-divider::before,
+.section-divider::after { content: ""; height: 1px; flex: 1; background: var(--border); }
+.archive-card { background: rgba(255, 255, 255, 0.78); box-shadow: none; }
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13.5px;
+  line-height: 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  list-style: none;
+  border-radius: 6px;
+  padding: 2px 0;
+}
+summary::-webkit-details-marker { display: none; }
+.history-list { margin: 8px 0 0; padding-left: 18px; font-size: 12.5px; line-height: 1.65; color: var(--text-secondary); }
+.history-list strong { color: var(--text); }
+
+.spec-panel {
+  width: 100%;
+  max-width: 390px;
+  margin: 16px auto 32px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  padding: 16px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text-secondary);
+}
+.spec-panel h2 { font-size: 14px; color: var(--text); margin: 0 0 8px; }
+.spec-panel ul { margin: 0; padding-left: 16px; }
+:root :is(a[href], button, input, select, textarea, summary, [tabindex]):focus-visible,
+:root input[type="time"]:focus-within,
+:root input[type="date"]:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(0, 102, 204, 0.22);
+}
+</style>
+</head>
+<body>
+<div class="canvas-wrap">
+  <div class="fold-line" aria-hidden="true"><span class="fold-tag">首屏边界 · 390×844</span></div>
+  <div class="draft-strip"><strong>设计示例</strong> · 窄窗口 390×844 · 温润轻量浅色桌面风</div>
+
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="brand-group">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg>
+        </span>
+        <span class="brand-title">渠道运营</span>
+      </div>
+      <span class="project-pill">DoMore（示例）</span>
+    </div>
+    <div class="topbar-controls">
+      <nav class="nav-tabs" aria-label="渠道运营主导航">
+        <a class="nav-tab" href="#overview"><span class="tab-idx" aria-hidden="true">1</span>总览</a>
+        <a class="nav-tab" href="#settings"><span class="tab-idx" aria-hidden="true">2</span>设置</a>
+        <a class="nav-tab" href="#records" aria-current="page"><span class="tab-idx" aria-hidden="true">3</span>记录</a>
+      </nav>
+      <button type="button" class="btn btn-refresh" aria-label="刷新状态，仅只读读取"><span class="tab-idx" aria-hidden="true">4</span>刷新</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <div>
+      <h1>记录</h1>
+      <div class="meta-line">切页只读；选择历史记录不自动执行。</div>
+    </div>
+
+    <nav class="subnav" aria-label="记录分类导航">
+      <a class="active" href="#nr-reports"><span class="tab-idx" aria-hidden="true">5</span>日报</a>
+      <a href="#nr-sub"><span class="tab-idx" aria-hidden="true">6</span>投稿</a>
+      <a href="#nr-rep"><span class="tab-idx" aria-hidden="true">7</span>回信</a>
+      <a href="#nr-mat"><span class="tab-idx" aria-hidden="true">8</span>资料与市场</a>
+      <a href="#nr-his"><span class="tab-idx" aria-hidden="true">9</span>历史（11）</a>
+      <a href="#nr-bld"><span class="tab-idx" aria-hidden="true">10</span>建设验证</a>
+    </nav>
+
+    <section id="nr-reports" class="card">
+      <h2 class="card-title">日报 · 不可变历史快照</h2>
+      <label for="nr-date" class="meta-line" style="display:inline-flex;align-items:center;gap:6px;"><span class="tab-idx" aria-hidden="true">11</span>业务日期（显式生成）</label>
+      <input id="nr-date" class="input-date" type="date" value="2026-12-01">
+      <button type="button" class="btn btn-primary"><span class="tab-idx" aria-hidden="true">12</span>显式生成该日日报</button>
+      <div class="row-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;"><strong>2026-12-01</strong><span class="badge badge-ok">完整</span></div>
+        <div class="meta-line">待办 3 · 回信 3 · 投递 1 · 异常 0</div>
+        <button type="button" class="btn"><span class="tab-idx" aria-hidden="true">13</span>查看快照</button>
+      </div>
+      <div class="row-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;"><strong>2026-11-30</strong><span class="badge badge-warn">未完整查收</span></div>
+        <div class="meta-line">回信：未完整查收（不计零）· 不可变旧快照</div>
+      </div>
+    </section>
+
+    <section id="nr-sub" class="card">
+      <h2 class="card-title">投稿记录 · 受控验证</h2>
+      <div class="meta-line">正式发送持续关闭；待确认记录仅核实不重发。</div>
+      <div class="row-card">
+        <div><strong>DE · 编辑部示例 A</strong> <span class="badge badge-ok">模拟已投递</span></div>
+      </div>
+      <div class="row-card">
+        <div><strong>GB · 编辑部示例 B</strong> <span class="badge badge-warn">结果未知待核实</span></div>
+        <button type="button" class="btn"><span class="tab-idx" aria-hidden="true">14</span>核实结果</button>
+      </div>
+    </section>
+
+    <section id="nr-rep" class="card">
+      <h2 class="card-title">编辑回信与一次跟进</h2>
+      <div class="row-card">
+        <div><span class="badge badge-warn">编辑回复</span> DE 编辑部询问素材（可跟进 1 次）</div>
+        <div><span class="badge badge-ok">系统回执</span> GB 表单自动回执</div>
+        <div><span class="badge badge-neutral">人工接手</span> 已暂停自动跟进</div>
+      </div>
+      <button type="button" class="btn"><span class="tab-idx" aria-hidden="true">15</span>显式补查回信</button>
+    </section>
+
+    <section id="nr-mat" class="card">
+      <h2 class="card-title">资料与市场进度</h2>
+      <div class="meta-line">日常市场区严格只读；媒体发现与编辑部创建/继续/处理归下方“建设与验证”。</div>
+      <button type="button" class="btn"><span class="tab-idx" aria-hidden="true">16</span>查看官网资料与版本历史（v3）</button>
+      <button type="button" class="btn"><span class="tab-idx" aria-hidden="true">17</span>显式导入已审查官网快照</button>
+      <button type="button" class="btn"><span class="tab-idx" aria-hidden="true">18</span>查看市场进度与编辑部账本（只读）</button>
+    </section>
+
+    <div class="section-divider"><span>归档与开发验证</span></div>
+
+    <section id="nr-his" class="card archive-card">
+      <details open>
+        <summary><span class="tab-idx" aria-hidden="true">19</span><span>11 项历史交付与原成功 / 失败 / 更正及旧日报记录（只读）</span></summary>
+        <div class="meta-line" style="margin-top:6px;">仅只读查阅，不授予业务运行权；保留全部原成功、失败、更正与旧日报事实。</div>
+        <ul class="history-list">
+          <!-- 原内部代号映射仅留档注释，不对外展示且不写入辅助名称：01=foundation, 02=official-facts, 03=media-discovery, 04=editorial-ledger, 05=local-writing, 06=submission, 07=reply-followup, 08=run-control, 09=daily-report, 10=controlled-acceptance, 11=released-runtime -->
+          <li><strong>01 基础工程</strong>：基础工程、配置校验与本机回环边界</li>
+          <li><strong>02 官网资料</strong>：5 类官网资料与不可变版本历史</li>
+          <li><strong>03 媒体发现</strong>：当地关键词、预算、恢复位置与跳过原因</li>
+          <li><strong>04 去重与市场进度</strong>：同编辑部归并、补查与 5 种市场状态</li>
+          <li><strong>05 投稿写作</strong>：本地受控草稿与检查（含成功/失败/更正）</li>
+          <li><strong>06 发信与表单</strong>：回环验证与提交核实（含成功/失败/更正）</li>
+          <li><strong>07 回信与一次跟进</strong>：回信分类与一次跟进（含成功/失败/更正）</li>
+          <li><strong>08 启停与预算</strong>：持久运行代次、预算硬上限与重启不自启</li>
+          <li><strong>09 日报与进度</strong>：不可变旧日报快照与按日生成记录</li>
+          <li><strong>10 统一受控验收</strong>：9 场景 12 项受控验收证据</li>
+          <li><strong>11 版本化运行证据</strong>：历史开发版 0.9.0 既有独立运行验收，不能转授当前新界面</li>
+        </ul>
+      </details>
+    </section>
+
+    <section id="nr-bld" class="card archive-card">
+      <details open>
+        <summary><span class="tab-idx" aria-hidden="true">20</span><span>建设与验证（95 项建设目录与模拟演示）</span></summary>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
+          <button type="button" class="btn"><span class="tab-idx" aria-hidden="true">21</span>模拟媒体发现与编辑部创建/继续/处理</button>
+          <button type="button" class="btn"><span class="tab-idx" aria-hidden="true">22</span>模拟本地写作与素材核对</button>
+          <button type="button" class="btn"><span class="tab-idx" aria-hidden="true">23</span>模拟受控定时与恢复演练</button>
+        </div>
+      </details>
+    </section>
+  </main>
+</div>
+
+<aside class="spec-panel" aria-label="窄窗口设计说明">
+  <h2>记录（窄窗口 390×844）说明</h2>
+  <ul>
+    <li><strong>卡片替代宽表</strong>：宽屏表格在 <code>390px</code> 转为单列行卡片，2 列胶囊锚点整齐排布，零横向溢出。</li>
+    <li><strong>只读与动作边界一致</strong>：日常市场区只读，媒体发现与编辑部创建/继续/处理全部收归“建设与验证”详情。</li>
+    <li><strong>字段级焦点分组 1–23</strong>：与宽稿保持完全一致的 DOM 顺序与编号；原生日期输入 <code>11</code> 含多个浏览器子焦点，属同一分组；历史 <code>19</code> 与建设 <code>20</code> 折叠标题计入真实焦点。</li>
+  </ul>
+</aside>
+</body>
+</html>

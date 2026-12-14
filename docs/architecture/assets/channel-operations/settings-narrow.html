@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>渠道运营 · 设置（窄窗口 390×844 · 设计示例）</title>
+<style>
+:root {
+  --bg: #F5F4EF;
+  --surface: #FFFFFF;
+  --subtle: #FAF9F6;
+  --tint: #EFECE6;
+  --border: rgba(24, 24, 27, 0.08);
+  --border-strong: #D4D3CE;
+  --text: #18181B;
+  --text-secondary: #52525B;
+  --text-muted: #666670;
+  --accent: #0066CC;
+  --accent-hover: #0052A3;
+  --accent-soft: #EFF6FF;
+  --accent-border: #BFDBFE;
+  --ok-text: #15803D;
+  --ok-bg: #ECFDF3;
+  --ok-border: #BBF7D0;
+  --neutral-text: #475467;
+  --neutral-bg: #F1F0EC;
+  --shadow-xs: 0 1px 2px rgba(24, 24, 27, 0.04);
+  --shadow-card: 0 1px 2px rgba(24, 24, 27, 0.04), 0 6px 18px rgba(24, 24, 27, 0.035);
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-block: 124px 28px; scroll-padding-inline: 16px; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #EAE8E1;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 21px;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+.canvas-wrap {
+  width: 100%;
+  max-width: 390px;
+  margin: 0 auto;
+  background: linear-gradient(180deg, #F6F5F0 0%, #F1EFE8 100%);
+  position: relative;
+  min-height: 844px;
+  box-shadow: 0 0 0 1px rgba(24, 24, 27, 0.08);
+  overflow-x: clip;
+}
+.fold-line {
+  position: absolute;
+  top: 844px;
+  left: 0;
+  right: 0;
+  border-top: 1.5px dashed var(--accent);
+  pointer-events: none;
+  z-index: 40;
+}
+.canvas-wrap:has(:focus-visible) .fold-line,
+.canvas-wrap:focus-within .fold-line {
+  opacity: 0;
+  visibility: hidden;
+}
+.fold-tag {
+  position: absolute;
+  right: 10px;
+  top: -11px;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-size: 11px;
+  line-height: 16px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.draft-strip {
+  background: #18181B;
+  color: #E4E4E7;
+  font-size: 11px;
+  line-height: 16px;
+  padding: 6px 16px;
+}
+.draft-strip strong { color: #FFFFFF; }
+
+/* 窄屏吸顶导航 */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(246, 245, 240, 0.90);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.topbar-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.brand-group { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.brand-mark {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: linear-gradient(145deg, #2B2B30 0%, #141417 100%);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.brand-title { font-size: 15px; line-height: 20px; font-weight: 650; margin: 0; white-space: nowrap; }
+.project-pill {
+  font-size: 11px;
+  line-height: 16px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.topbar-controls { display: flex; align-items: center; gap: 8px; }
+.nav-tabs {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+  padding: 3px;
+  border-radius: 11px;
+  background: rgba(24, 24, 27, 0.055);
+  min-width: 0;
+}
+.nav-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 34px;
+  padding: 0 4px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.nav-tab[aria-current="page"] {
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(24, 24, 27, 0.09);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 550;
+  cursor: pointer;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  width: 100%;
+  box-shadow: var(--shadow-xs);
+}
+.btn-refresh {
+  width: auto;
+  height: 40px;
+  padding: 0 10px;
+  font-size: 12.5px;
+  background: rgba(255, 255, 255, 0.85);
+  border-color: var(--border);
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0, 102, 204, 0.20);
+}
+
+a[href], button, input, select, textarea, summary, [tabindex], :focus-visible {
+  scroll-margin-block: 24px 28px;
+  scroll-margin-inline: 16px;
+}
+
+.tab-idx {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #18181B;
+  color: #FFFFFF;
+  font-size: 10px;
+  line-height: 15px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.btn-primary .tab-idx { background: #FFFFFF; color: var(--accent); }
+
+.main { padding: 16px 16px 32px; display: flex; flex-direction: column; gap: 14px; }
+h1 { font-size: 20px; line-height: 28px; font-weight: 650; letter-spacing: -0.02em; margin: 0 0 2px; }
+.meta-line { font-size: 12px; line-height: 18px; color: var(--text-muted); }
+.guard-banner {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--ok-border);
+  background: var(--ok-bg);
+  color: var(--ok-text);
+  font-size: 12.5px;
+  line-height: 18px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.review-card { background: var(--subtle); }
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.section-title { font-size: 15px; line-height: 22px; font-weight: 600; margin: 0; }
+.mini-tag { padding: 2px 8px; border-radius: 999px; background: var(--tint); color: var(--text-secondary); font-size: 11px; line-height: 16px; font-weight: 550; }
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field label { font-size: 13px; line-height: 19px; font-weight: 600; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.input, .select {
+  height: 42px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  width: 100%;
+  min-width: 0;
+}
+.select-wrap { position: relative; display: block; width: 100%; }
+.select { appearance: none; -webkit-appearance: none; padding-right: 36px; }
+.select-chevron { position: absolute; right: 11px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--text-muted); }
+.help { font-size: 12px; line-height: 18px; color: var(--text-muted); }
+.check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--subtle);
+  border: 1px solid var(--border);
+}
+.check-row input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent); flex-shrink: 0; }
+.check-row label { font-weight: 500; display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.diff-item {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 13px;
+  line-height: 19px;
+}
+.val-old { color: var(--text-muted); text-decoration: line-through; font-family: var(--font-mono); font-size: 12px; }
+.val-new { color: var(--accent); font-weight: 600; font-family: var(--font-mono); font-size: 12px; }
+.btn-stack { display: flex; flex-direction: column; gap: 8px; }
+.btn-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+
+.spec-panel {
+  width: 100%;
+  max-width: 390px;
+  margin: 16px auto 32px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  padding: 16px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text-secondary);
+}
+.spec-panel h2 { font-size: 14px; color: var(--text); margin: 0 0 8px; }
+.spec-panel ul { margin: 0; padding-left: 16px; }
+:root :is(a[href], button, input, select, textarea, summary, [tabindex]):focus-visible,
+:root input[type="time"]:focus-within,
+:root input[type="date"]:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(0, 102, 204, 0.22);
+}
+</style>
+</head>
+<body>
+<div class="canvas-wrap">
+  <div class="fold-line" aria-hidden="true"><span class="fold-tag">首屏边界 · 390×844</span></div>
+  <div class="draft-strip"><strong>设计示例</strong> · 窄窗口 390×844 · 全部 10 字段</div>
+
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="brand-group">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg>
+        </span>
+        <span class="brand-title">渠道运营</span>
+      </div>
+      <span class="project-pill">DoMore（示例）</span>
+    </div>
+    <div class="topbar-controls">
+      <nav class="nav-tabs" aria-label="渠道运营主导航">
+        <a class="nav-tab" href="#overview"><span class="tab-idx" aria-hidden="true">1</span>总览</a>
+        <a class="nav-tab" href="#settings" aria-current="page"><span class="tab-idx" aria-hidden="true">2</span>设置</a>
+        <a class="nav-tab" href="#records"><span class="tab-idx" aria-hidden="true">3</span>记录</a>
+      </nav>
+      <button type="button" class="btn btn-refresh" aria-label="刷新状态，仅只读读取"><span class="tab-idx" aria-hidden="true">4</span>刷新</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <div>
+      <h1>设置</h1>
+      <div class="meta-line">仅作用于当前项目 · 保存与重启均保持关闭</div>
+    </div>
+    <div class="guard-banner" role="status"><strong>已停止运行，可安全编辑。</strong>运行中须先停止；正式发送持续关闭。</div>
+
+    <form style="display:flex;flex-direction:column;gap:14px;" action="#save">
+      <section class="card" aria-label="市场、日程与时区">
+        <div class="card-head">
+          <h2 class="section-title">市场、日程与时区</h2>
+          <span class="mini-tag">1–3</span>
+        </div>
+        <div class="field">
+          <label for="nf-markets"><span class="tab-idx" aria-hidden="true">5</span>目标市场</label>
+          <input id="nf-markets" class="input" type="text" value="DE, GB, NL">
+          <div class="help">1–20 个不重复两位大写代码，默认 DE, GB。</div>
+        </div>
+        <div class="field">
+          <label for="nf-time"><span class="tab-idx" aria-hidden="true">6</span>每日计划时间</label>
+          <input id="nf-time" class="input" type="time" value="10:00">
+          <div class="help">24 小时制（00:00–23:59），默认 10:00。</div>
+        </div>
+        <div class="field">
+          <label for="nf-tz"><span class="tab-idx" aria-hidden="true">7</span>运行时区</label>
+          <!-- 离线静态设计示例（无脚本，仅演示配置值编辑态，非真实保存实现）：与宽窗口共用同一非封闭时区来源与控件合同；下方 datalist 仅为离线示意，实际由 Intl.supportedValuesOf('timeZone') 并入 UTC、本机默认时区及已保存原始值/别名构成，并支持合法自定义输入回退，保留原始保存值不静默正规化，重启回读与宽窄切换不丢失值。中文常态展示、中文检索、进入/退出编辑态、取消恢复基线、保存前变更表联动与真实保存重启均在规范中定义，本静态页未实现。系统协议字段 schemaVersion=1 不进入界面展示。 -->
+          <input id="nf-tz" class="input" type="text" list="nf-tz-list" maxlength="80" value="Europe/Berlin" autocomplete="off" aria-describedby="nf-tz-help">
+          <datalist id="nf-tz-list">
+            <option value="Europe/Berlin">柏林（中欧时间）</option>
+            <option value="Europe/London">伦敦（英国时间）</option>
+            <option value="Asia/Shanghai">上海（中国标准时间，本机当前时区默认）</option>
+            <option value="UTC">协调世界时（世界标准时间）</option>
+          </datalist>
+          <div id="nf-tz-help" class="help">正在编辑时区配置值。原已保存：上海（中国标准时间）。可直接输入合法时区配置值（含协调世界时与已保存别名）；默认本机时区，每日额度按此时区日期归属。</div>
+        </div>
+      </section>
+
+      <section class="card" aria-label="额度、调用与搜索限制">
+        <div class="card-head">
+          <h2 class="section-title">额度、调用与搜索限制</h2>
+          <span class="mini-tag">Token 未知</span>
+        </div>
+        <div class="meta-line">调用次数为硬上限，不显示虚构费用；修改不清零既有消耗。</div>
+        <div class="field">
+          <label for="nf-del"><span class="tab-idx" aria-hidden="true">8</span>每日投递上限</label>
+          <input id="nf-del" class="input" type="number" min="1" max="100" value="5">
+          <div class="help">正整数 1–100，默认 3。</div>
+        </div>
+        <div class="field">
+          <label for="nf-run"><span class="tab-idx" aria-hidden="true">9</span>单次运行调用上限</label>
+          <input id="nf-run" class="input" type="number" min="1" max="1000" value="20">
+          <div class="help">正整数 1–1000，默认 20。</div>
+        </div>
+        <div class="field">
+          <label for="nf-day"><span class="tab-idx" aria-hidden="true">10</span>每日调用总上限</label>
+          <input id="nf-day" class="input" type="number" min="1" max="1000" value="20">
+          <div class="help">正整数 1–1000，默认 20。</div>
+        </div>
+        <div class="field">
+          <label for="nf-sreq"><span class="tab-idx" aria-hidden="true">11</span>单轮搜索请求上限</label>
+          <input id="nf-sreq" class="input" type="number" min="1" max="1000" value="12">
+          <div class="help">正整数 1–1000，默认 12。</div>
+        </div>
+        <div class="field">
+          <label for="nf-ssec"><span class="tab-idx" aria-hidden="true">12</span>单轮搜索时长上限（秒）</label>
+          <input id="nf-ssec" class="input" type="number" min="1" max="86400" value="900">
+          <div class="help">正整数 1–86400，默认 900。</div>
+        </div>
+      </section>
+
+      <section class="card" aria-label="日报显示与确认">
+        <div class="card-head">
+          <h2 class="section-title">日报显示与确认</h2>
+          <span class="mini-tag">9–10</span>
+        </div>
+        <div class="field">
+          <label for="nf-loc"><span class="tab-idx" aria-hidden="true">13</span>日报显示位置</label>
+          <span class="select-wrap">
+            <select id="nf-loc" class="select">
+              <option value="home">总览和记录均显示</option>
+              <option value="history" selected>仅在记录中显示</option>
+            </select>
+            <svg class="select-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </span>
+        </div>
+        <div class="check-row">
+          <input id="nf-conf" type="checkbox" checked>
+          <label for="nf-conf"><span class="tab-idx" aria-hidden="true">14</span>确认已核对全部配置</label>
+        </div>
+      </section>
+
+      <section class="card review-card" aria-label="保存前变更核对">
+        <div class="card-head">
+          <h2 class="section-title">保存前变更核对</h2>
+          <span class="mini-tag">5 项</span>
+        </div>
+        <div class="diff-item">目标市场：<span class="val-old">DE, GB</span> → <span class="val-new">DE, GB, NL</span></div>
+        <div class="diff-item">运行时区：<span class="val-old">上海（中国标准时间）</span> → <span class="val-new">柏林（中欧时间）</span></div>
+        <div class="diff-item">每日投递上限：<span class="val-old">3</span> → <span class="val-new">5</span></div>
+        <div class="diff-item">日报显示位置：<span class="val-old">总览和记录</span> → <span class="val-new">仅记录</span></div>
+        <div class="diff-item">配置确认：<span class="val-old">尚未确认</span> → <span class="val-new">已确认</span></div>
+        <div class="meta-line">失败保留输入并定位首错；多窗口冲突保留输入并重读基线，不自动覆盖。</div>
+        <div class="btn-stack">
+          <div class="btn-pair">
+            <button type="button" class="btn"><span class="tab-idx" aria-hidden="true">15</span>重读基线</button>
+            <button type="button" class="btn"><span class="tab-idx" aria-hidden="true">16</span>放弃修改</button>
+          </div>
+          <button type="submit" class="btn btn-primary"><span class="tab-idx" aria-hidden="true">17</span>确认并保存配置</button>
+        </div>
+      </section>
+    </form>
+  </main>
+</div>
+
+<aside class="spec-panel" aria-label="窄窗口设计说明">
+  <h2>设置（窄窗口 390×844）说明</h2>
+  <ul>
+    <li><strong>单列堆叠零溢出</strong>：全部 10 字段与原值→新值核对区依次纵向排布，保存区位于表单底部，输入框与按钮高 <code>42px</code>。</li>
+    <li><strong>运行时区非封闭合同（宽窄同源）</strong>：离线静态页仅演示专用配置值编辑态（焦点分组 <code>7</code>，高 <code>42px</code>），与宽窗口共用动态并集来源并支持合法自定义输入回退与原值保真；系统协议字段不展示。</li>
+    <li><strong>字段级焦点分组 1–17</strong>：导航 <code>1–3</code> → 刷新 <code>4</code> → 字段 <code>5–14</code> → 重读基线 <code>15</code> → 放弃修改 <code>16</code> → 确认并保存配置 <code>17</code>（原生时间输入 <code>6</code> 含多个浏览器子焦点，属同一分组）。</li>
+  </ul>
+</aside>
+</body>
+</html>

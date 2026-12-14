@@ -1,0 +1,39 @@
+{
+  "acceptance": "Start with confirmed configuration and official website facts. Discover and verify public editorial contact points, deduplicate by canonical editorial office and stable topic, and review every draft's local language and DoMore Team signature. The unified submitter saves a unique intent, reserves shared allowance and records acceptance receipts. Unknown send outcomes permit verification only. Poll related threads with pagination, keeping editor replies, automated receipts, bounces and user takeover distinct. Opt-outs and takeover prevent follow-up. Recovery checks missing results before resuming within the day's allowance. Daily reports use a consistent snapshot of the same SQLite database to show action items, replies, submissions, exceptions, markets and usage. Live outbound sending remains disabled.",
+  "agent_final_rationale": "The original plan delivered official materials, media discovery, submissions, replies, shared budgets and daily reports as one user outcome. All eleven stages now have historical delivery records and form a coherent basis for continued improvement. This outcome differs from the three everyday review and settings journeys in Channel Operations, so they remain separate. Controlled historical evidence does not establish real mailbox access, live sending or verification of a new current version. Diagnostics for missing historical production-task sources must be preserved without inventing provenance.",
+  "delivery_standard_pack": "product-capability-delivery-v1",
+  "design_doc_refs": [
+    "docs/architecture/domore-editorial-submission.md"
+  ],
+  "discovered_from_candidate_id": "3c8f32b0-a833-462b-ab1b-fd23c3620065",
+  "feature_id": "3c8f32b0-a833-462b-ab1b-fd23c3620065",
+  "feature_loop_closure": {
+    "closed_loop_summary": "Start with confirmed configuration and official website facts. Discover and verify public editorial contact points, deduplicate by canonical editorial office and stable topic, and review every draft's local language and DoMore Team signature. The unified submitter saves a unique intent, reserves shared allowance and records acceptance receipts. Unknown send outcomes permit verification only. Poll related threads with pagination, keeping editor replies, automated receipts, bounces and user takeover distinct. Opt-outs and takeover prevent follow-up. Recovery checks missing results before resuming within the day's allowance. Daily reports use a consistent snapshot of the same SQLite database to show action items, replies, submissions, exceptions, markets and usage. Live outbound sending remains disabled.",
+    "long_running_improvement_rationale": "Continued improvement should review contact-point evidence, factual and linguistic accuracy, duplicate contact, verification of unknown deliveries, pagination coverage, takeover and opt-out handling, budgets across day boundaries, and report reconciliation as one user outcome. Changes in any part can affect later contact and reporting. Keeping one complete Feature supports review of the entire journey. Historical development-build 0.9.0 runtime verification does not transfer to a new current version. Real authorization and live activation always require independent review.",
+    "why_these_plans_are_one_feature": "The sole source plan, plan-1-1, delivered eleven stages as one outreach-and-reply outcome tied to one authoritative design. Media discovery and pitching begin the journey. Reply polling and one follow-up depend on the original message receipts, threads and editorial-office identity. Scheduled start/stop controls and daily reporting span both and consume the same transactional ledger. Controlled slices exist for all three directions, but the current plan association and unified nine-scenario acceptance support keeping them together. Splitting them would duplicate responsibility for unique submissions, contact preferences, recovery barriers and shared budgets, obscuring independent acceptance boundaries."
+  },
+  "feature_loop_outcome": "In one tool, verify overseas editorial contact points, prepare pitches using official website facts and local languages, track submission receipts and related replies, and decide whether one appropriate follow-up respects the recipient's contact preferences. Persistent start/stop controls, a shared budget and daily reports show results and action items. Existing delivery and development-runtime evidence covers isolated controlled environments only. Real mailbox authorization, real outreach and live activation remain unverified.",
+  "improvement_state": "unreviewed",
+  "journey": "In one tool, verify overseas editorial contact points, prepare pitches using official website facts and local languages, track submission receipts and related replies, and decide whether one appropriate follow-up respects the recipient's contact preferences. Persistent start/stop controls, a shared budget and daily reports show results and action items. Existing delivery and development-runtime evidence covers isolated controlled environments only. Real mailbox authorization, real outreach and live activation remain unverified.",
+  "number": 4,
+  "plans": [
+    {
+      "plan_id": "d038c0be-eadf-8910-b5fb-000100000001",
+      "role": "build"
+    }
+  ],
+  "primary_journeys": [
+    "journey:media-submission",
+    "journey:reply-followup",
+    "journey:schedule-daily-report"
+  ],
+  "produced_refs": [
+    "3c8f32b0-a833-462b-ab1b-fd23c3620065"
+  ],
+  "requirement_ids": [
+    "5a102dd8-46d6-4f09-b570-e7591cc31a39"
+  ],
+  "schema_version": 5,
+  "section_id": "be4c7c08-7376-81b9-b7b8-38c5f01b2b29",
+  "title": "Complete the outreach and editor-reply workflow"
+}

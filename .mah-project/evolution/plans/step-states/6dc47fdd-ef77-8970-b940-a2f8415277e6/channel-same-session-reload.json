@@ -1,0 +1,77 @@
+{
+  "plan_id": "6dc47fdd-ef77-8970-b940-a2f8415277e6",
+  "plan_migration_source": {
+    "handles": {},
+    "written": {
+      "plan_id": "6dc47fdd-ef77-8970-b940-a2f8415277e6",
+      "produced_refs": [
+        "plan:6dc47fdd-ef77-8970-b940-a2f8415277e6",
+        "step:6dc47fdd-ef77-8970-b940-a2f8415277e6:channel-same-session-reload"
+      ],
+      "schema_version": 4,
+      "state": {
+        "decided_at": "2026-12-12T08:26:07.278Z",
+        "decided_by_agent_id": "codex-external",
+        "decided_identity_source": "self_declared",
+        "decided_with_model_id": "gpt-6.1-sol",
+        "decision_observability_ref": "step-delivery:2cff05b1-9577-8a7c-b4b2-c0565f1d3899",
+        "declaration_sha256": "e4549e9a9e9afd2754bb340958442ef8411d1dcee3e419c9a3143f01f33ae0e2",
+        "delivered_by_change_request_ids": [],
+        "delivered_change_request_facts": [],
+        "delivery_variant": "carrier_free",
+        "evidence_refs": [
+          "plan:6dc47fdd-ef77-8970-b940-a2f8415277e6",
+          "step:6dc47fdd-ef77-8970-b940-a2f8415277e6:channel-same-session-reload",
+          "plan-contract-revision:6dc47fdd-ef77-8970-b940-a2f8415277e6@2026-12-12T08:17:11.186Z",
+          "step-delivery:2cff05b1-9577-8a7c-b4b2-c0565f1d3899",
+          "commit:app:36a3d916d2e68a1da0da53fc6a49d8b6db917e7d",
+          "commit:project:ab0532e9ca79005ac4b5fc84e4e83765c5917adf",
+          "commit:project:2b5d0cdb1268031875481427ad3504f71d390bb3"
+        ],
+        "implemented_by": {
+          "agent_id": "codex-external",
+          "identity_source": "self_declared",
+          "model_id": "gpt-6.1-sol"
+        },
+        "rationale": "源码、设计、发布提交与独立实机结果一致。重载产品路径和必要草稿保护已在公开MAH主窗口验证，完整组件回归、资源构建及治理检查通过。仅接受本产品步骤，保留工具步骤、完整开发验收、历史记录处置和间歇性宿主问题各自未完成义务。",
+        "status": "delivered"
+      },
+      "step_id": "channel-same-session-reload",
+      "updated_at": "2026-12-12T08:26:07.323Z"
+    }
+  },
+  "produced_refs": [
+    "plan:6dc47fdd-ef77-8970-b940-a2f8415277e6",
+    "step:6dc47fdd-ef77-8970-b940-a2f8415277e6:channel-same-session-reload"
+  ],
+  "schema_version": 5,
+  "state": {
+    "decided_at": "2026-12-12T08:26:07.278Z",
+    "decided_by_agent_id": "codex-external",
+    "decided_identity_source": "self_declared",
+    "decided_with_model_id": "gpt-6.1-sol",
+    "decision_observability_ref": "step-delivery:2cff05b1-9577-8a7c-b4b2-c0565f1d3899",
+    "declaration_sha256": "e4549e9a9e9afd2754bb340958442ef8411d1dcee3e419c9a3143f01f33ae0e2",
+    "delivered_by_change_request_ids": [],
+    "delivered_change_request_facts": [],
+    "delivery_variant": "carrier_free",
+    "evidence_refs": [
+      "plan:6dc47fdd-ef77-8970-b940-a2f8415277e6",
+      "step:6dc47fdd-ef77-8970-b940-a2f8415277e6:channel-same-session-reload",
+      "plan-contract-revision:6dc47fdd-ef77-8970-b940-a2f8415277e6@2026-12-12T08:17:11.186Z",
+      "step-delivery:2cff05b1-9577-8a7c-b4b2-c0565f1d3899",
+      "commit:app:36a3d916d2e68a1da0da53fc6a49d8b6db917e7d",
+      "commit:project:ab0532e9ca79005ac4b5fc84e4e83765c5917adf",
+      "commit:project:2b5d0cdb1268031875481427ad3504f71d390bb3"
+    ],
+    "implemented_by": {
+      "agent_id": "codex-external",
+      "identity_source": "self_declared",
+      "model_id": "gpt-6.1-sol"
+    },
+    "rationale": "源码、设计、发布提交与独立实机结果一致。重载产品路径和必要草稿保护已在公开MAH主窗口验证，完整组件回归、资源构建及治理检查通过。仅接受本产品步骤，保留工具步骤、完整开发验收、历史记录处置和间歇性宿主问题各自未完成义务。",
+    "status": "delivered"
+  },
+  "step_id": "channel-same-session-reload",
+  "updated_at": "2026-12-12T08:26:07.323Z"
+}

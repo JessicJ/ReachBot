@@ -1,0 +1,43 @@
+{
+  "schema_version": 5,
+  "feature_id": "8969c119-1993-88d2-80ee-b147533cc685",
+  "number": 3,
+  "title": "Trace daily reports, submissions and replies",
+  "journey": "Open Records from Channel Operations to inspect daily reports, submissions, replies and history, including individual results and supporting evidence. When checking development status, open the build and verification details to review the original catalog, acceptance records and simulated demonstrations.",
+  "acceptance": "Development-build records reconcile with the same data source and overview. Earlier daily reports remain immutable, and the original eleven historical deliveries and existing records remain accessible. Build details stay off the everyday first screen. Reading records never polls mail, writes pitches or sends messages.",
+  "section_id": "f10a0b76-5c56-839e-a22c-ad8f4ad5cd30",
+  "plans": [
+    {
+      "plan_id": "a2c49779-bdfe-8ff3-868e-e1c462f27fb7",
+      "role": "build"
+    },
+    {
+      "plan_id": "09509d53-b739-89f9-b031-015f69970f85",
+      "role": "build"
+    },
+    {
+      "plan_id": "6dc47fdd-ef77-8970-b940-a2f8415277e6",
+      "role": "build"
+    },
+    {
+      "plan_id": "dc8fd5d1-f07d-87ed-a04d-811708609a9d",
+      "role": "extend"
+    }
+  ],
+  "verification_step": {
+    "plan_id": "6dc47fdd-ef77-8970-b940-a2f8415277e6",
+    "step_id": "channel-development-e2e"
+  },
+  "requirement_ids": [
+    "f2a10537-b60e-43dd-a151-865799e3b199",
+    "5c04f405-51f0-4d13-a7b3-51b620fb85af"
+  ],
+  "created_at": "2026-12-01T09:24:31.998Z",
+  "design_doc_refs": [
+    "docs/architecture/domore-channel-operations.md"
+  ],
+  "primary_journeys": [],
+  "produced_refs": [],
+  "delivery_standard_pack": "product-capability-delivery-v1",
+  "improvement_state": "unreviewed"
+}

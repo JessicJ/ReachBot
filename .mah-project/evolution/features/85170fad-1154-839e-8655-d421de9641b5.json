@@ -1,0 +1,34 @@
+{
+  "schema_version": 5,
+  "feature_id": "85170fad-1154-839e-8655-d421de9641b5",
+  "number": 5,
+  "title": "Manage distribution schedules across channels",
+  "journey": "Open Schedules to review independent channel task cards, start/stop switches and collapsible discovery progress. Edit a schedule or use the controls at the bottom to add channels such as Directories & Listings or App Stores & Software Catalogs as needed.",
+  "acceptance": "Schedule cards are separate from the results inbox and expose no machine identifiers. Phase one correctly connects the existing media channel's start/stop controls and scheduled execution. Phase two supports independent creation, editing, start/stop controls, persistence and readback for multiple channel schedules. Live outbound sending remains disabled by default.",
+  "section_id": "f10a0b76-5c56-839e-a22c-ad8f4ad5cd30",
+  "plans": [
+    {
+      "plan_id": "dc8fd5d1-f07d-87ed-a04d-811708609a9d",
+      "role": "build"
+    },
+    {
+      "plan_id": "241c29e2-6dff-8b11-9fd4-707fd96e3dc4",
+      "role": "build"
+    }
+  ],
+  "verification_step": {
+    "plan_id": "241c29e2-6dff-8b11-9fd4-707fd96e3dc4",
+    "step_id": "channel-v2-backend-verify"
+  },
+  "requirement_ids": [
+    "5c04f405-51f0-4d13-a7b3-51b620fb85af"
+  ],
+  "created_at": "2026-12-02T17:18:09.350Z",
+  "design_doc_refs": [
+    "docs/architecture/domore-channel-operations-v2.md"
+  ],
+  "primary_journeys": [],
+  "produced_refs": [],
+  "delivery_standard_pack": "product-capability-delivery-v1",
+  "improvement_state": "unreviewed"
+}

@@ -1,0 +1,10 @@
+{
+  "plans": {
+    "dc8fd5d1-f07d-87ed-a04d-811708609a9d": {
+      "location": "active",
+      "number": 3
+    }
+  },
+  "prefix": "dc",
+  "schema_version": 1
+}

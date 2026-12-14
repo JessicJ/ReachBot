@@ -1,0 +1,253 @@
+{
+  "contract": {
+    "acceptance_criteria_prompt": "完整保留用户第4项：使用包含本期四页组件化工作台与侧边栏入口改动的开发版，从 MAH 主窗口项目侧边栏真实打开渠道运营，在隔离环境验证收件与待办、分发任务、产品与素材、设置四页桌面宽屏排版、四语言切换与刷新保持、键盘操作、设置改动预览/保存/失败保留/停止后修改/服务重启回读，以及状态、日报与历史与同库实际数据一致，正式发送保持关闭。源码、接口、受控检查和入口注册成功均不能替代；因窄屏开发已暂缓，本次不含窄窗口排版验收，待后续明确恢复窄屏开发并修复裁切缺陷后单独补验。本阶段未实际通过前，整体需求不得宣告完成。",
+    "auto_implement_policy": {
+      "merge": "gated_agent",
+      "rollback": "human_only"
+    },
+    "depends_on": [
+      "09509d53-b739-89f9-b031-015f69970f85"
+    ],
+    "design_doc_refs": [
+      "docs/architecture/domore-channel-operations.md",
+      "docs/architecture/domore-channel-operations-v2.md",
+      "docs/architecture/domore-channel-entry.md"
+    ],
+    "stage_gates": {
+      "design": {
+        "agent_final_rationale": "",
+        "step_ids": []
+      },
+      "implementation": {
+        "agent_final_rationale": "前序验证 Work 7a54a34e-e7f4-87b6-b26b-ec52823e59f1 在 app 提交 0aa8972ef184efc544e939bf72d323880e750a4a 上经源码与真机交叉确认存在日报内容与当日计数/额度界面呈现缺口及收件条目重绘焦点丢失，已按终态验收决定终止。按现行四页设计补增前置实现步骤修复上述阻塞，不恢复设置页已移除的工程参数，修复交付后再重新绑定受测版本执行 channel-development-e2e 完整验收。 最新守卫已修复反向按键映射，但规范说明、源码及当前窗口只读核对表明，真正文档重载、重复入口/失败恢复和已有文本替换尚无经验证的安全路径。新增工具能力前置步骤，保留已交付修复的原判定。 为真实同会话刷新提供可用产品入口，交付后工具与完整验收基于实际发布版本继续。",
+        "step_ids": [
+          "channel-e2e-blocker-fixes",
+          "channel-same-session-reload",
+          "channel-e2e-guard-capabilities"
+        ]
+      },
+      "verification": {
+        "agent_final_rationale": "第4项是单独整体验收，不删除也不与源码受控测试合并。它依赖前置实现步骤 channel-e2e-blocker-fixes 交付后再绑定最新受测版本执行，允许普通开发构建和隔离开发实例，因此可在本验证工作自身交付前建立证据；不要求本验证工作自己的发布。当前运行门禁虽有 task_runtime_gate，但其契约排除隔离夹具和重配置，故本项不伪装为自动发布后运行场景。若后续还需在已发布开发环境观察，只能追加普通用户可自然观察的只读事实，不替代本项。 完整验收正文不变；增加工具能力步骤依赖，待其正式交付后再冻结工具版本并安排完整验收。",
+        "step_ids": [
+          "channel-development-e2e"
+        ]
+      }
+    },
+    "step_counter": 4,
+    "steps": [
+      {
+        "acceptance_signals_prompt": "针对开发版验收（Work 7a54a34e-e7f4-87b6-b26b-ec52823e59f1，组件 app 提交 0aa8972ef184efc544e939bf72d323880e750a4a）暴露并经源码交叉确认的阻塞项，在遵循现行四页工作台设计与前后端防火墙约束下完成修复：1）在系统回执/已保存历史与分发任务视图中清晰呈现与同一隔离 SQLite 数据源一致的日报具体内容（当日投递、回复、待处理、进度摘要等）以及当日计数与剩余/上限额度，不恢复设置页已移除的内部工程诊断参数；2）修复收件与待办视图（inbox-view.js）及其他工作台交互在键盘选择条目、切换筛选、展开收起或重绘后的焦点丢失问题，确保完整连续纯键盘操作路径与可见焦点；3）核对历史记录展开项与隔离数据源字段的一致性展示，保持外部来信仅呈现已保存摘要与原信入口、不把摘要冒充原文的现行接口合同；4）同步更新必要的多语言文案（zh-CN/en/ja/de）、自动化回归测试与文档，保持正式发送关闭与既有安全边界，交付前通过全量回归与隔离界面核验。",
+        "binds_design_doc_refs": [
+          "docs/architecture/domore-channel-operations.md",
+          "docs/architecture/domore-channel-operations-v2.md",
+          "docs/architecture/domore-channel-entry.md"
+        ],
+        "capability_outcome_prompt": "四页工作台真实界面完整呈现可与隔离数据源逐项对账的日报内容、当日计数与额度，且收件与待办等页面具备无焦点丢失的完整连续纯键盘路径，解除 channel-development-e2e 阻塞。",
+        "delivery_gate": "source_gate",
+        "depends_on_steps": [],
+        "expected_implementation_kinds_prompt": "修改 components/app/public/ 下的视图、适配层、样式与多语言词典（如服务端 /api/channel-state 尚缺日报正文或当日计数/额度投影字段，按现有只读投影边界补齐 server.mjs 及对应测试），不恢复设置页已移除的工程诊断参数；同步更新自动化测试与必要文档，在交付前完成全量测试与隔离开发环境验证。",
+        "kind": "implementation",
+        "number": 2,
+        "step_id": "channel-e2e-blocker-fixes",
+        "summary": "按现行四页设计补齐日报明细、当日计数与额度呈现及收件页键盘焦点保持，解除开发版实际使用验收阻塞。",
+        "verification_scenarios": []
+      },
+      {
+        "acceptance_signals_prompt": "工作台提供四语言公开“重新载入页面”按钮，调用当前业务文档自身的 location.reload()。真实重载后保持同会话语言、当前页签、项目和筛选。数据重读与页面重载分别呈现。未保存设置草稿包括跨页隐藏草稿必须确认取消或放弃，取消、关闭和 Escape 保留草稿及合理焦点，明确放弃后才重载。业务写入和写后回读期间禁用重载，执行前复核项目、URL项目、身份代次和当前页签，使旧确认失效。弹窗背景保护覆盖重载按钮。只增加公开页面重载路径和必要资源登记，不改变数据库、后端业务或宿主。先同步设计，再实现并回归。测试验证真实重载调用、隐藏草稿取消/放弃、写入中禁用、陈旧确认和四语文案；在公开 MAH 主窗口的独立隔离实例实测重载、偏好保持及草稿保护，记录可复核的脱敏事实和运行源码身份，核对业务库和正式发送关闭。输入为正式项目源码与绑定设计，执行者自行建立受控实例，不依赖旧任务本机附件、进程或证据。此步骤仅交付产品重载能力，完整开发验收继续保留。",
+        "binds_design_doc_refs": [
+          "docs/architecture/domore-channel-operations-v2.md",
+          "docs/architecture/domore-channel-entry.md"
+        ],
+        "capability_outcome_prompt": "用户和隔离验收可用同一个公开业务操作安全重载当前文档，真实刷新持久化可在同一会话复现，草稿不会被静默丢弃。",
+        "delivery_gate": "source_gate",
+        "depends_on_steps": [
+          "channel-e2e-blocker-fixes"
+        ],
+        "expected_implementation_kinds_prompt": "修改 app 的薄入口协调器、确认弹窗、设置草稿只读判定、多语言词典、公开资源清单与必要测试，保持现有数据重读语义。",
+        "kind": "implementation",
+        "number": 4,
+        "step_id": "channel-same-session-reload",
+        "summary": "提供保护未保存设置的工作台页面重新载入操作。",
+        "verification_scenarios": []
+      },
+      {
+        "acceptance_signals_prompt": "在已发布守卫 ba892e1aeefb16451105490e110242541fd4d919 基础上，先核实公开桌面工具及公开界面能力，再补齐安全文档重载或确证的文档销毁重建、入口重复使用及加载失败恢复、聚焦保护下替换已有可编辑文本的可执行路径。仅修改 Project Git 既有 docs/verification/isolated-desktop/ 守卫、说明、测试及 docs/architecture/domore-channel-entry.md 第6节，先同步指导再实现；不修改 app、MAH、内部运行记录或真实项目业务数据。按已加载、已打开但无内容、加载失败分别核验隔离项目根目录、项目身份、端口、页面与控件唯一性；未知、混合状态、错项目、错端口、焦点丢失、歧义或上下文变化均零派发，不使用裸点击、全局刷新、隐藏接口或自动重试。使用固定 app 提交 36a3d916d2e68a1da0da53fc6a49d8b6db917e7d 的独立隔离开发实例，通过真实主窗口证明文档确实重新加载或重建而非数据刷新/显隐，并回读同项目既有语言和页签；证明重复入口及受控失败恢复后的服务实例和身份正确；证明文本从已知旧值准确替换为新值而非追加。完整自动化负例与真实窗口证据均通过，正式发送关闭、零真实外发。保存可供后续验收读取的持久化工具、脱敏证据和操作说明，不依赖旧任务临时进程或归档文件可用。若公开能力无法在限定范围内安全实现，如实报告具体缺口，不得交付本步骤或削弱原完整验收。",
+        "binds_design_doc_refs": [
+          "docs/architecture/domore-channel-entry.md"
+        ],
+        "capability_outcome_prompt": "完整开发验收有已验证的安全重载、入口恢复及文本替换工具路径，后续独立验收可在自己的隔离环境复现，且原完整验收要求和失败历史保持。",
+        "delivery_gate": "source_gate",
+        "depends_on_steps": [
+          "channel-e2e-blocker-fixes",
+          "channel-same-session-reload"
+        ],
+        "expected_implementation_kinds_prompt": "演进 Project Git 既有隔离验收工具和其测试、说明、入口设计中的操作安全边界；受测 app 固定只读。用户提供的39→40→39证明已修复正反向Tab局部能力，不重复实现按键映射，也不将其当成四页、四语言、设置或完整验收结果。由具备桌面能力的执行环境独占操作隔离窗口，交付前完成工具能力实测；不得修改已部署MAH或共享服务。",
+        "kind": "implementation",
+        "number": 3,
+        "step_id": "channel-e2e-guard-capabilities",
+        "summary": "补齐完整开发验收所缺的隔离桌面操作能力并实机证明安全边界。",
+        "verification_scenarios": []
+      },
+      {
+        "acceptance_signals_prompt": "先核对前置交付、开发版来源版本与产物摘要，证明包含本期页面、入口及验收阻塞修复；在受支持的独立隔离开发环境，使用真实 MAH 主窗口和项目侧边栏点击渠道运营，观察服务准备、内嵌加载、重复打开、可重试失败及切换项目。实际操作设置改动预览、保存、失败保留、停止后修改和服务重启回读，确认不自动启动；核对四页工作台呈现的状态、待办、计划、当日计数、额度、日报明细和历史与同一隔离数据源一致。依据四页组件化工作台与侧边栏入口设计，逐一核对收件与待办、分发任务、产品与素材、设置四页桌面宽屏排版和完整连续纯键盘路径与可见焦点，验证简体中文、英文、日文、德文切换及刷新后语言与页签保持，投稿正文以及按现行回复接口合同呈现的外部来信摘要与原信入口保持原语言（不把摘要冒充原文）。因窄屏开发已暂缓，本次不含窄窗口排版验收；待后续明确恢复窄屏开发并修复裁切缺陷后单独补验，不将暂缓视为窄屏已通过。记录实际动作、截图、版本与对账结果，保持正式发送关闭及零真实外发。未获得真实侧边栏和主窗口证据、仅有网页或接口证据时不得通过。隔离项目、测试数据和服务重启仅用于本阶段的开发实例，不改变承担验证的已部署MAH或共享服务。",
+        "binds_design_doc_refs": [
+          "docs/architecture/domore-channel-operations.md",
+          "docs/architecture/domore-channel-operations-v2.md",
+          "docs/architecture/domore-channel-entry.md"
+        ],
+        "capability_outcome_prompt": "用户要求的第四项有独立真实开发版使用证据，四项结果齐全后才能认定渠道运营整体交付。",
+        "delivery_gate": "source_gate",
+        "depends_on_steps": [
+          "channel-e2e-blocker-fixes",
+          "channel-e2e-guard-capabilities"
+        ],
+        "expected_implementation_kinds_prompt": "复用已交付的程序、入口和验证器，通过已安装 MAH 的公开界面与命令在普通机器核验，不依赖 MAH 源码、私人凭据、真人操作、生产发布或自然定时长等待。此 source_gate 表示本验证工作交付前可完成的独立开发验收，并非发布后观察门禁；允许准备隔离开发构建，但不得以准备动作本身充当结果。受测 app 组件保持固定提交只读；长期验收记录进入 Project Git 的 docs/architecture/domore-channel-operations-v2.md，独立记录四项各自通过与否。未通过时报告真实缺口，不能以源码已交付关闭整个需求。",
+        "kind": "verification",
+        "number": 1,
+        "step_id": "channel-development-e2e",
+        "summary": "在包含本期全部前置改动的开发版中实际走完用户入口、设置、状态和日报路径。",
+        "verification_component_ids": [
+          "app"
+        ],
+        "verification_scenarios": []
+      }
+    ],
+    "steps_authored_at": "2026-12-12T08:28:34.022Z",
+    "steps_authored_by_agent_id": "codex-external",
+    "steps_rationale": "基于前序验证 Work 7a54a34e-e7f4-87b6-b26b-ec52823e59f1（Task 04caed5b-7a78-49e5-907d-49ffacf65437）的终态拒绝回执（receipt 7ba1904a-fd4b-4d8d-9cab-9a8a6e45c532），当前主线 app 提交 0aa8972ef184efc544e939bf72d323880e750a4a 存在日报内容/当日计数与额度界面展示缺失及收件条目键盘重绘焦点丢失，只读验证无法通过。新增前置实现步骤 channel-e2e-blocker-fixes 承接现行四页设计下的修复，并将 channel-development-e2e 设为依赖该步骤且与已批准 v2 设计的回复摘要边界对齐，确保修复交付后重新绑定验证版本并完整通过第4项验收。 2026-12-11 新增工具能力前置步骤：已发布按键兼容修复与用户局部AX证据不能覆盖完整验收其余动作。旧Work终态失败保留，当前无原始承载，先补齐可执行安全工具再独立验收。 2026-12-12，用户授权修复同会话刷新。新增独立产品步骤，使用当前文档重载与草稿保护，已交付步骤和完整验收义务继续保留。",
+    "trust_boundary": "auto_with_agent_review"
+  },
+  "plan_id": "6dc47fdd-ef77-8970-b940-a2f8415277e6",
+  "plan_migration_source": {
+    "handles": {},
+    "written": {
+      "contract": {
+        "acceptance_criteria_prompt": "完整保留用户第4项：使用包含本期四页组件化工作台与侧边栏入口改动的开发版，从 MAH 主窗口项目侧边栏真实打开渠道运营，在隔离环境验证收件与待办、分发任务、产品与素材、设置四页桌面宽屏排版、四语言切换与刷新保持、键盘操作、设置改动预览/保存/失败保留/停止后修改/服务重启回读，以及状态、日报与历史与同库实际数据一致，正式发送保持关闭。源码、接口、受控检查和入口注册成功均不能替代；因窄屏开发已暂缓，本次不含窄窗口排版验收，待后续明确恢复窄屏开发并修复裁切缺陷后单独补验。本阶段未实际通过前，整体需求不得宣告完成。",
+        "auto_implement_policy": {
+          "merge": "gated_agent",
+          "rollback": "human_only"
+        },
+        "depends_on": [
+          "09509d53-b739-89f9-b031-015f69970f85"
+        ],
+        "design_doc_refs": [
+          "docs/architecture/domore-channel-operations.md",
+          "docs/architecture/domore-channel-operations-v2.md",
+          "docs/architecture/domore-channel-entry.md"
+        ],
+        "stage_gates": {
+          "design": {
+            "agent_final_rationale": "",
+            "step_ids": []
+          },
+          "implementation": {
+            "agent_final_rationale": "前序验证 Work 7a54a34e-e7f4-87b6-b26b-ec52823e59f1 在 app 提交 0aa8972ef184efc544e939bf72d323880e750a4a 上经源码与真机交叉确认存在日报内容与当日计数/额度界面呈现缺口及收件条目重绘焦点丢失，已按终态验收决定终止。按现行四页设计补增前置实现步骤修复上述阻塞，不恢复设置页已移除的工程参数，修复交付后再重新绑定受测版本执行 channel-development-e2e 完整验收。 最新守卫已修复反向按键映射，但规范说明、源码及当前窗口只读核对表明，真正文档重载、重复入口/失败恢复和已有文本替换尚无经验证的安全路径。新增工具能力前置步骤，保留已交付修复的原判定。 为真实同会话刷新提供可用产品入口，交付后工具与完整验收基于实际发布版本继续。",
+            "step_ids": [
+              "channel-e2e-blocker-fixes",
+              "channel-same-session-reload",
+              "channel-e2e-guard-capabilities"
+            ]
+          },
+          "verification": {
+            "agent_final_rationale": "第4项是单独整体验收，不删除也不与源码受控测试合并。它依赖前置实现步骤 channel-e2e-blocker-fixes 交付后再绑定最新受测版本执行，允许普通开发构建和隔离开发实例，因此可在本验证工作自身交付前建立证据；不要求本验证工作自己的发布。当前运行门禁虽有 task_runtime_gate，但其契约排除隔离夹具和重配置，故本项不伪装为自动发布后运行场景。若后续还需在已发布开发环境观察，只能追加普通用户可自然观察的只读事实，不替代本项。 完整验收正文不变；增加工具能力步骤依赖，待其正式交付后再冻结工具版本并安排完整验收。",
+            "step_ids": [
+              "channel-development-e2e"
+            ]
+          }
+        },
+        "step_counter": 4,
+        "steps": [
+          {
+            "acceptance_signals_prompt": "针对开发版验收（Work 7a54a34e-e7f4-87b6-b26b-ec52823e59f1，组件 app 提交 0aa8972ef184efc544e939bf72d323880e750a4a）暴露并经源码交叉确认的阻塞项，在遵循现行四页工作台设计与前后端防火墙约束下完成修复：1）在系统回执/已保存历史与分发任务视图中清晰呈现与同一隔离 SQLite 数据源一致的日报具体内容（当日投递、回复、待处理、进度摘要等）以及当日计数与剩余/上限额度，不恢复设置页已移除的内部工程诊断参数；2）修复收件与待办视图（inbox-view.js）及其他工作台交互在键盘选择条目、切换筛选、展开收起或重绘后的焦点丢失问题，确保完整连续纯键盘操作路径与可见焦点；3）核对历史记录展开项与隔离数据源字段的一致性展示，保持外部来信仅呈现已保存摘要与原信入口、不把摘要冒充原文的现行接口合同；4）同步更新必要的多语言文案（zh-CN/en/ja/de）、自动化回归测试与文档，保持正式发送关闭与既有安全边界，交付前通过全量回归与隔离界面核验。",
+            "binds_design_doc_refs": [
+              "docs/architecture/domore-channel-operations.md",
+              "docs/architecture/domore-channel-operations-v2.md",
+              "docs/architecture/domore-channel-entry.md"
+            ],
+            "capability_outcome_prompt": "四页工作台真实界面完整呈现可与隔离数据源逐项对账的日报内容、当日计数与额度，且收件与待办等页面具备无焦点丢失的完整连续纯键盘路径，解除 channel-development-e2e 阻塞。",
+            "delivery_gate": "source_gate",
+            "depends_on_steps": [],
+            "expected_implementation_kinds_prompt": "修改 components/app/public/ 下的视图、适配层、样式与多语言词典（如服务端 /api/channel-state 尚缺日报正文或当日计数/额度投影字段，按现有只读投影边界补齐 server.mjs 及对应测试），不恢复设置页已移除的工程诊断参数；同步更新自动化测试与必要文档，在交付前完成全量测试与隔离开发环境验证。",
+            "kind": "implementation",
+            "number": 2,
+            "step_id": "channel-e2e-blocker-fixes",
+            "summary": "按现行四页设计补齐日报明细、当日计数与额度呈现及收件页键盘焦点保持，解除开发版实际使用验收阻塞。",
+            "verification_scenarios": []
+          },
+          {
+            "acceptance_signals_prompt": "工作台提供四语言公开“重新载入页面”按钮，调用当前业务文档自身的 location.reload()。真实重载后保持同会话语言、当前页签、项目和筛选。数据重读与页面重载分别呈现。未保存设置草稿包括跨页隐藏草稿必须确认取消或放弃，取消、关闭和 Escape 保留草稿及合理焦点，明确放弃后才重载。业务写入和写后回读期间禁用重载，执行前复核项目、URL项目、身份代次和当前页签，使旧确认失效。弹窗背景保护覆盖重载按钮。只增加公开页面重载路径和必要资源登记，不改变数据库、后端业务或宿主。先同步设计，再实现并回归。测试验证真实重载调用、隐藏草稿取消/放弃、写入中禁用、陈旧确认和四语文案；在公开 MAH 主窗口的独立隔离实例实测重载、偏好保持及草稿保护，记录可复核的脱敏事实和运行源码身份，核对业务库和正式发送关闭。输入为正式项目源码与绑定设计，执行者自行建立受控实例，不依赖旧任务本机附件、进程或证据。此步骤仅交付产品重载能力，完整开发验收继续保留。",
+            "binds_design_doc_refs": [
+              "docs/architecture/domore-channel-operations-v2.md",
+              "docs/architecture/domore-channel-entry.md"
+            ],
+            "capability_outcome_prompt": "用户和隔离验收可用同一个公开业务操作安全重载当前文档，真实刷新持久化可在同一会话复现，草稿不会被静默丢弃。",
+            "delivery_gate": "source_gate",
+            "depends_on_steps": [
+              "channel-e2e-blocker-fixes"
+            ],
+            "expected_implementation_kinds_prompt": "修改 app 的薄入口协调器、确认弹窗、设置草稿只读判定、多语言词典、公开资源清单与必要测试，保持现有数据重读语义。",
+            "kind": "implementation",
+            "number": 4,
+            "step_id": "channel-same-session-reload",
+            "summary": "提供保护未保存设置的工作台页面重新载入操作。",
+            "verification_scenarios": []
+          },
+          {
+            "acceptance_signals_prompt": "在已发布守卫 ba892e1aeefb16451105490e110242541fd4d919 基础上，先核实公开桌面工具及公开界面能力，再补齐安全文档重载或确证的文档销毁重建、入口重复使用及加载失败恢复、聚焦保护下替换已有可编辑文本的可执行路径。仅修改 Project Git 既有 docs/verification/isolated-desktop/ 守卫、说明、测试及 docs/architecture/domore-channel-entry.md 第6节，先同步指导再实现；不修改 app、MAH、内部运行记录或真实项目业务数据。按已加载、已打开但无内容、加载失败分别核验隔离项目根目录、项目身份、端口、页面与控件唯一性；未知、混合状态、错项目、错端口、焦点丢失、歧义或上下文变化均零派发，不使用裸点击、全局刷新、隐藏接口或自动重试。使用固定 app 提交 36a3d916d2e68a1da0da53fc6a49d8b6db917e7d 的独立隔离开发实例，通过真实主窗口证明文档确实重新加载或重建而非数据刷新/显隐，并回读同项目既有语言和页签；证明重复入口及受控失败恢复后的服务实例和身份正确；证明文本从已知旧值准确替换为新值而非追加。完整自动化负例与真实窗口证据均通过，正式发送关闭、零真实外发。保存可供后续验收读取的持久化工具、脱敏证据和操作说明，不依赖旧任务临时进程或归档文件可用。若公开能力无法在限定范围内安全实现，如实报告具体缺口，不得交付本步骤或削弱原完整验收。",
+            "binds_design_doc_refs": [
+              "docs/architecture/domore-channel-entry.md"
+            ],
+            "capability_outcome_prompt": "完整开发验收有已验证的安全重载、入口恢复及文本替换工具路径，后续独立验收可在自己的隔离环境复现，且原完整验收要求和失败历史保持。",
+            "delivery_gate": "source_gate",
+            "depends_on_steps": [
+              "channel-e2e-blocker-fixes",
+              "channel-same-session-reload"
+            ],
+            "expected_implementation_kinds_prompt": "演进 Project Git 既有隔离验收工具和其测试、说明、入口设计中的操作安全边界；受测 app 固定只读。用户提供的39→40→39证明已修复正反向Tab局部能力，不重复实现按键映射，也不将其当成四页、四语言、设置或完整验收结果。由具备桌面能力的执行环境独占操作隔离窗口，交付前完成工具能力实测；不得修改已部署MAH或共享服务。",
+            "kind": "implementation",
+            "number": 3,
+            "step_id": "channel-e2e-guard-capabilities",
+            "summary": "补齐完整开发验收所缺的隔离桌面操作能力并实机证明安全边界。",
+            "verification_scenarios": []
+          },
+          {
+            "acceptance_signals_prompt": "先核对前置交付、开发版来源版本与产物摘要，证明包含本期页面、入口及验收阻塞修复；在受支持的独立隔离开发环境，使用真实 MAH 主窗口和项目侧边栏点击渠道运营，观察服务准备、内嵌加载、重复打开、可重试失败及切换项目。实际操作设置改动预览、保存、失败保留、停止后修改和服务重启回读，确认不自动启动；核对四页工作台呈现的状态、待办、计划、当日计数、额度、日报明细和历史与同一隔离数据源一致。依据四页组件化工作台与侧边栏入口设计，逐一核对收件与待办、分发任务、产品与素材、设置四页桌面宽屏排版和完整连续纯键盘路径与可见焦点，验证简体中文、英文、日文、德文切换及刷新后语言与页签保持，投稿正文以及按现行回复接口合同呈现的外部来信摘要与原信入口保持原语言（不把摘要冒充原文）。因窄屏开发已暂缓，本次不含窄窗口排版验收；待后续明确恢复窄屏开发并修复裁切缺陷后单独补验，不将暂缓视为窄屏已通过。记录实际动作、截图、版本与对账结果，保持正式发送关闭及零真实外发。未获得真实侧边栏和主窗口证据、仅有网页或接口证据时不得通过。隔离项目、测试数据和服务重启仅用于本阶段的开发实例，不改变承担验证的已部署MAH或共享服务。",
+            "binds_design_doc_refs": [
+              "docs/architecture/domore-channel-operations.md",
+              "docs/architecture/domore-channel-operations-v2.md",
+              "docs/architecture/domore-channel-entry.md"
+            ],
+            "capability_outcome_prompt": "用户要求的第四项有独立真实开发版使用证据，四项结果齐全后才能认定渠道运营整体交付。",
+            "delivery_gate": "source_gate",
+            "depends_on_steps": [
+              "channel-e2e-blocker-fixes",
+              "channel-e2e-guard-capabilities"
+            ],
+            "expected_implementation_kinds_prompt": "复用已交付的程序、入口和验证器，通过已安装 MAH 的公开界面与命令在普通机器核验，不依赖 MAH 源码、私人凭据、真人操作、生产发布或自然定时长等待。此 source_gate 表示本验证工作交付前可完成的独立开发验收，并非发布后观察门禁；允许准备隔离开发构建，但不得以准备动作本身充当结果。受测 app 组件保持固定提交只读；长期验收记录进入 Project Git 的 docs/architecture/domore-channel-operations-v2.md，独立记录四项各自通过与否。未通过时报告真实缺口，不能以源码已交付关闭整个需求。",
+            "kind": "verification",
+            "number": 1,
+            "step_id": "channel-development-e2e",
+            "summary": "在包含本期全部前置改动的开发版中实际走完用户入口、设置、状态和日报路径。",
+            "verification_component_ids": [
+              "app"
+            ],
+            "verification_scenarios": []
+          }
+        ],
+        "steps_authored_at": "2026-12-12T08:28:34.022Z",
+        "steps_authored_by_agent_id": "codex-external",
+        "steps_rationale": "基于前序验证 Work 7a54a34e-e7f4-87b6-b26b-ec52823e59f1（Task 04caed5b-7a78-49e5-907d-49ffacf65437）的终态拒绝回执（receipt 7ba1904a-fd4b-4d8d-9cab-9a8a6e45c532），当前主线 app 提交 0aa8972ef184efc544e939bf72d323880e750a4a 存在日报内容/当日计数与额度界面展示缺失及收件条目键盘重绘焦点丢失，只读验证无法通过。新增前置实现步骤 channel-e2e-blocker-fixes 承接现行四页设计下的修复，并将 channel-development-e2e 设为依赖该步骤且与已批准 v2 设计的回复摘要边界对齐，确保修复交付后重新绑定验证版本并完整通过第4项验收。 2026-12-11 新增工具能力前置步骤：已发布按键兼容修复与用户局部AX证据不能覆盖完整验收其余动作。旧Work终态失败保留，当前无原始承载，先补齐可执行安全工具再独立验收。 2026-12-12，用户授权修复同会话刷新。新增独立产品步骤，使用当前文档重载与草稿保护，已交付步骤和完整验收义务继续保留。",
+        "trust_boundary": "auto_with_agent_review"
+      },
+      "plan_id": "6dc47fdd-ef77-8970-b940-a2f8415277e6",
+      "reason": "将隔离工具步骤受测版本绑定已经正式交付的同会话重载组件，其余义务保持",
+      "schema_version": 4,
+      "updated_at": "2026-12-12T08:28:34.022Z",
+      "updated_by": "cli"
+    }
+  },
+  "reason": "将隔离工具步骤受测版本绑定已经正式交付的同会话重载组件，其余义务保持",
+  "schema_version": 5,
+  "updated_at": "2026-12-12T08:28:34.022Z",
+  "updated_by": "cli"
+}

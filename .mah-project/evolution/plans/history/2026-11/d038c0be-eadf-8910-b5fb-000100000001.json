@@ -1,0 +1,241 @@
+{
+  "acceptance": "先生成 86 项独立建设任务、8 项用户事项和1项发布后运行核验，再按十个源码阶段及一个运行阶段推进。每个条目有稳定编号、状态、依赖、标准与证据；所有能力初始待验证。九项验收全部受控；真实权限及正式启用不进入自动交付门禁。",
+  "depends_on": [],
+  "design_doc_refs": [
+    "docs/architecture/domore-editorial-submission.md"
+  ],
+  "features": [
+    {
+      "feature_id": "3c8f32b0-a833-462b-ab1b-fd23c3620065",
+      "role": "build"
+    }
+  ],
+  "former_handles": [
+    "plan-1-1"
+  ],
+  "last_review": {
+    "decided_at": "2026-12-04T05:43:05.484Z",
+    "decided_by": {
+      "agent_id": "codex",
+      "model_id": "gpt-6.1-sol"
+    },
+    "summary": "本轮直接核对当前Project Git f41c9c49f535ff4076e273c8859281547d7789d0与app 95184606b770fd7a6534808431b2d3716707f6d1，均与只读源仓库头一致，测试前后工作区干净。已完整加载绑定治理并读取原始重试附件，本次为首Attempt，无既往失败策略。当前规范计划为done，十一项步骤均verified且delivery_verified，无开放认领、验收冲突或收敛阻断；计划结构校验通过。本轮新执行串行全量回归376/376通过，失败、取消、跳过及待办均为零，验证配置协议校验通过。静态核对运行开关与执行代次、恢复证明最终复查、共享硬预算、唯一提交、未知只核实、一次跟进、消息关联及不可变日报，未见本计划验收范围内回归。发布后入口仅核验规范发布身份与完整产物，并固定GET观察已有服务；自然记录缺产生时发布身份仍未就绪，不构造环境或将受控检查当作自然观察。目录95项身份唯一，历史87项已验证与八项用户事项保留；R-01目录与权威设计结构化事实一致，当前evidence-context的contract/state摘要与原绑定一致，仅保留原92acfc38d48d800279a16dc251d803fa52524c9a历史验收，不转授当前版本，不重建丢失旧Task结果，不由历史缺口推定能力失败。两项旧Finding 082bf003-ad9d-8363-84d9-5437c62de56c及4bb055ae-d3c1-8263-a43f-83dcbb53ba61均resolved且整改Work completed，当前源码未见其回归；无open/regressed且缺少有效载体的事项，无开放过期验证绑定需要替换，resolved_finding_ids为空。没有当前反证要求新鲜步骤验证，零新增Finding。开放Help Case为空，无只有人能解除的当前阻塞，明确no_case。当前版本发布运行、真实授权与正式开启以及后续四页、侧边栏和开发版整体验收均不因本次回归取得通过。本次仅写任务证据与规范审查记录，未修改源码或设计、未构建发布或操作浏览器及真实邮箱。",
+    "verdict": "clean"
+  },
+  "number": 1,
+  "plan_id": "d038c0be-eadf-8910-b5fb-000100000001",
+  "requirement_ids": [
+    "5a102dd8-46d6-4f09-b570-e7591cc31a39",
+    "8650e8b9-32d9-41b6-9d6a-15055bf7e105"
+  ],
+  "schema_version": 1,
+  "sealed_at": "2026-11-30T08:29:52.628Z",
+  "steps": [
+    {
+      "decided_at": "2026-11-27T03:48:46Z",
+      "decided_by": {
+        "agent_id": "antigravity",
+        "model_id": "gemini-4-neon-medium"
+      },
+      "delivered_commits": [
+        "commit:6f608680f9367bcfa0a2800550d09782eab3e772",
+        "commit:ef4a580c3e8a6aa862e93c893749b220506e0280"
+      ],
+      "delivery_summary": "在受管理app组件完成基础十项的源码、配置、SQLite事务、默认关闭出口及受控适配器；13项测试、隔离构建与浏览器回读通过，发布与验证配置已规范校验并提交。完整95项仅基础十项已验证，真实授权、正式启用及发布后运行仍独立未完成；保留旧失败历史，不声明Proposal完成。",
+      "kind": "design",
+      "number": 1,
+      "status": "delivered",
+      "step_id": "foundation",
+      "summary": "完成阶段01「环境与配置」的全部独立任务；状态和证据必须逐项保留，不将研究或模拟结果冒充真实环境能力。"
+    },
+    {
+      "decided_at": "2026-11-27T04:22:50Z",
+      "decided_by": {
+        "agent_id": "codex",
+        "model_id": "gpt-6.1-sol"
+      },
+      "delivered_commits": [
+        "commit:30aa9af284e1fbb6e44e47bcb2cc5d494b5fb89a",
+        "commit:c6fffff578d6e2c628e2e356289eee4806b659ec"
+      ],
+      "delivery_summary": "官网资料六项已完成源码、真实官网逐条语义审查、来源及语言反例、素材未知边界、持久版本与重启回读、隔离开发界面验收。21项回归及最终8项专项通过，95目录仅六项更新；两仓库已提交同步。正式发送持续关闭，真实授权及发布后运行仍独立未完成。",
+      "kind": "implementation",
+      "number": 2,
+      "status": "delivered",
+      "step_id": "official-facts",
+      "summary": "完成阶段02「官网资料」的全部独立任务；状态和证据必须逐项保留，不将研究或模拟结果冒充真实环境能力。"
+    },
+    {
+      "decided_at": "2026-11-27T05:38:43Z",
+      "decided_by": {
+        "agent_id": "codex",
+        "model_id": "gpt-6.1-sol"
+      },
+      "delivered_commits": [
+        "commit:5ca66d79dd6650adc391f97ff47e6df504f73ae9",
+        "commit:6b8c5facf55317d224e1f46a74bea3fa7e552092",
+        "commit:8b1d0d047f09ce4a641abfb32373169d35042e86",
+        "commit:e01ba4246eabc69d4857af346552767a0f039a29"
+      ],
+      "delivery_summary": "媒体发现八项完整实现和功能证据保持；已在原Task纠正最终拒绝指出的八项可见范围及摘要，将其改为用户可理解的搜索、保存、中断后继续和模拟限制，技术证据数组及95目录完全保留。修正后36项回归、Terra实际逐项页面阅读、精确提交18文件构建和重启投影均通过，Architect纠正复审通过。两仓新提交完成重新抓取合并及祖先校验，工作区干净，正式发送关闭，无真人独占阻塞。原拒绝、旧声明和原成功/失败历史不变，不声称真实媒体或发布后运行已验证。",
+      "kind": "implementation",
+      "number": 3,
+      "status": "delivered",
+      "step_id": "media-discovery",
+      "summary": "完成阶段03「媒体发现」的全部独立任务；状态和证据必须逐项保留，不将研究或模拟结果冒充真实环境能力。"
+    },
+    {
+      "decided_at": "2026-11-27T07:02:39Z",
+      "decided_by": {
+        "agent_id": "antigravity",
+        "model_id": "gemini-4-neon-medium"
+      },
+      "delivered_commits": [
+        "commit:bbfa12cc7f04a740475b532f37190841041b8e7f",
+        "commit:c280cd4d7df9462af5d456caa53ffaea122d2df2"
+      ],
+      "delivery_summary": "阶段04七项完整受控交付：同库迁移保留旧数据；官方片段及负责Agent语义裁决支撑优选入口、别名与地区独立；持久唯一意图经跨进程HTTP一次到达、崩溃及重启验证；拒联与跳过历史、两轮不同当地关键词补查及共享预算恢复、五种合法市场状态均有反例和实际界面依据。精确提交62项回归、专项25项、24文件构建及重启回读通过，Architect最终审查通过。95目录仅新增七项为已验证，前三切片事实和其余标准依赖保持，两仓已提交抓取合并并干净。保留初查与失败来源，正式发送关闭，后续切片、真实授权及发布后运行未冒充完成；最终no_case。",
+      "kind": "implementation",
+      "number": 4,
+      "status": "delivered",
+      "step_id": "editorial-ledger",
+      "summary": "完成阶段04「去重与市场进度」的全部独立任务；状态和证据必须逐项保留，不将研究或模拟结果冒充真实环境能力。"
+    },
+    {
+      "decided_at": "2026-11-27T08:21:32Z",
+      "decided_by": {
+        "agent_id": "antigravity",
+        "model_id": "gemini-4-neon-medium"
+      },
+      "delivered_commits": [
+        "commit:93a56581289e39362d0ecef6229a11d65a7b9900",
+        "commit:ace5e384fbd1a5a8d063bf0b4d896d5655830ca1",
+        "commit:c25f4170851fd17e46e24c90e0ff8a1ad214e1b9"
+      ],
+      "delivery_summary": "阶段05八项在唯一SQLite和既有资料、发现、稳定选题及编辑部账本上完成受控写作。完整输入和稿件静态摘要绑定负责Agent语义判断，逐项事实及整稿拒绝、固定署名、格式、恶意要求、单媒体缺图和恢复、拒联后再核对、共享预算及持久重启均有证据。121项回归、22项专项、27文件精确构建及产物启动、Terra实际界面通过；95目录只新增八项已验证，原31项及所有标准依赖保留。两仓提交抓取合并及干净校验完成，保留原错误及更正历史，正式发送关闭，最终no_case。不声明后续切片、整行收敛、真实授权或发布后运行完成。",
+      "kind": "implementation",
+      "number": 5,
+      "status": "delivered",
+      "step_id": "local-writing",
+      "summary": "完成阶段05「投稿写作」的全部独立任务；状态和证据必须逐项保留，不将研究或模拟结果冒充真实环境能力。"
+    },
+    {
+      "decided_at": "2026-11-27T09:25:30Z",
+      "decided_by": {
+        "agent_id": "antigravity",
+        "model_id": "gemini-4-neon-medium"
+      },
+      "delivered_commits": [
+        "commit:7fdfdf42974d0f2151ed31773c08870f86eb1ef9",
+        "commit:dff36d3c308ed8e8717909e3a58fec2d340a78ae"
+      ],
+      "delivery_summary": "完成阶段06八项唯一受控提交链路：已审稿件、固定署名、逐请求授权与停止、原子日投递额度、持久唯一意图、真实回环邮件表单、匹配凭据及超时只核实不重发。最终146项回归、25项独立专项、30文件构建与隔离HTTP重启通过；实际界面及最后低影响差异复核由Architect确认通过。95项目录仅新增八项为47项，前39项事实及全部标准依赖保持。正式发送关闭，真实账号、后续阶段和R-01未冒充完成。两仓已提交抓取合并且干净；原Task签名历史与规范no_case核对完成。仅提供原Work交付候选，由MAH原事务独立验收和结算，不自标域状态。",
+      "kind": "implementation",
+      "number": 6,
+      "status": "delivered",
+      "step_id": "submission",
+      "summary": "完成阶段06「发信与表单」的全部独立任务；状态和证据必须逐项保留，不将研究或模拟结果冒充真实环境能力。"
+    },
+    {
+      "decided_at": "2026-11-27T10:20:13Z",
+      "decided_by": {
+        "agent_id": "antigravity",
+        "model_id": "gemini-4-neon-medium"
+      },
+      "delivered_commits": [
+        "commit:4a26aa5014b018d0b789fae404722da3c4cff0c5",
+        "commit:a4183cc73292b068af6c352bce1492832637dd9c"
+      ],
+      "delivery_summary": "阶段07九项义务已在唯一Store、Submission、受控出口和原编辑部历史中完整实现并逐条受控验证。最终183项回归、37项专项、八个配置及33文件构建与真实隔离产物API回读通过；95项定义和前47项事实保留，仅新增九项为56项。实际工作树GUI覆盖分计、摘要原文、退信、条件、接手拒联、一次跟进未知及只核实、查收恢复；额外精确构建GUI因CUA连接故障未执行，证据已明确分开，Architect判定组合证据满足原始交付前合同，无剩余阻断。两仓已提交、抓取合并并干净，原始签名历史及canonical no_case核对完成；正式发送关闭，不声称真实邮箱、后续阶段、整行收敛或发布后验证完成。此声明由原始Work事务独立验收及结算，不自行更改域状态。",
+      "kind": "implementation",
+      "number": 7,
+      "status": "delivered",
+      "step_id": "reply-followup",
+      "summary": "完成阶段07「回信与跟进」的全部独立任务；状态和证据必须逐项保留，不将研究或模拟结果冒充真实环境能力。"
+    },
+    {
+      "decided_at": "2026-11-30T02:09:46Z",
+      "decided_by": {
+        "agent_id": "antigravity",
+        "model_id": "gemini-4-neon-medium"
+      },
+      "delivered_commits": [
+        "commit:749ab517b7b2c6ce4299d033f058aa7b6e98554d",
+        "commit:f471f26a06afe8af09a5a623940f2a421a26f3a6"
+      ],
+      "delivery_summary": "阶段08八项由同一业务Store和既有模块完整实现，模拟授权、全链路停止、唯一执行权与代次、共享调用硬上限、持久故障与跨日恢复、两类成本均有逐项受控证据。最终214项回归、31项专项、9条配置、35文件精确构建及实际隔离页面通过，Architect最终验收无阻断；64/95仅增加08八项，前56事实及所有定义依赖保留。两仓已提交、抓取合并准确FETCH_HEAD且干净，规范no_case零写入通过。正式发送关闭，不宣告真实授权、正式启用、后续阶段、自身发布或R-01完成；原始成功失败及本次纠正历史保留，由原Work事务独立验收和结算。",
+      "kind": "implementation",
+      "number": 8,
+      "status": "delivered",
+      "step_id": "run-control",
+      "summary": "完成阶段08「启停与预算」的全部独立任务；状态和证据必须逐项保留，不将研究或模拟结果冒充真实环境能力。"
+    },
+    {
+      "decided_at": "2026-11-30T03:03:29Z",
+      "decided_by": {
+        "agent_id": "antigravity",
+        "model_id": "gemini-4-neon-medium"
+      },
+      "delivered_commits": [
+        "commit:01876e97125554e9ac5b74dd6f16fd6f81d9ec71",
+        "commit:130ab72025caf8605e4a057c7a547a843b4b0774"
+      ],
+      "delivery_summary": "09-01至09-10完整交付候选已实现并逐条受控验证：唯一账本一致只读投影、待办与保存语义分计、逐次匹配投递凭据、四类异常、五市场状态及跨日新增和累计额度、完整查收覆盖与空结果、不可变历史和失败恢复均有独立证据。修复五项终审阻断后244项回归、29项专项及72份报告快照通过，37文件精确提交构建、同库独立重启和Terra实际界面通过，Architect最终验收无阻断。95项定义及原64项事实保留，仅日报十项新增为74项；后续12项、八项用户事项与R-01不变。两仓已提交并各自抓取合并准确目标，祖先和干净校验通过；正式发送关闭，规范no_case零写成功。保留原成功失败和纠正记录，不宣告自身发布、真实邮箱、正式启用或整行收敛，由原始Work事务独立验收及结算。",
+      "kind": "implementation",
+      "number": 9,
+      "status": "delivered",
+      "step_id": "daily-report",
+      "summary": "完成阶段09「日报与进度」的全部独立任务；状态和证据必须逐项保留，不将研究或模拟结果冒充真实环境能力。"
+    },
+    {
+      "decided_at": "2026-11-30T03:52:07Z",
+      "decided_by": {
+        "agent_id": "antigravity",
+        "model_id": "gemini-4-neon-medium"
+      },
+      "delivered_commits": [
+        "commit:1add4996762c2760e750ed5f405ad0416a2e915c",
+        "commit:9f47449ce69a10186a7c8fc14edabf109b299ce8"
+      ],
+      "delivery_summary": "10-01至10-12完整源码受控交付：最终精确产物九场景逐项实际业务链路和原账本对账通过，247项完整回归、3项专项、构建、配置、独立进程及实际隔离界面通过，Architect终审无阻断。95项定义与前74项事实及旧成功失败保留，新增十二项为86/95；运行入口可执行且构建完整性与发布来源拒绝反例通过。两仓已本地提交并抓取合并各自准确目标且干净，正式发送关闭。H八项、R-01、真实授权与正式开启均保持未完成，不声称本次已经发布或整行收敛；规范交付结算由原Work事务独立完成，最终no_case零写回读成功。",
+      "kind": "verification",
+      "number": 10,
+      "status": "delivered",
+      "step_id": "controlled-acceptance",
+      "summary": "完成阶段10「端到端验收」的全部独立任务；状态和证据必须逐项保留，不将研究或模拟结果冒充真实环境能力。"
+    },
+    {
+      "decided_at": "2026-11-30T08:26:24.769Z",
+      "decided_by": {
+        "agent_id": "codex",
+        "identity_source": "self_declared",
+        "model_id": "gpt-6"
+      },
+      "delivered_commits": [
+        "commit:92acfc38d48d800279a16dc251d803fa52524c9a"
+      ],
+      "delivery_summary": "根据真实开发版回读、九场景实测、三项内置运行观察，以及同产物的真实 MAH 到点和浏览器独立实测作出验收。正式发送持续关闭。",
+      "implemented_by": {
+        "agent_id": "codex",
+        "identity_source": "self_declared",
+        "model_id": "gpt-6"
+      },
+      "kind": "verification",
+      "number": 11,
+      "status": "delivered",
+      "step_id": "released-runtime",
+      "summary": "开发发布包含全部源码交付后，在隔离测试项目和模拟服务中核验长期运行边界，不需要用户授权或真实媒体。"
+    }
+  ],
+  "title": "海外编辑部投稿、回信与日报基础闭环",
+  "verdict": {
+    "decided_at": "2026-11-30T08:29:52.016Z",
+    "decided_by": {
+      "agent_id": "codex",
+      "model_id": "gpt-6"
+    },
+    "delegated_step_to": [],
+    "observability_ref": "tick_phase:plan-complete:5fc79ab6-5397-4241-af4e-a9d5a9f6b668:plan-complete.write",
+    "rationale": "十个源码切片由对应变更请求交付，released-runtime 由真实开发发布和独立运行证据交付。MAH 自然触发与日报对账已实测，临时计划已移除，正式发送保持关闭。"
+  }
+}

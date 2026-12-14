@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>渠道运营 · 关键状态与异常恢复设计稿（设计示例）</title>
+<style>
+:root {
+  --bg: #F5F4EF;
+  --surface: #FFFFFF;
+  --subtle: #FAF9F6;
+  --tint: #EFECE6;
+  --border: rgba(24, 24, 27, 0.08);
+  --border-strong: #D4D3CE;
+  --text: #18181B;
+  --text-secondary: #52525B;
+  --text-muted: #666670;
+  --accent: #0066CC;
+  --accent-hover: #0052A3;
+  --accent-soft: #EFF6FF;
+  --accent-border: #BFDBFE;
+  --ink-btn: #18181B;
+  --ink-btn-hover: #27272A;
+  --ok-text: #15803D;
+  --ok-bg: #ECFDF3;
+  --ok-border: #BBF7D0;
+  --warn-text: #A16207;
+  --warn-bg: #FEFCE8;
+  --warn-border: #F3D78C;
+  --danger-text: #DC2626;
+  --danger-hover: #B91C1C;
+  --danger-bg: #FEF2F2;
+  --danger-border: #FECACA;
+  --neutral-text: #475467;
+  --neutral-bg: #F1F0EC;
+  --neutral-border: rgba(24, 24, 27, 0.10);
+  --shadow-xs: 0 1px 2px rgba(24, 24, 27, 0.04);
+  --shadow-card: 0 1px 2px rgba(24, 24, 27, 0.04), 0 6px 20px rgba(24, 24, 27, 0.035);
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-block: 56px 28px; scroll-padding-inline: 16px; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 21px;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+.draft-strip {
+  background: #18181B;
+  color: #E4E4E7;
+  font-size: 12px;
+  line-height: 18px;
+  padding: 8px 32px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.draft-strip strong { color: #FFFFFF; font-weight: 600; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 22px 32px 56px; }
+h1 { font-size: 24px; line-height: 32px; font-weight: 650; letter-spacing: -0.025em; margin: 0 0 6px; color: var(--text); }
+h2 { font-size: 15px; line-height: 22px; font-weight: 600; margin: 28px 0 14px; color: var(--text); }
+.lead { font-size: 13.5px; line-height: 21px; color: var(--text-secondary); margin: 0 0 20px; }
+
+.state-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  gap: 18px;
+}
+.state-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+}
+.state-head {
+  padding: 14px 18px;
+  background: var(--subtle);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.state-title { font-size: 15px; line-height: 22px; font-weight: 600; margin: 0; color: var(--text); }
+.page-tag {
+  font-size: 11.5px;
+  line-height: 16px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+  font-weight: 550;
+  white-space: nowrap;
+}
+.state-preview {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+.alert {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  font-size: 13px;
+  line-height: 20px;
+}
+.alert-warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+.alert-danger { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger-text); }
+.alert-neutral { background: var(--neutral-bg); border-color: var(--neutral-border); color: var(--neutral-text); }
+.mini-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.mini-box {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--subtle);
+  border: 1px solid var(--border);
+  min-width: 0;
+}
+.mini-label { font-size: 11.5px; line-height: 16px; color: var(--text-muted); font-weight: 550; }
+.mini-val { font-size: 15px; line-height: 22px; font-weight: 650; margin-top: 2px; color: var(--text); overflow-wrap: anywhere; }
+.stale-val { color: var(--warn-text); }
+
+.input-err {
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 2px solid var(--danger-text);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  width: 100%;
+}
+.err-text { font-size: 12px; line-height: 18px; color: var(--danger-text); font-weight: 500; margin-top: 4px; }
+.input-disabled {
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--tint);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 14px;
+  width: 100%;
+}
+
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 550;
+  cursor: pointer;
+  text-decoration: none;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-xs);
+}
+.btn:hover { background: var(--subtle); }
+.btn-ink {
+  background: var(--ink-btn);
+  border-color: var(--ink-btn);
+  color: #FFFFFF;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(24, 24, 27, 0.16);
+}
+.btn-ink:hover { background: var(--ink-btn-hover); }
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0, 102, 204, 0.20);
+}
+.btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn-danger {
+  background: var(--danger-text);
+  border-color: var(--danger-text);
+  color: #FFFFFF;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.22);
+}
+.btn-danger:hover { background: var(--danger-hover); border-color: var(--danger-hover); }
+
+a[href], button, input, select, textarea, summary, [tabindex], :focus-visible {
+  scroll-margin-block: 24px 28px;
+  scroll-margin-inline: 16px;
+}
+
+.tab-idx {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #18181B;
+  color: #FFFFFF;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.btn-ink .tab-idx,
+.btn-primary .tab-idx,
+.btn-danger .tab-idx { background: #FFFFFF; color: #18181B; }
+
+.state-meta {
+  padding: 12px 18px;
+  background: var(--subtle);
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text-secondary);
+}
+.state-meta div { margin-bottom: 4px; }
+.state-meta div:last-child { margin-bottom: 0; }
+.state-meta strong { color: var(--text); }
+
+@media (max-width: 760px) {
+  .draft-strip { padding: 8px 16px; font-size: 11px; }
+  .wrap { padding: 16px 16px 40px; }
+  h1 { font-size: 20px; line-height: 28px; }
+  .state-card { border-radius: 14px; }
+  .state-head, .state-preview, .state-meta { padding-left: 16px; padding-right: 16px; }
+  .btn { min-height: 42px; width: 100%; font-size: 14px; line-height: 20px; }
+  .input-err, .input-disabled { height: 42px; }
+}
+:root :is(a[href], button, input, select, textarea, summary, [tabindex]):focus-visible,
+:root input[type="time"]:focus-within,
+:root input[type="date"]:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(0, 102, 204, 0.22);
+}
+</style>
+</head>
+<body>
+<div class="draft-strip">
+  <span><strong>设计示例</strong> · 渠道运营七类核心状态及四项补充状态可视方案（温润轻量浅色桌面风）</span>
+  <span>安全边界：不显示原始内部错误、内部标识或本机路径 · 连续键盘焦点 1–16</span>
+</div>
+<main class="wrap">
+  <h1>关键状态与异常恢复可视方案</h1>
+  <p class="lead">以下七类核心状态与四项补充场景与三页共享同一色板、字号层次与三级按钮体系；严格区分“确认无记录（0）”与“未知 / 未完整查收”，保留失败、过期、锁定与恢复合同。</p>
+
+  <h2>一、七类核心状态</h2>
+  <div class="state-grid">
+    <!-- 1. 未配置 -->
+    <article class="state-card">
+      <div class="state-head">
+        <h3 class="state-title">状态 1：未配置（confirmed = false）</h3>
+        <span class="page-tag">归属：总览 / 设置</span>
+      </div>
+      <div class="state-preview">
+        <div class="alert alert-neutral">
+          <strong>尚未完成配置确认</strong><br>
+          请先前往“设置”核对目标市场、每日计划时间、运行时区与调用上限，勾选确认并保存后，才具备受控运行条件。
+        </div>
+        <div class="mini-metrics">
+          <div class="mini-box"><div class="mini-label">下次计划预览</div><div class="mini-val">未满足条件</div></div>
+          <div class="mini-box"><div class="mini-label">当前运行状态</div><div class="mini-val">已关闭</div></div>
+        </div>
+        <div class="actions">
+          <a class="btn btn-ink" href="#go-settings"><span class="tab-idx" aria-hidden="true">1</span>前往设置核对配置 →</a>
+        </div>
+      </div>
+      <div class="state-meta">
+        <div><strong>焦点说明：</strong>进入总览后，主操作按钮 <code>1</code> 为首屏优先恢复入口。</div>
+        <div><strong>恢复动作：</strong>点击跳转设置页并定位到第 1 个字段；计划预览明确标注“未满足运行条件”，不自动开启。</div>
+      </div>
+    </article>
+
+    <!-- 2. 暂无数据 -->
+    <article class="state-card">
+      <div class="state-head">
+        <h3 class="state-title">状态 2：暂无数据</h3>
+        <span class="page-tag">归属：总览 / 记录</span>
+      </div>
+      <div class="state-preview">
+        <div class="alert alert-neutral">
+          <strong>当前项目暂无投递、回信或日报记录</strong><br>
+          配置已确认且本机数据读取正常；打开或刷新不会自动发起搜索、投递或生成日报。
+        </div>
+        <div class="mini-metrics">
+          <div class="mini-box"><div class="mini-label">今日投递</div><div class="mini-val">0 / 3（已确认无记录）</div></div>
+          <div class="mini-box"><div class="mini-label">最近日报</div><div class="mini-val">暂无快照</div></div>
+        </div>
+        <div class="actions">
+          <a class="btn" href="#go-records"><span class="tab-idx" aria-hidden="true">2</span>前往记录查看资料与说明</a>
+        </div>
+      </div>
+      <div class="state-meta">
+        <div><strong>焦点说明：</strong>提示区只读，焦点落于次级跳转按钮 <code>2</code>。</div>
+        <div><strong>恢复动作：</strong>明确区分“已成功读取且为空（0）”与“读取失败/未知”。</div>
+      </div>
+    </article>
+
+    <!-- 3. 读取失败（从未成功读取） -->
+    <article class="state-card">
+      <div class="state-head">
+        <h3 class="state-title">状态 3：读取失败（无缓存 · 未知）</h3>
+        <span class="page-tag">归属：总览 / 设置 / 记录</span>
+      </div>
+      <div class="state-preview">
+        <div class="alert alert-danger" role="alert">
+          <strong>暂时无法读取当前项目状态</strong><br>
+          本机数据接口无响应，且当前项目没有可复用的历史缓存。请稍后重试；系统不会借用其他项目的数据。
+        </div>
+        <div class="mini-metrics">
+          <div class="mini-box"><div class="mini-label">今日投递</div><div class="mini-val">未知</div></div>
+          <div class="mini-box"><div class="mini-label">编辑回信</div><div class="mini-val">未知（不计零）</div></div>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-primary"><span class="tab-idx" aria-hidden="true">3</span>重试读取</button>
+        </div>
+      </div>
+      <div class="state-meta">
+        <div><strong>焦点说明：</strong>错误横幅设 <code>role="alert"</code>，恢复焦点优先落于 <code>3</code>“重试读取”。</div>
+        <div><strong>恢复动作：</strong>显式只读重试；所有未读出数值统一显示“未知”，严禁显示 0 或原始堆栈。</div>
+      </div>
+    </article>
+
+    <!-- 4. 可信旧数据过期 -->
+    <article class="state-card">
+      <div class="state-head">
+        <h3 class="state-title">状态 4：可信旧数据过期</h3>
+        <span class="page-tag">归属：总览 / 记录</span>
+      </div>
+      <div class="state-preview">
+        <div class="alert alert-warn" role="alert">
+          <strong>本次刷新失败 · 当前展示同项目过期数据</strong><br>
+          最后成功更新时间：2026-12-01 20:10（已过期）。以下数据仅供临时参考，切勿当作最新实时状态。
+        </div>
+        <div class="mini-metrics">
+          <div class="mini-box"><div class="mini-label">今日投递（过期）</div><div class="mini-val stale-val">1 / 3</div></div>
+          <div class="mini-box"><div class="mini-label">编辑回复（过期）</div><div class="mini-val stale-val">2</div></div>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-primary"><span class="tab-idx" aria-hidden="true">4</span>重新刷新状态</button>
+        </div>
+      </div>
+      <div class="state-meta">
+        <div><strong>焦点说明：</strong>保留同项目上次可信缓存，切换项目立即清空缓存，绝不跨项目复用；焦点落于 <code>4</code>。</div>
+        <div><strong>恢复动作：</strong>点击“重新刷新状态”仅执行只读重试，成功后移除过期警示并更新时间戳。</div>
+      </div>
+    </article>
+
+    <!-- 5. 保存失败 -->
+    <article class="state-card">
+      <div class="state-head">
+        <h3 class="state-title">状态 5：保存失败（保留输入并定位字段）</h3>
+        <span class="page-tag">归属：设置</span>
+      </div>
+      <div class="state-preview">
+        <div class="alert alert-danger" role="alert">
+          <strong>配置未保存，请修正以下 1 项问题</strong><br>
+          已完整保留您的全部本地输入；请修改标红字段后重新保存。
+        </div>
+        <div>
+          <label for="err-del" style="font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px;margin-bottom:6px;"><span class="tab-idx" aria-hidden="true">5</span>每日投递上限</label>
+          <input id="err-del" class="input-err" type="number" value="150" aria-invalid="true" aria-describedby="err-del-msg">
+          <div id="err-del-msg" class="err-text">限额须为安全上限以内的正整数（允许范围：1–100）。</div>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-primary"><span class="tab-idx" aria-hidden="true">6</span>重新保存配置</button>
+        </div>
+      </div>
+      <div class="state-meta">
+        <div><strong>焦点说明：</strong>保存失败后自动将焦点移至首个出错字段 <code>5</code>（<code>aria-invalid="true"</code>），错误原因通过 <code>aria-describedby</code> 关联。</div>
+        <div><strong>恢复动作：</strong>修改错误值后点击 <code>6</code> 重新提交；不清空未出错的其余字段输入。</div>
+      </div>
+    </article>
+
+    <!-- 6. 运行中需先停止 -->
+    <article class="state-card">
+      <div class="state-head">
+        <h3 class="state-title">状态 6：运行中需先停止</h3>
+        <span class="page-tag">归属：设置</span>
+      </div>
+      <div class="state-preview">
+        <div class="alert alert-warn">
+          <strong>任务正在运行中，当前不可修改设置</strong><br>
+          请先停止运行，再编辑配置。停止将立即撤销当前执行权，不抹去在途结果。
+        </div>
+        <div>
+          <label style="font-size:13px;color:var(--text-muted);display:block;margin-bottom:6px;">目标市场（已锁定只读）</label>
+          <input class="input-disabled" type="text" value="DE, GB" disabled>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-danger"><span class="tab-idx" aria-hidden="true">7</span>停止运行</button>
+          <a class="btn" href="#back-overview"><span class="tab-idx" aria-hidden="true">8</span>返回总览</a>
+        </div>
+      </div>
+      <div class="state-meta">
+        <div><strong>焦点说明：</strong>所有配置字段禁用，主焦点引导至 <code>7</code>“停止运行”按钮。</div>
+        <div><strong>恢复动作：</strong>停止成功后解锁表单；服务端亦在事务中拒绝运行中提交。</div>
+      </div>
+    </article>
+
+    <!-- 7. 启动失败 -->
+    <article class="state-card">
+      <div class="state-head">
+        <h3 class="state-title">状态 7：本机服务启动失败</h3>
+        <span class="page-tag">归属：侧边栏入口 / 全页占位</span>
+      </div>
+      <div class="state-preview">
+        <div class="alert alert-danger" role="alert">
+          <strong>渠道运营本机服务未能就绪</strong><br>
+          可能原因：本机端口已被其他程序占用、运行环境缺少必要依赖、当前项目数据归属无法确认，或页面加载超时。系统不会终止无关服务。
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-primary"><span class="tab-idx" aria-hidden="true">9</span>重试启动服务</button>
+          <button type="button" class="btn"><span class="tab-idx" aria-hidden="true">10</span>查看可恢复排查提示</button>
+        </div>
+      </div>
+      <div class="state-meta">
+        <div><strong>焦点说明：</strong>页面加载失败时焦点落在 <code>9</code>“重试启动服务”。</div>
+        <div><strong>恢复动作：</strong>不暴露本机绝对路径、端口内部进程号或原始异常堆栈；项目归属不明时拒绝读取共享默认目录，不把空库当迁移成功。</div>
+      </div>
+    </article>
+  </div>
+
+  <h2>二、四项补充关键场景</h2>
+  <div class="state-grid">
+    <!-- 补充 1：并发保存冲突 -->
+    <article class="state-card">
+      <div class="state-head">
+        <h3 class="state-title">补充 A：多窗口并发保存冲突</h3>
+        <span class="page-tag">归属：设置</span>
+      </div>
+      <div class="state-preview">
+        <div class="alert alert-warn" role="alert">
+          <strong>另一窗口已更新当前项目配置</strong><br>
+          您的本地修改已完整保留，未执行覆盖。请先重新读取最新已保存配置作为基线，再逐项核对差异后决定是否保存。
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-primary"><span class="tab-idx" aria-hidden="true">11</span>重读最新基线并重新核对</button>
+          <button type="button" class="btn"><span class="tab-idx" aria-hidden="true">12</span>放弃本地修改</button>
+        </div>
+      </div>
+      <div class="state-meta">
+        <div><strong>焦点说明：</strong>冲突提示出现后焦点移至 <code>11</code>，严禁静默覆盖他人已保存配置。</div>
+      </div>
+    </article>
+
+    <!-- 补充 2：日报仅在记录中显示 -->
+    <article class="state-card">
+      <div class="state-head">
+        <h3 class="state-title">补充 B：日报仅在记录中显示（reportLocation = history）</h3>
+        <span class="page-tag">归属：总览</span>
+      </div>
+      <div class="state-preview">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:var(--subtle);border:1px solid var(--border);flex-wrap:wrap;">
+          <div>
+            <div style="font-weight:600;color:var(--text);">最近日报：2026-12-01</div>
+            <div style="font-size:12px;color:var(--text-muted);">已按偏好仅在记录中展示正文</div>
+          </div>
+          <a class="btn" href="#records-reports"><span class="tab-idx" aria-hidden="true">13</span>前往记录查看</a>
+        </div>
+      </div>
+      <div class="state-meta">
+        <div><strong>焦点说明：</strong>总览不展开正文，仅保留最近日报日期与单一查看入口 <code>13</code>。</div>
+      </div>
+    </article>
+
+    <!-- 补充 3：从未成功读取的未知 vs 零值 -->
+    <article class="state-card">
+      <div class="state-head">
+        <h3 class="state-title">补充 C：未查收 / 未知 / 读取失败严禁计零</h3>
+        <span class="page-tag">归属：总览 / 日报 / 记录</span>
+      </div>
+      <div class="state-preview">
+        <div class="mini-metrics">
+          <div class="mini-box"><div class="mini-label">分页查收中断</div><div class="mini-val stale-val">未完整查收</div></div>
+          <div class="mini-box"><div class="mini-label">从未成功读取</div><div class="mini-val">未知</div></div>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn"><span class="tab-idx" aria-hidden="true">14</span>仅刷新状态</button>
+          <button type="button" class="btn"><span class="tab-idx" aria-hidden="true">15</span>显式补查回信</button>
+        </div>
+      </div>
+      <div class="state-meta">
+        <div><strong>规则：</strong>只有完整查收且确实无记录时才显示 <code>0</code>；其余一律显示“未完整查收”或“未知”。</div>
+      </div>
+    </article>
+
+    <!-- 补充 4：本机服务启动失败子类 -->
+    <article class="state-card">
+      <div class="state-head">
+        <h3 class="state-title">补充 D：项目归属不明 / 端口冲突阻断</h3>
+        <span class="page-tag">归属：侧边栏入口</span>
+      </div>
+      <div class="state-preview">
+        <div class="alert alert-danger" role="alert">
+          <strong>无法确认当前项目的数据归属，已停止读取</strong><br>
+          系统不会从共享默认目录猜测归属，也不会用空白数据库冒充迁移成功。请核实项目绑定后重试。
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-primary"><span class="tab-idx" aria-hidden="true">16</span>重新检查并重试</button>
+        </div>
+      </div>
+      <div class="state-meta">
+        <div><strong>边界：</strong>切换项目时清空上一项目画面与缓存；端口被无关程序占用时不终止无关服务。</div>
+      </div>
+    </article>
+  </div>
+</main>
+</body>
+</html>

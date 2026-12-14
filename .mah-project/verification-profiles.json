@@ -1,0 +1,351 @@
+{
+  "schema_version": 1,
+  "project_id": "6376d0b1-dbf0-433c-9613-7b03efdf2e52",
+  "verification_profiles": [
+    {
+      "profile_id": "submission-foundation",
+      "component_id": "app",
+      "protocol": "domore/verification-profile/1",
+      "phase": "pre_delivery",
+      "description": "交付前基础配置、存储、受控接口与构建检查，不连接真实邮箱。",
+      "command": [
+        "node",
+        "scripts/verify-profile.mjs",
+        "submission-foundation"
+      ],
+      "requires_credentials": false,
+      "scenarios": [
+        "foundation"
+      ]
+    },
+    {
+      "profile_id": "submission-runtime",
+      "component_id": "app",
+      "protocol": "domore/verification-profile/1",
+      "phase": "post_release",
+      "description": "发布后只读核对规范开发发布完整身份与产物，并观察已有服务的自然记录；缺产生时身份明确未就绪。",
+      "command": [
+        "node",
+        "scripts/verify-profile.mjs",
+        "submission-runtime"
+      ],
+      "requires_credentials": false,
+      "scenarios": [
+        "release-integrity",
+        "natural-records"
+      ],
+      "scenario_contracts": [
+        {
+          "scenario_id": "release-integrity",
+          "acceptance_ids": [
+            "submission.release-integrity"
+          ],
+          "runtime_required": true,
+          "execution_environment": "development"
+        },
+        {
+          "scenario_id": "natural-records",
+          "acceptance_ids": [
+            "submission.schedule",
+            "submission.persistence",
+            "submission.report-ui",
+            "submission.default-off"
+          ],
+          "runtime_required": true,
+          "execution_environment": "development"
+        }
+      ]
+    },
+    {
+      "profile_id": "submission-official-facts",
+      "component_id": "app",
+      "protocol": "domore/verification-profile/1",
+      "phase": "pre_delivery",
+      "description": "交付前官网资料来源、语义审查完整性、持久版本、语言与素材边界及受保护API验证；不代表软件能力实测。",
+      "command": [
+        "node",
+        "scripts/verify-profile.mjs",
+        "submission-official-facts"
+      ],
+      "requires_credentials": false,
+      "scenarios": [
+        "official-facts"
+      ]
+    },
+    {
+      "profile_id": "submission-media-discovery",
+      "component_id": "app",
+      "protocol": "domore/verification-profile/1",
+      "phase": "pre_delivery",
+      "description": "交付前媒体发现八项：确认门禁、当地关键词、预算搜索、中断恢复、官方来源与入口语义、跳过原因和要求完整性；仅受控模拟。",
+      "command": [
+        "node",
+        "scripts/verify-profile.mjs",
+        "submission-media-discovery"
+      ],
+      "requires_credentials": false,
+      "scenarios": [
+        "media-discovery"
+      ]
+    },
+    {
+      "profile_id": "submission-editorial-ledger",
+      "component_id": "app",
+      "protocol": "domore/verification-profile/1",
+      "phase": "pre_delivery",
+      "description": "交付前去重与市场进度七项：身份证据、唯一意图、处理历史、补查恢复、五状态与受保护接口；仅受控模拟。",
+      "command": [
+        "node",
+        "scripts/verify-profile.mjs",
+        "submission-editorial-ledger"
+      ],
+      "requires_credentials": false,
+      "scenarios": [
+        "editorial-ledger"
+      ]
+    },
+    {
+      "profile_id": "submission-local-writing",
+      "component_id": "app",
+      "protocol": "domore/verification-profile/1",
+      "phase": "pre_delivery",
+      "description": "交付前投稿写作八项：来源绑定、逐稿语义判断、署名、事实格式、单媒体缺图、共享预算与重启；仅受控验证。",
+      "command": [
+        "node",
+        "scripts/verify-profile.mjs",
+        "submission-local-writing"
+      ],
+      "requires_credentials": false,
+      "scenarios": [
+        "local-writing"
+      ]
+    },
+    {
+      "profile_id": "submission-submission",
+      "component_id": "app",
+      "protocol": "domore/verification-profile/1",
+      "phase": "pre_delivery",
+      "description": "交付前发信与表单八项：已审稿件统一提交、授权、停止与额度竞争、回环邮箱表单、持久凭据和超时重启核实；正式发送关闭。",
+      "command": [
+        "node",
+        "scripts/verify-profile.mjs",
+        "submission-submission"
+      ],
+      "requires_credentials": false,
+      "scenarios": [
+        "submission"
+      ]
+    },
+    {
+      "profile_id": "submission-reply-followup",
+      "component_id": "app",
+      "protocol": "domore/verification-profile/1",
+      "phase": "pre_delivery",
+      "description": "交付前回信与跟进九项：受控HTTP线程、消息语义与分计、退信、持久接手拒联和条件、同投稿一次跟进与共享预算、分页故障及独立进程恢复；正式发送关闭。",
+      "command": [
+        "node",
+        "scripts/verify-profile.mjs",
+        "submission-reply-followup"
+      ],
+      "requires_credentials": false,
+      "scenarios": [
+        "reply-followup"
+      ]
+    },
+    {
+      "profile_id": "submission-run-control",
+      "component_id": "app",
+      "protocol": "domore/verification-profile/1",
+      "phase": "pre_delivery",
+      "description": "交付前启停与预算八项：模拟授权、全链路停止与执行代次、共享硬预算、持久跨日恢复及成本对账；正式发送关闭。",
+      "command": [
+        "node",
+        "scripts/verify-profile.mjs",
+        "submission-run-control"
+      ],
+      "requires_credentials": false,
+      "scenarios": [
+        "run-control"
+      ]
+    },
+    {
+      "profile_id": "submission-daily-report",
+      "component_id": "app",
+      "protocol": "domore/verification-profile/1",
+      "phase": "pre_delivery",
+      "description": "日报与建设进度的交付前受控快照、账本对账、查收覆盖和隔离接口检查，不连接真实邮箱。",
+      "command": [
+        "node",
+        "scripts/verify-profile.mjs",
+        "submission-daily-report"
+      ],
+      "requires_credentials": false,
+      "scenarios": [
+        "daily-report"
+      ]
+    },
+    {
+      "profile_id": "submission-controlled-acceptance",
+      "component_id": "app",
+      "protocol": "domore/verification-profile/1",
+      "phase": "pre_delivery",
+      "description": "交付前执行九业务场景、四项隔离运行检查与受控定时适配；HTTP日报对账不代表浏览器观察。",
+      "command": [
+        "node",
+        "scripts/verify-profile.mjs",
+        "submission-controlled-acceptance"
+      ],
+      "requires_credentials": false,
+      "scenarios": [
+        "mail-report",
+        "duplicate-entry",
+        "missing-image",
+        "timeout-stop-reply",
+        "restart-day-budget",
+        "mail-recovery",
+        "market-budget",
+        "contact-wishes",
+        "zero-submission"
+      ],
+      "checks": [
+        "service-restart",
+        "trigger-competition",
+        "default-closed",
+        "page-report-reconciliation",
+        "controlled-schedule"
+      ],
+      "scenario_contracts": [
+        {
+          "scenario_id": "mail-report",
+          "acceptance_ids": [
+            "submission.mail-report"
+          ],
+          "phase": "pre_delivery",
+          "execution_environment": "development"
+        },
+        {
+          "scenario_id": "duplicate-entry",
+          "acceptance_ids": [
+            "submission.duplicate-entry"
+          ],
+          "phase": "pre_delivery",
+          "execution_environment": "development"
+        },
+        {
+          "scenario_id": "missing-image",
+          "acceptance_ids": [
+            "submission.missing-image"
+          ],
+          "phase": "pre_delivery",
+          "execution_environment": "development"
+        },
+        {
+          "scenario_id": "timeout-stop-reply",
+          "acceptance_ids": [
+            "submission.timeout-stop-reply"
+          ],
+          "phase": "pre_delivery",
+          "execution_environment": "development"
+        },
+        {
+          "scenario_id": "restart-day-budget",
+          "acceptance_ids": [
+            "submission.restart-day-budget"
+          ],
+          "phase": "pre_delivery",
+          "execution_environment": "development"
+        },
+        {
+          "scenario_id": "mail-recovery",
+          "acceptance_ids": [
+            "submission.mail-recovery"
+          ],
+          "phase": "pre_delivery",
+          "execution_environment": "development"
+        },
+        {
+          "scenario_id": "market-budget",
+          "acceptance_ids": [
+            "submission.market-budget"
+          ],
+          "phase": "pre_delivery",
+          "execution_environment": "development"
+        },
+        {
+          "scenario_id": "contact-wishes",
+          "acceptance_ids": [
+            "submission.contact-wishes"
+          ],
+          "phase": "pre_delivery",
+          "execution_environment": "development"
+        },
+        {
+          "scenario_id": "zero-submission",
+          "acceptance_ids": [
+            "submission.zero-submission"
+          ],
+          "phase": "pre_delivery",
+          "execution_environment": "development"
+        }
+      ],
+      "check_contracts": [
+        {
+          "check_id": "service-restart",
+          "acceptance_ids": [
+            "submission.persistence"
+          ],
+          "phase": "pre_delivery",
+          "execution_environment": "development"
+        },
+        {
+          "check_id": "trigger-competition",
+          "acceptance_ids": [
+            "submission.schedule"
+          ],
+          "phase": "pre_delivery",
+          "execution_environment": "development"
+        },
+        {
+          "check_id": "default-closed",
+          "acceptance_ids": [
+            "submission.default-off"
+          ],
+          "phase": "pre_delivery",
+          "execution_environment": "development"
+        },
+        {
+          "check_id": "page-report-reconciliation",
+          "acceptance_ids": [
+            "submission.report-http"
+          ],
+          "phase": "pre_delivery",
+          "execution_environment": "development"
+        },
+        {
+          "check_id": "controlled-schedule",
+          "acceptance_ids": [
+            "submission.schedule-controlled"
+          ],
+          "phase": "pre_delivery",
+          "execution_environment": "development"
+        }
+      ]
+    },
+    {
+      "profile_id": "channel-operations-source",
+      "component_id": "app",
+      "protocol": "domore/verification-profile/1",
+      "phase": "pre_delivery",
+      "description": "四页渠道运营工作台与唯一适配层交付前的源码专项，覆盖四页原生模块与唯一适配层边界、同库只读快照、项目归属绑定与错配清理、配置事务版本、竞争与重启回读、一期与二期受控边界、手动表单填写包及四语切换与重绘焦点检查；真实页面浏览器操作单独留证，不替代后续独立四页验证、侧边栏入口或开发版整体验收。",
+      "command": [
+        "node",
+        "scripts/verify-profile.mjs",
+        "channel-operations-source"
+      ],
+      "requires_credentials": false,
+      "scenarios": [
+        "channel-operations"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "between_rounds_release_profile_id": "submission-development",
+  "project_id": "6376d0b1-dbf0-433c-9613-7b03efdf2e52",
+  "release_profiles": [
+    {
+      "adapter": {
+        "component_id": "app",
+        "path": "scripts/release-adapter.mjs",
+        "protocol_version": 1
+      },
+      "component_inputs": [
+        {
+          "component_id": "app",
+          "ref_policy": "exact_head"
+        }
+      ],
+      "effect_scope": "effect:domore:development",
+      "environment": "internal",
+      "material_fingerprint": {
+        "algorithm": "sha256",
+        "manifest_paths": [
+          "package.json",
+          "scripts/release-adapter.mjs",
+          "scripts/build.mjs",
+          "scripts/verify-profile.mjs"
+        ],
+        "version": 1
+      },
+      "provider_readback": {
+        "protocol_version": 1,
+        "success_state": "published"
+      },
+      "release_profile_id": "submission-development",
+      "required_machine_capabilities": [],
+      "schema_version": 1,
+      "target": "development"
+    }
+  ],
+  "schema_version": 3
+}
