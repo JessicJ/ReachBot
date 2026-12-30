@@ -8,7 +8,7 @@
 
 An open-source, local-first global product distribution and outreach workbench for MAH.
 
-[Download MAH](https://mah.bot/download?utm_source=github&utm_medium=readme&utm_campaign=reachbot) · [Get Started](#get-started) · [Features](#features) · [Customize & Extend](#customize--extend) · [Contributing](#contributing) · [License & Privacy](#license-and-privacy) · [Issues](https://github.com/JessicJ/ReachBot/issues) · [MIT](./LICENSE)
+[Website](https://jessicj.github.io/reachbot-site/) · [Download MAH](https://mah.bot/download?utm_source=github&utm_medium=readme&utm_campaign=reachbot) · [Get Started](#get-started) · [Features](#features) · [Customize & Extend](#customize--extend) · [Contributing](#contributing) · [License & Privacy](#license-and-privacy) · [Issues](https://github.com/JessicJ/ReachBot/issues) · [MIT](./LICENSE)
 
 <br />
 
