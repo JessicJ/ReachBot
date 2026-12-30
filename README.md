@@ -8,17 +8,37 @@
 
 An open-source, local-first global product distribution and outreach workbench for MAH.
 
-[Download MAH](https://mah.bot/download?utm_source=github&utm_medium=readme&utm_campaign=reachbot) · [Download ReachBot (.zip)](https://github.com/JessicJ/ReachBot/releases/latest/download/ReachBot.zip) · [Get Started](#get-started) · [Features](#features) · [Customize & Extend](#customize--extend) · [Contributing](#contributing) · [License & Privacy](#license-and-privacy) · [Issues](https://github.com/JessicJ/ReachBot/issues) · [MIT](./LICENSE)
+[Download MAH](https://mah.bot/download?utm_source=github&utm_medium=readme&utm_campaign=reachbot) · [Get Started](#get-started) · [Features](#features) · [Customize & Extend](#customize--extend) · [Contributing](#contributing) · [License & Privacy](#license-and-privacy) · [Issues](https://github.com/JessicJ/ReachBot/issues) · [MIT](./LICENSE)
 
 <br />
 
-[![Step 1: Download MAH](https://img.shields.io/badge/1._Download_MAH-mah.bot-0A66E6?style=for-the-badge)](https://mah.bot/download?utm_source=github&utm_medium=readme&utm_campaign=reachbot)
+[![Download MAH](https://img.shields.io/badge/Download_MAH-mah.bot-0A66E6?style=for-the-badge)](https://mah.bot/download?utm_source=github&utm_medium=readme&utm_campaign=reachbot)
 &nbsp;
-[![Step 2: Download ReachBot (.zip)](https://img.shields.io/badge/2._Download_ReachBot-Ready--to--Open_ZIP-111827?style=for-the-badge)](https://github.com/JessicJ/ReachBot/releases/latest/download/ReachBot.zip)
+[![Open ReachBot](https://img.shields.io/badge/Open_ReachBot-in_MAH-111827?style=for-the-badge)](#get-started)
 
-<sub>Install MAH and sign up on <a href="https://mah.bot/download?utm_source=github&utm_medium=readme&utm_campaign=reachbot">mah.bot</a>, unzip <code>ReachBot.zip</code>, then click <strong>Open Project</strong> in MAH — no command line or importing needed.</sub>
+<sub>One project address connects both repositories.</sub>
 
 </div>
+
+## Get Started
+
+1. Install [MAH](https://mah.bot/download?utm_source=github&utm_medium=readme&utm_campaign=reachbot) and sign in. The workbench uses [Node.js](https://nodejs.org/en/download) **24.22.1 or later** with npm.
+2. In MAH, choose **Open Existing Project → Repository Address** and paste this URL.
+
+   ```text
+   https://github.com/JessicJ/ReachBot.git
+   ```
+
+3. Check the project source **JessicJ/ReachBot** and its **ReachBot-app** component. If you trust them, confirm, review any upgrade prompt and select **ReachBot** in the sidebar.
+
+MAH reads the app address from the project. If ReachBot is already registered, MAH may switch to your existing copy. These instructions use MAH 0.1.2327.
+
+<details>
+<summary>Prefer a packaged download?</summary>
+
+Unzip [ReachBot.zip from v0.9.0](https://github.com/JessicJ/ReachBot/releases/download/v0.9.0/ReachBot.zip) and open its project folder in MAH. This package is a fixed release. Use the address above for the latest source. GitHub’s **Code → Download ZIP** omits the separate app repository.
+
+</details>
 
 Building a great product is hard enough—figuring out where to promote it and how to get it in front of the right people is often even harder. **ReachBot** turns global product promotion into structured, scheduled tasks: it automatically discovers free, high-value channels that match your target audience, adapts your pitch to each market's local language and each outlet's preferred editorial style, and tracks replies and daily progress in one clean workbench.
 
@@ -41,20 +61,12 @@ https://github.com/user-attachments/assets/87f4f094-73ca-4c72-a5c4-e9c9d71efb00
 
 Channel slots for **Directories & Listings** and **App Stores & Software Catalogs** are reserved in the workbench for on-demand development rather than pre-built automation. Live outbound sending stays disabled by default until you explicitly configure and authorize your mailbox. See [Gmail setup and authorization](https://github.com/JessicJ/ReachBot-app/blob/main/docs/gmail.md) for the connection and sending controls.
 
-## Get Started
-
-No command line or manual project importing is required—just download MAH and open the unzipped ReachBot folder directly.
-
-1. **[Download MAH](https://mah.bot/download?utm_source=github&utm_medium=readme&utm_campaign=reachbot)** from `mah.bot/download`, install it, and complete your quick sign-up.
-2. **[Download `ReachBot.zip`](https://github.com/JessicJ/ReachBot/releases/latest/download/ReachBot.zip)** from GitHub Releases and unzip it anywhere on your computer.
-3. **Open ReachBot in MAH** — Launch MAH, click **Open Project**, and select the unzipped `ReachBot` folder to explore its Features, Plans, and clean four-tab workbench right away.
-
 <details>
 <summary><strong>For Developers: Cloning via Git & running from source</strong></summary>
 
 <br />
 
-ReachBot requires **Node.js 24.22.1 or later** with zero external npm dependencies.
+Source development requires **Git, Node.js 24.22.1 or later, and npm**. The app has no third-party npm dependencies.
 
 ```sh
 git clone https://github.com/JessicJ/ReachBot.git
