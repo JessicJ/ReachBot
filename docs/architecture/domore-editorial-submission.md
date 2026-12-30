@@ -464,3 +464,11 @@ The original 95 rows and structured runtime evidence below are retained byte for
 ```
 
 </details>
+
+## Real-product collection and Gmail
+
+The reviewed snapshot, controlled search adapters and loopback submission contracts above retain their historical scope. Current public-product website collection, discovery, reviewed drafting and Gmail use the [current workbench contract](domore-channel-operations-v2.md) and the app's `docs/gmail.md`. Public candidates require their own entry verification and authorization. Creating or refreshing the workbench grants none.
+
+Gmail connects a product through a desktop OAuth client, PKCE, one-time state, the system browser and a loopback callback. Client configuration and refresh credentials stay in the system keychain. Startup and state polling read local connection status without opening the keychain. A missing display address remains unverified until a real Gmail operation checks the account against its saved binding. Access tokens stay in memory, and simultaneous refreshes share the same credential read.
+
+Canceled, denied, locked or failed keychain access pauses background mail work and invalidates the current session's queued authorization. A page refresh does not retry keychain access. An explicit user mailbox action may retry access, and resuming manual sending still requires confirmation. Unknown sends are checked against sent records without retransmission. Follow-up requires a user-supplied reason and text for that channel, fourteen full days, a complete linked thread, unchanged account, no new message or opt-out, and one durable reservation. Changing mailbox stops the sending session and automatic promotion, cancels unsent schedules and preserves the original account ownership of previous mail.

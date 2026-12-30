@@ -39,7 +39,7 @@ https://github.com/user-attachments/assets/87f4f094-73ca-4c72-a5c4-e9c9d71efb00
 | Extensible channel architecture | Ships with **Media & Columns** outreach alongside reserved channel slots for **Directories & Listings** and **App Stores & Software Catalogs**—designed so you can build out new channels and features on demand. |
 | Multilingual UI & daily reports | Switch the workbench interface across 4 languages (`English`, `简体中文`, `日本語`, `Deutsch`) while preserving native-language pitches and original editor emails, paired with clean daily summary reports. |
 
-Channel slots for **Directories & Listings** and **App Stores & Software Catalogs** are reserved in the workbench for on-demand development rather than pre-built automation. Live outbound sending stays disabled by default until you explicitly configure and authorize your mailbox.
+Channel slots for **Directories & Listings** and **App Stores & Software Catalogs** are reserved in the workbench for on-demand development rather than pre-built automation. Live outbound sending stays disabled by default until you explicitly configure and authorize your mailbox. See [Gmail setup and authorization](https://github.com/JessicJ/ReachBot-app/blob/main/docs/gmail.md) for the connection and sending controls.
 
 ## Get Started
 
