@@ -12,15 +12,29 @@ An open-source, local-first global product distribution and outreach workbench f
 
 <br />
 
-[![Download MAH](https://img.shields.io/badge/Download_MAH-mah.bot-0A66E6?style=for-the-badge)](https://mah.bot/download?utm_source=github&utm_medium=readme&utm_campaign=reachbot)
+[![Install with AI](https://img.shields.io/badge/Install_with_AI-0A66E6?style=for-the-badge)](#install-with-ai)
 &nbsp;
-[![Open ReachBot](https://img.shields.io/badge/Open_ReachBot-in_MAH-111827?style=for-the-badge)](#get-started)
+[![Install manually](https://img.shields.io/badge/Install_manually-111827?style=for-the-badge)](#install-manually)
 
-<sub>One project address connects both repositories.</sub>
+<sub>One MAH project. Both repositories are connected automatically.</sub>
 
 </div>
 
 ## Get Started
+
+### Install with AI
+
+Already have [MAH](https://mah.bot/download?utm_source=github&utm_medium=readme&utm_campaign=reachbot) on your Mac? Paste this into Codex, Claude Code or another AI assistant with access to your local terminal.
+
+```text
+Install ReachBot in my local MAH using https://github.com/JessicJ/ReachBot/blob/main/INSTALL.md and verify it.
+```
+
+Your assistant can check Node.js and npm, preview the project and verify the ReachBot entry. Review the source and any upgrade warning before you approve. Then select **ReachBot** in the MAH sidebar to open the workbench. No mailbox access is needed.
+
+[AI installation guide](./INSTALL.md) · [Install manually](#install-manually)
+
+### Install manually
 
 1. Install [MAH](https://mah.bot/download?utm_source=github&utm_medium=readme&utm_campaign=reachbot) and sign in. The workbench uses [Node.js](https://nodejs.org/en/download) **24.22.1 or later** with npm.
 2. In MAH, choose **Open Existing Project → Repository Address** and paste this URL.
